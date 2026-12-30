@@ -1,0 +1,5 @@
+# ADR 1 · One simulation for two hosts
+
+Accepted for the prototype. Node 24 strips erasable TypeScript without a runtime transpiler. The same strict TS kernel bundles directly for Chromium. This avoids a Python or .NET bridge and lets us compare real portable snapshots. CLI and DOM adapters remain JS modules checked at runtime. Use a locked Zod schema in jitless mode for both hosts, plus semantic reference checks. Only local JSON is required. No script interpreter or arbitrary plugin hook. A pinned esbuild generates a standalone HTML including CSP and the Zod notice.
+
+[Comparative measurements](../research/query.json) favor a direct index for the tested simple query. Index IDs and location membership explicitly. After the first B03 miss, replace moving Set memberships with dense buckets and reverse slots. Precompute only topology by group and location. Live facts stay live, including peer counts, cooldown and cost. Trace-on runs still explain topology rejections. Keep both benchmark files to check the change against four identical state digests.
