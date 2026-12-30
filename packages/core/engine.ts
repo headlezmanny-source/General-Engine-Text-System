@@ -20,7 +20,12 @@ import {
   type Values,
 } from "./schema.ts";
 import { Queue, next } from "./queue.ts";
-type Actor = Entity & { group: Group; job?: Job };
+type Actor = Entity & {
+  group: Group;
+  job?: Job;
+  slot: number;
+  reachable: Map<string, Plan[]>;
+};
 type Change = { key: string; before: number; after: number; by: string };
 type Choice = { action: string; reason: string; score?: number };
 type Trace = {
@@ -46,7 +51,7 @@ export class Engine {
   #game: Game;
   #state: Save;
   #actors = new Map<string, Actor>();
-  #places = new Map<string, Set<string>>();
+  #places = new Map<string, Actor[]>();
   #graph: Map<string, Game["locations"][number]>;
   #plans = new Map<string, Plan>();
   #defs: Map<string, Def>;
@@ -67,8 +72,15 @@ export class Engine {
     const g = readPackage(raw);
     const hash = await digest(g);
     const world = new Engine(g, hash, seed, trace);
-    if (save !== undefined)
-      world.#restore(parse(SaveSchema, migrate(decode(save, SAVE_BYTES))));
+    if (save !== undefined) {
+      const data = decode(save, SAVE_BYTES);
+      // Bound error amplification before structural validation visits each row.
+      for (const table of [data?.entities, data?.queue]) {
+        if (Array.isArray(table))
+          check(table.length <= MAX, "row count", "LIMIT");
+      }
+      world.#restore(parse(SaveSchema, migrate(data)));
+    }
     return world;
   }
   private constructor(g: Game, hash: string, seed: number, trace: number) {
@@ -76,7 +88,7 @@ export class Engine {
     this.#game = g;
     this.#graph = unique(g.locations);
     this.#defs = unique(g.attributes);
-    for (const l of g.locations) this.#places.set(l.id, new Set());
+    for (const l of g.locations) this.#places.set(l.id, []);
     for (const a of g.actions)
       this.#plans.set(a.id, {
         a,
@@ -101,23 +113,51 @@ export class Engine {
       queue: [],
       world: { ...g.world },
     } as Save);
-    for (const p of g.groups)
+    for (const p of g.groups) {
+      // Only static topology is cached. Live conditions are checked at every decision.
+      const reachable = new Map(
+        g.locations.map((l) => [
+          l.id,
+          p.actions
+            .map((k) => this.#plans.get(k)!)
+            .filter((plan) => this.#reachable(l.id, plan.a)),
+        ]),
+      );
       for (let n = 1; n <= p.count; n++) {
         const id = p.id + ":" + n;
         const actor = {
           id,
           at: p.at,
           group: p,
+          slot: 0,
+          reachable,
           values: { ...p.values },
           ready: {},
         };
         this.#actors.set(id, actor);
-        this.#places.get(p.at)!.add(id);
+        this.#place(actor, p.at);
         if (p.controller === "utility") {
           s.rng = next(s.rng);
           this.#schedule(actor, null, s.rng % g.spread, 0);
         }
       }
+    }
+  }
+  // Swap removal keeps the bucket dense. Public listings sort by stable ID.
+  #place(e: Actor, at: string) {
+    const bucket = this.#places.get(at)!;
+    e.at = at;
+    e.slot = bucket.length;
+    bucket.push(e);
+  }
+  #move(e: Actor, to: string) {
+    const bucket = this.#places.get(e.at)!,
+      last = bucket.pop()!;
+    if (last !== e) {
+      bucket[e.slot] = last;
+      last.slot = e.slot;
+    }
+    this.#place(e, to);
   }
   #restore(s: Save) {
     const old = this.#state;
@@ -140,7 +180,7 @@ export class Engine {
     const ids = unique(s.entities),
       seen = new Set<number>();
     this.#q = new Queue();
-    for (const set of this.#places.values()) set.clear();
+    for (const set of this.#places.values()) set.length = 0;
     for (const e of this.#actors.values()) {
       const row = ids.get(e.id);
       check(
@@ -156,7 +196,7 @@ export class Engine {
         );
       Object.assign(e, row);
       e.job = undefined;
-      this.#places.get(e.at)!.add(e.id);
+      this.#place(e, e.at);
     }
     for (const job of s.queue) {
       const e = this.#actors.get(job.actor);
@@ -177,7 +217,7 @@ export class Engine {
             e.group.controller !== "passive" &&
             job.priority === 0 &&
             e.group.actions.includes(a.id) &&
-            this.#reachable(e, a) &&
+            this.#reachable(e.at, a) &&
             job.at <= s.clock + a.duration &&
             job.at >= a.duration &&
             job.parent > 0,
@@ -224,7 +264,7 @@ export class Engine {
     };
   }
   at(place: string) {
-    return Array.from(this.#places.get(place) ?? []).sort();
+    return (this.#places.get(place) ?? []).map((e) => e.id).sort();
   }
   inspect(id: string) {
     const e = this.#actor(id);
@@ -293,18 +333,18 @@ export class Engine {
     }
     return "";
   }
-  #reachable(e: Actor, a: Action) {
+  #reachable(at: string, a: Action) {
     return (
-      (!a.at.length || a.at.includes(e.at)) &&
-      (!a.to || this.#graph.get(e.at)!.edges.includes(a.to))
+      (!a.at.length || a.at.includes(at)) &&
+      (!a.to || this.#graph.get(at)!.edges.includes(a.to))
     );
   }
-  #reason(e: Actor, p: Plan) {
+  #reason(e: Actor, p: Plan, located = false) {
     const a = p.a;
     if (e.job?.action) return "busy";
-    if (!this.#reachable(e, a)) return "location";
-    if (a.peers && this.#places.get(e.at)!.size <= a.peers) return "peers";
-    if (e.ready[a.id] > this.time) return "cooldown";
+    if (!located && !this.#reachable(e.at, a)) return "location";
+    if (a.peers && this.#places.get(e.at)!.length <= a.peers) return "peers";
+    if (a.cooldown && e.ready[a.id] > this.time) return "cooldown";
     const failed = this.#test(e, a.when);
     if (failed) return "requires " + failed;
     for (const [k, n] of p.cost)
@@ -346,7 +386,7 @@ export class Engine {
   #start(e: Actor, p: Plan, parent: number, choices?: Choice[]) {
     const a = p.a,
       s = this.#state;
-    check(!this.#reason(e, p), "intent refused " + a.id, "INTENT");
+    if (this.#reason(e, p)) check(false, "intent refused " + a.id, "INTENT");
     if (e.job) {
       this.#q.cancel(e.job.seq);
       this.#waiting.delete(e);
@@ -388,9 +428,14 @@ export class Engine {
     const choices: Choice[] | undefined = this.#limit ? [] : undefined;
     let best: Plan | undefined,
       high = -Infinity;
-    for (const k of e.group.actions) {
-      const p = this.#plans.get(k)!,
-        reason = this.#reason(e, p);
+    const available = e.reachable.get(e.at)!;
+    if (choices)
+      for (const k of e.group.actions)
+        if (!this.#reachable(e.at, this.#plans.get(k)!.a))
+          choices.push({ action: k, reason: "location" });
+    for (const p of available) {
+      const k = p.a.id,
+        reason = this.#reason(e, p, true);
       if (reason) {
         choices?.push({ action: k, reason });
         continue;
@@ -441,9 +486,7 @@ export class Engine {
     } else {
       this.#state.counts[a.id]++;
       if (a.to) {
-        this.#places.get(e.at)!.delete(e.id);
-        e.at = a.to;
-        this.#places.get(e.at)!.add(e.id);
+        this.#move(e, a.to);
       }
     }
     if (a.cooldown) e.ready[a.id] = this.time + a.cooldown;
