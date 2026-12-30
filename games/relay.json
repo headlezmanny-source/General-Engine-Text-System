@@ -1,0 +1,292 @@
+{
+  "schema": 1,
+  "manifest": {
+    "id": "relay",
+    "title": "极夜观测站",
+    "intro": "天线收到一个重复脉冲。你负责一台检修车，可以把电量留给下一次观测，或抢先修复中继器。",
+    "version": "1.0"
+  },
+  "day": 24,
+  "idle": 6,
+  "spread": 24,
+  "attributes": [
+    {
+      "id": "backlog",
+      "scope": "world",
+      "type": "int",
+      "min": 0,
+      "max": 1000
+    },
+    {
+      "id": "frames",
+      "scope": "world",
+      "type": "int",
+      "min": 0,
+      "max": 1000000000000
+    },
+    {
+      "id": "online",
+      "scope": "world",
+      "type": "flag",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "charge",
+      "scope": "self",
+      "type": "int",
+      "min": 0,
+      "max": 8
+    },
+    {
+      "id": "wear",
+      "scope": "self",
+      "type": "int",
+      "min": 0,
+      "max": 5
+    }
+  ],
+  "world": {
+    "backlog": 8,
+    "frames": 0,
+    "online": 1
+  },
+  "locations": [
+    {
+      "id": "dock",
+      "label": "充电舱",
+      "edges": [
+        "array"
+      ]
+    },
+    {
+      "id": "array",
+      "label": "天线阵列",
+      "edges": [
+        "dock"
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "you",
+      "count": 1,
+      "at": "dock",
+      "controller": "manual",
+      "values": {
+        "charge": 6,
+        "wear": 0
+      },
+      "actions": [
+        "scan",
+        "service",
+        "return",
+        "recharge",
+        "deploy",
+        "listen"
+      ]
+    },
+    {
+      "id": "unit",
+      "count": 5,
+      "at": "dock",
+      "controller": "utility",
+      "values": {
+        "charge": 6,
+        "wear": 0
+      },
+      "actions": [
+        "scan",
+        "service",
+        "return",
+        "recharge",
+        "deploy",
+        "listen"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "scan",
+      "label": "采集脉冲",
+      "at": [
+        "array"
+      ],
+      "base": 50,
+      "duration": 9,
+      "text": "{actor} 存入第 {frames} 帧数据。",
+      "when": [
+        [
+          "online",
+          "eq",
+          1
+        ],
+        [
+          "wear",
+          "lt",
+          5
+        ]
+      ],
+      "effects": [
+        [
+          "frames",
+          "add",
+          1
+        ],
+        [
+          "wear",
+          "add",
+          1
+        ]
+      ],
+      "cost": {
+        "charge": 2,
+        "backlog": 1
+      },
+      "weights": {},
+      "cooldown": 0
+    },
+    {
+      "id": "service",
+      "label": "校准天线",
+      "at": [
+        "array"
+      ],
+      "base": 80,
+      "duration": 5,
+      "text": "{actor} 校准了中继器。",
+      "when": [
+        [
+          "online",
+          "eq",
+          0
+        ]
+      ],
+      "effects": [
+        [
+          "online",
+          "set",
+          1
+        ]
+      ],
+      "cost": {
+        "charge": 1
+      },
+      "weights": {},
+      "cooldown": 0
+    },
+    {
+      "id": "return",
+      "label": "回舱",
+      "at": [],
+      "base": 10,
+      "duration": 3,
+      "text": "{actor} 返回{place}。",
+      "when": [],
+      "effects": [],
+      "cost": {},
+      "weights": {},
+      "cooldown": 0,
+      "to": "dock"
+    },
+    {
+      "id": "recharge",
+      "label": "充电检修",
+      "at": [
+        "dock"
+      ],
+      "base": 40,
+      "duration": 8,
+      "text": "{actor} 更换电芯并清零磨损。",
+      "when": [
+        [
+          "charge",
+          "le",
+          6
+        ]
+      ],
+      "effects": [
+        [
+          "charge",
+          "set",
+          8
+        ],
+        [
+          "wear",
+          "set",
+          0
+        ]
+      ],
+      "cost": {},
+      "weights": {},
+      "cooldown": 0
+    },
+    {
+      "id": "deploy",
+      "label": "驶向天线",
+      "at": [],
+      "base": 20,
+      "duration": 3,
+      "text": "{actor} 进入{place}。",
+      "when": [
+        [
+          "charge",
+          "ge",
+          2
+        ]
+      ],
+      "effects": [],
+      "cost": {},
+      "weights": {},
+      "cooldown": 0,
+      "to": "array"
+    },
+    {
+      "id": "listen",
+      "label": "监听新任务",
+      "at": [
+        "dock"
+      ],
+      "base": 25,
+      "duration": 6,
+      "text": "{actor} 识别到一段脉冲。",
+      "when": [
+        [
+          "backlog",
+          "lt",
+          3
+        ]
+      ],
+      "effects": [
+        [
+          "backlog",
+          "add",
+          2
+        ]
+      ],
+      "cost": {},
+      "weights": {},
+      "cooldown": 0
+    }
+  ],
+  "rules": [
+    {
+      "id": "drift",
+      "on": "scan",
+      "when": [
+        [
+          "wear",
+          "ge",
+          3
+        ]
+      ],
+      "effects": [
+        [
+          "online",
+          "set",
+          0
+        ]
+      ]
+    }
+  ]
+}
