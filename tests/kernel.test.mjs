@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { Queue, compare, next } from "../packages/core/queue.ts";
+import { Queue, next } from "../packages/core/queue.ts";
 import { Engine } from "../packages/core/engine.ts";
 import { readPackage, canonical } from "../packages/core/schema.ts";
 import { sample, start } from "../packages/lab/load.mjs";
@@ -234,3 +234,48 @@ for (const [title, change] of Object.entries({
       /INVALID|VERSION|SCHEMA/,
     );
   });
+test("location membership survives repeated swap removals and checkpoint restore", async () => {
+  let w = await start(100);
+  for (let i = 0; i < 30; i++) {
+    w.advance(w.time + 24);
+    const all = w.snapshot().entities;
+    for (const loc of ["home", "square", "market", "farm"]) {
+      assert.deepEqual(
+        w.at(loc),
+        all
+          .filter((e) => e.at === loc)
+          .map((e) => e.id)
+          .sort(),
+      );
+    }
+    if (i === 10) w = await Engine.open(sample("petri-dish", 100), 0, w.save());
+  }
+});
+test("matched seeds replicate, different offsets diverge", async () => {
+  const a = await start(30, 96, 42),
+    b = await start(30, 96, 42),
+    c = await start(30, 96, 7);
+  for (const x of [a, b, c]) x.advance(240);
+  assert.equal(await a.fingerprint(), await b.fingerprint());
+  assert.notDeepEqual(a.snapshot().queue, c.snapshot().queue);
+});
+test("causal chain includes a rule input to scored follow-up", async () => {
+  const w = await start(30, 512);
+  w.advance(192);
+  const history = w.history();
+  const a = history.find(
+    (t) => t.actor === "unit:16" && t.time === 180 && t.kind === "complete",
+  );
+  assert.ok(
+    a.changes.some(
+      (c) =>
+        c.by === "metabolism" &&
+        c.key === "hunger" &&
+        c.before === 3 &&
+        c.after === 4,
+    ),
+  );
+  const next = history.find((t) => t.parent === a.id);
+  assert.equal(next.action, "goMarket");
+  assert.equal(next.choices.find((c) => c.action === "goMarket").score, 39);
+});
