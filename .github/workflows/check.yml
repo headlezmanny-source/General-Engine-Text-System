@@ -1,0 +1,33 @@
+name: Genesis
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      stress:
+        description: Run B02 through B06 including a century
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts --no-audit
+      - run: npm run typecheck && npm run lint && npm run build
+      - run: git diff --exit-code schemas && npm test
+      - run: npm run lab -- verify && npm run bench -- fast
+      - run: CHROME=$(command -v google-chrome) npm run browser
+      - if: github.event_name == 'workflow_dispatch' && inputs.stress
+        run: |
+          node --max-old-space-size=512 --expose-gc benchmarks/run.mjs matrix 300
+          node --max-old-space-size=512 --expose-gc benchmarks/run.mjs longitudinal 600
