@@ -1,5 +1,11 @@
 # Changes
 
+## 0.3.0-rc.1 · Unreleased
+
+- Added schema 3 and NEXUS 1, typed profiles, individual characters, seeded population batches, scenario startup, conditional forms and controller reassignment.
+- Added rotating bounded targets for v3, staged restoration, single-action interactions with declarative responses, four offline scenarios and a separate qualification extension.
+- Extended LAB, schemas, regression coverage, cross-runtime replay and performance evidence. Existing v1 and v2 authority contracts retained.
+
 ## 0.2.0-rc.1 · Unreleased
 
 - Added versioned module composition, lifecycle and scoped integer expressions, targeted atomic effects, sparse graphs, inventory, equipment and owned scheduled events.

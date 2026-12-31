@@ -1,4 +1,10 @@
-# GETS · Phase 002 FOUNDATION
+# GETS · Phase 003 ANIMA
+
+0.3.0-rc.1 is a review candidate. [Draft #3](https://github.com/headlezmanny-source/General-Engine-Text-System/pull/3) stacks phase/003-anima on phase/002-foundation at 3b64e431bc86fce8e666f7654efe9c6e01249961. See [acceptance and limitations](reports/anima/ACCEPTANCE.md), [performance](reports/anima/PERFORMANCE.md), [NEXUS](docs/NEXUS.md) and [migration](docs/MIGRATION.md). Keep all drafts open pending owner review. No release or license change.
+
+Core tree 87637f038f85c973d271eb899a7670f74617dd50. Local clean verification at 90affe7 included 89 tests and 56 offline Chromium checks. The subsequent evidence gate also reproduces 100 composition runs. The qualification challenge uses only JSON. Physical Windows and Android validation remains open.
+
+## Historical Phase 002 FOUNDATION
 
 Candidate 0.2.0-rc.1. [Draft PR #2](https://github.com/headlezmanny-source/General-Engine-Text-System/pull/2) stacks phase/002-foundation on phase/001-genesis at f6c41a7f17dc40b50d9711951fd0af82fd61935a. Both drafts remain open. No license change or release.
 
