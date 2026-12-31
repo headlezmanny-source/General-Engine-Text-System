@@ -13,7 +13,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "node benchmarks/lint.mjs && prettier --check packages tests benchmarks research/*.mjs build.mjs",
     "lab": "node packages/lab/cli.mjs",
-    "browser": "node tests/browser.mjs && node tests/browser-v2.mjs",
+    "browser": "node tests/browser.mjs && node tests/browser-v2.mjs && node tests/browser-v3.mjs",
     "bench": "node --expose-gc benchmarks/run.mjs",
     "evidence": "node benchmarks/check.mjs && node benchmarks/verify-foundation.mjs",
     "bench:foundation": "node --expose-gc --max-old-space-size=512 benchmarks/foundation.mjs"
