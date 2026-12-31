@@ -1,5 +1,9 @@
 # Architecture and API
 
+FOUNDATION routes packages through [runtime.ts](../packages/core/runtime.ts). Read [ADR 0003](../decisions/0003-foundation.md), [ADR 0004](../decisions/0004-ownership-and-events.md) and the [v2 API](AUTHORING_V2.md) for its second execution contract.
+
+## GENESIS v1
+
 The authority is packages/core. schema.ts performs input checks, queue.ts manages deadlines and engine.ts owns mutable state. packages/lab and packages/player exchange only text, intents, copies and time requests with that authority. Build-time esbuild includes local assets and the Zod notice in one file. The player uses text nodes, a hashed inline script and a default-deny resource policy. File selection and downloads are user actions. There is no automatic persistence or telemetry.
 
 ```js

@@ -1,5 +1,7 @@
 # Performance contract and reproduction
 
+This is the historical GENESIS record. See the [FOUNDATION runs and reproduction scripts](../reports/foundation/PERFORMANCE.md) for the repeated same-host comparison.
+
 Measured with Node 24.24.0 using native TypeScript, Linux x64 6.18.64, AMD EPYC 9V74 model string, 9 visible threads and 10,451,402,752 visible RAM bytes. These are environment readings on a shared host. CPU reservations, physical machine capacity and clock stability were not established. Node old-space ceiling 512 MiB. Absolute RSS is measured independently. No wall-time batching, aggregation, worker partitioning or LOD affects simulated actions.
 
 Run from the checkout root after npm ci. POSIX examples use a fresh output path. The harness writes progress on each measured horizon, prints a complete JSON object to stdout and reports progress on stderr.
