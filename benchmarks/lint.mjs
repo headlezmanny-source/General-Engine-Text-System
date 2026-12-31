@@ -51,7 +51,16 @@ for (const path of readdirSync("packages", { recursive: true }).filter((x) =>
         assert.fail(loc());
       if (ts.isImportDeclaration(n))
         assert.ok(
-          ["zod", "./queue.ts", "./schema.ts"].includes(n.moduleSpecifier.text),
+          [
+            "zod",
+            "./queue.ts",
+            "./schema.ts",
+            "./modules.ts",
+            "./agenda.ts",
+            "./foundation.ts",
+            "./engine.ts",
+            "./state.ts",
+          ].includes(n.moduleSpecifier.text),
           loc(),
         );
     }
