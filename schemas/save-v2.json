@@ -268,7 +268,7 @@
       }
     },
     "edges": {
-      "maxItems": 50000,
+      "maxItems": 20000,
       "type": "array",
       "items": {
         "type": "object",

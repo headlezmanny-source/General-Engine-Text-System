@@ -806,6 +806,39 @@ export class Foundation {
         "oversized " + k,
         "LIMIT",
       );
+    // Fail early on invalid rows instead of accumulating thousands of schema issues.
+    for (const [table, validator] of [
+      ["entities", Save2.shape.entities.element],
+      ["edges", Save2.shape.edges.element],
+      ["queue", Save2.shape.queue.element],
+    ] as const) {
+      for (const row of input[table]) {
+        check(
+          row && typeof row === "object" && Object.keys(row).length <= 12,
+          "invalid " + table + " row",
+        );
+        if (table === "entities")
+          for (const [k, max] of [
+            ["values", 24],
+            ["ready", 24],
+            ["bag", 16],
+          ] as const)
+            check(
+              row[k] && Object.keys(row[k]).length <= max,
+              "entity field limit " + k,
+            );
+        if (table === "edges")
+          check(
+            row.values && Object.keys(row.values).length <= 8,
+            "edge field limit",
+          );
+        if (!validator.safeParse(row).success)
+          throw new Fault(
+            "SCHEMA",
+            table + " invalid row " + String(row.id ?? row.type).slice(0, 60),
+          );
+      }
+    }
     const s = parse(Save2, input),
       old = this.#s,
       db = this.#def.db;

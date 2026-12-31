@@ -50,7 +50,7 @@ export const Save2 = z.strictObject({
   born: tick,
   removed: tick,
   entities: z.array(Entity).max(10000),
-  edges: z.array(Edge).max(50000),
+  edges: z.array(Edge).max(20000),
   queue: z.array(Job2).max(20000),
 });
 export type Row = z.infer<typeof Entity>;

@@ -14,7 +14,7 @@ export const profiles = {
   standard: {
     population: 10000,
     jobs: 20000,
-    edges: 50000,
+    edges: 20000,
     scan: 64,
     modules: 128,
     definitions: 2048,
@@ -155,6 +155,13 @@ export function readBundle(raw: string) {
           String(m.id) + " / " + t + " list limit",
         );
   }
+  for (const m of input.modules) {
+    check(m && typeof m === "object", "module object");
+    check(
+      !["actor", "target", "local", "world", "location"].includes(m.id),
+      "reserved module namespace " + m.id,
+    );
+  }
   const data = parse(Bundle, input);
   const mods = unique(data.modules),
     limits = profiles[data.profile],
@@ -192,6 +199,9 @@ export function readBundle(raw: string) {
         (db[t] as Map<string, unknown>).set(id, row);
       }
   }
+  const locationFields = new Set(
+    [...db.places.values()].flatMap((p) => Object.keys(p.fields)),
+  );
   for (const m of data.modules) {
     function requireRef(t: Table, key: unknown) {
       check(
@@ -222,8 +232,9 @@ export function readBundle(raw: string) {
           "duplicate binding",
         );
         check(
-          Object.keys(composed).length <= 32 &&
-            Object.keys(k.stock).length <= 32 &&
+          Object.keys(composed).length <= 24 &&
+            k.actions.length <= 24 &&
+            Object.keys(k.stock).length <= 16 &&
             new Set(k.slots).size === k.slots.length,
           "component or slot limit",
         );
@@ -245,7 +256,7 @@ export function readBundle(raw: string) {
       context(m.id + ".actions." + a.id, () => {
         if (a.target) requireRef("kinds", a.target);
         if (a.at) requireRef("places", a.at);
-        validateCode(a, requireRef, world, db);
+        validateCode(a, requireRef, world, db, locationFields);
       });
     for (const e of m.events)
       context(m.id + ".events." + e.id, () => {
@@ -254,7 +265,7 @@ export function readBundle(raw: string) {
           check(e.on, "filter requires subscription");
           requireRef(e.on === "finish" ? "actions" : "kinds", e.filter);
         }
-        validateCode(e, requireRef, world, db);
+        validateCode(e, requireRef, world, db, locationFields);
       });
   }
   check(population <= limits.population, "population budget", "LIMIT");
@@ -295,6 +306,7 @@ function validateCode(
   ref: (table: Table, k: unknown) => void,
   world: Bag,
   db: Catalog,
+  locationFields: Set<string>,
 ) {
   let nodes = 0;
   const locals = new Set<string>();
@@ -312,6 +324,7 @@ function validateCode(
       "field " + String(k),
     );
     const [scope, key] = k.split(".");
+    if (scope === "location") check(locationFields.has(key), "unknown " + k);
     if (scope === "world") check(Object.hasOwn(world, key), "unknown " + k);
     if (scope === "local") check(!write && locals.has(key), "undefined " + k);
     if (scope === "actor" || scope === "target") side(scope);
@@ -328,6 +341,7 @@ function validateCode(
     }
     check(Array.isArray(x), "expression");
     const [op, a, b] = x;
+    check(typeof op === "string", "expression operator");
     if (op === "not" && x.length === 2) {
       expression(a, d + 1);
       return;
