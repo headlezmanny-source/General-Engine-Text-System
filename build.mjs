@@ -25,9 +25,72 @@ for (const [name, schema] of Object.entries({
 })) {
   writeFileSync(
     "schemas/" + name + "-v2.json",
-    JSON.stringify(z.toJSONSchema(schema), null, 2) + "\n",
+    JSON.stringify(authorSchema(name, schema), null, 2) + "\n",
   );
 }
+// Input schemas include optional defaults and a recursive grammar for private author tools.
+// Runtime validation additionally enforces finite budgets and references.
+function authorSchema(name, schema) {
+  const result = z.toJSONSchema(schema, { io: "input" });
+  if (!["package", "module"].includes(name)) return result;
+  const module = name === "package" ? result.properties.modules.items : result;
+  const tuple = (op, ...args) => ({
+    type: "array",
+    prefixItems: [{ enum: op.split(" ") }, ...args],
+    minItems: args.length + 1,
+    maxItems: args.length + 1,
+  });
+  const side = { enum: ["actor", "target"] },
+    key = { type: "string", pattern: "^[A-Za-z][A-Za-z0-9_]{0,23}$" };
+  const ref = module.properties.actions.items.properties.target;
+  const field = {
+    type: "string",
+    pattern:
+      "^(actor|target|local|location|world)\\.[A-Za-z][A-Za-z0-9_]{0,23}$",
+  };
+  const x = { $ref: "#/$defs/expression" },
+    block = { $ref: "#/$defs/block" };
+  result.$defs = {
+    expression: {
+      anyOf: [
+        { type: "integer", minimum: -1e9, maximum: 1e9 },
+        field,
+        tuple("not", x),
+        tuple("+ - * min max == != < > <= >= and or", x, x),
+        tuple("qty equipped", side, ref),
+        tuple("edge", ref, key),
+        tuple("linked", ref, { const: 0 }),
+      ],
+    },
+    block: {
+      type: "array",
+      maxItems: 32,
+      items: {
+        anyOf: [
+          tuple("if", x, block),
+          tuple("let", key, x),
+          tuple("assert", x),
+          tuple("add set", field, x),
+          tuple("give take", side, ref, x),
+          tuple("transfer", side, side, ref, x),
+          tuple("equip unequip move", side, ref),
+          tuple("link unlink spawn", ref),
+          tuple("adjust", ref, key, x),
+          tuple("remove", side),
+          tuple("emit", ref, { type: "integer", minimum: 1, maximum: 1e6 }),
+        ],
+      },
+    },
+  };
+  for (const key of ["actions", "events"]) {
+    const shape = module.properties[key].items.properties;
+    shape.effects = block;
+    shape.when = x;
+    if (key === "actions") shape.score = x;
+  }
+  return result;
+}
+
 const js = (
   await build({
     entryPoints: ["packages/player/main.mjs"],

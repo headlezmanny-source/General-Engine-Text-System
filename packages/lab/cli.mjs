@@ -92,6 +92,7 @@ async function main() {
     return output({
       stats: w.stats,
       actor: id && w.inspect(id),
+      neighbors: id && w instanceof Foundation ? w.neighbors(id) : undefined,
       options: id && w.options(id),
       digest: await w.fingerprint(),
     });

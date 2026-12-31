@@ -2,6 +2,7 @@ import { writeFileSync } from "node:fs";
 import { read } from "./load.mjs";
 import { CONTENT_LIMIT, readBundle, context, tables } from "../core/modules.ts";
 import { Foundation } from "../core/foundation.ts";
+import { Engine } from "../core/engine.ts";
 import { migrateSave } from "../core/runtime.ts";
 import { check, decode, canonical } from "../core/schema.ts";
 function starter() {
@@ -61,6 +62,11 @@ async function inspectFiles(cmd, paths, options) {
     }
     return canonical(root);
   });
+  const legacy = JSON.parse(raw);
+  if (legacy.schema === 1 && cmd === "validate") {
+    const w = await Engine.open(raw);
+    return { schema: 1, game: legacy.manifest.id, hash: w.hash };
+  }
   const { data, db } = context(paths.join(" + "), () => readBundle(raw));
   const w = await Foundation.open(raw);
   const summary = {
