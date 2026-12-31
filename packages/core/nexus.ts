@@ -51,6 +51,7 @@ const kit = z.strictObject({
   links: z.array(link).max(16).optional(),
   after: ref.optional(),
   allow: z.array(ref).max(24).optional(),
+  autonomy: z.boolean().optional(),
 });
 const profile = kit.extend({ id });
 const person = kit.extend({
@@ -359,6 +360,10 @@ export function compile(raw: string) {
           dep(m, f.showIf.field);
           const first = get(fs, f.showIf.field);
           check(f.create && first.create, "visibility dependency");
+          check(
+            first.type === "int" || ["eq", "ne"].includes(f.showIf.op),
+            "visibility type",
+          );
           project(first, f.showIf.value);
         }
         put(fs, q(f), f);
@@ -419,6 +424,27 @@ export function compile(raw: string) {
     grants,
   );
   const db = def.db;
+  // A bound rule may use another module's projected field only by contract.
+  const owners = new Map<Field, string>();
+  for (const m of data.modules)
+    for (const f of m.attributes) owners.set(f, m.id);
+  const registry = unique(data.modules);
+  for (const [kind, k] of db.kinds)
+    for (const name of k.actions) {
+      const rule = db.actions.get(name)!,
+        module = registry.get(name.split(".")[0])!;
+      const visit = (x: unknown) => {
+        if (Array.isArray(x)) x.forEach(visit);
+        else if (typeof x === "string" && /^(actor|target)\./.test(x)) {
+          const [side, slot] = x.split(".");
+          const f = bounds
+            .get(side === "actor" ? kind : rule.target!)
+            ?.get(slot);
+          if (f) dep(module, owners.get(f) + "." + f.id);
+        }
+      };
+      visit([rule.when, rule.score, rule.effects]);
+    }
   function validateValues(kind: string, vs: Record<string, Value>, m?: Mod) {
     for (const [key, v] of Object.entries(vs)) {
       if (m) dep(m, key);
@@ -432,6 +458,12 @@ export function compile(raw: string) {
   }
   function validateKit(x: Kit, m?: Mod) {
     const k = get(db.kinds, x.kind);
+    check(
+      x.autonomy === undefined || k.control !== "passive",
+      "passive autonomy",
+    );
+    if (x.allow)
+      check(new Set(x.allow).size === x.allow.length, "duplicate allow");
     if (m) dep(m, x.kind);
     validateValues(x.kind, x.values ?? {}, m);
     const verify = <T>(map: Map<string, T>, key: string) => {
@@ -641,7 +673,10 @@ export function compile(raw: string) {
         const v = inputs[f.key] ?? f.default;
         project(f, v);
         vs[f.key] = v;
-        if (f.cost) cost += ((v as number) - f.min!) * f.cost;
+        if (f.cost) {
+          cost += ((v as number) - f.min!) * f.cost;
+          check(Number.isSafeInteger(cost), "point budget overflow");
+        }
       }
       check(
         Object.keys(inputs).every((k) => Object.hasOwn(vs, k)),

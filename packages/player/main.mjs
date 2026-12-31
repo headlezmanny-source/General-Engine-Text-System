@@ -369,12 +369,7 @@ async function load(raw, save, answers) {
   const next = answers
     ? await Foundation.open(raw, 42, undefined, 256, pause, answers)
     : await openWorld(raw, 42, save, 256, pause);
-  creation(
-    next.creation,
-    next.creation
-      ? (answers ?? (save ? JSON.parse(save).session.answers : null))
-      : null,
-  );
+  creation(next.creation, next.answers);
   if (next instanceof Foundation) {
     const bundle = JSON.parse(raw);
     const manual = new Set(

@@ -700,6 +700,9 @@
                     "pattern": "^[a-zA-Z][a-zA-Z0-9_]{0,23}\\.[a-zA-Z][a-zA-Z0-9_]{0,23}$"
                   }
                 },
+                "autonomy": {
+                  "type": "boolean"
+                },
                 "id": {
                   "type": "string",
                   "pattern": "^[a-zA-Z][a-zA-Z0-9_]{0,23}$"
@@ -812,6 +815,9 @@
                     "type": "string",
                     "pattern": "^[a-zA-Z][a-zA-Z0-9_]{0,23}\\.[a-zA-Z][a-zA-Z0-9_]{0,23}$"
                   }
+                },
+                "autonomy": {
+                  "type": "boolean"
                 },
                 "id": {
                   "type": "string",

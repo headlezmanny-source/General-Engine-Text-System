@@ -74,6 +74,7 @@ export class Foundation {
   #session?: PlayerSession;
   #identities = new Map<number, Identity>();
   #names = new Map<string, number>();
+  #autonomy = new Map<number, boolean>();
   #allowed = new Map<number, string[]>();
 
   #s: State;
@@ -199,12 +200,21 @@ export class Foundation {
         const id = ++initial;
         w.#identities.set(id, identity);
         w.#names.set(identity.key, id);
+        if (kit.autonomy !== undefined) w.#autonomy.set(id, kit.autonomy);
         if (kit.allow) w.#allowed.set(id, kit.allow);
       }
     } else check(answers === undefined, "creation requires ANIMA");
     if (save !== undefined) {
       await w.#load(input, pause);
-      if (ext) w.#validateSession(initial);
+      if (ext) {
+        w.#validateSession(initial);
+        for (const id of w.#identities.keys())
+          if (!w.#rows.has(id)) {
+            w.#identities.delete(id);
+            w.#autonomy.delete(id);
+            w.#allowed.delete(id);
+          }
+      }
     } else {
       for (const [k, d] of def.db.kinds)
         for (let i = 0; i < d.initial; i++) w.#create(k, 0, true);
@@ -226,6 +236,9 @@ export class Foundation {
     }
     return w;
   }
+  get answers() {
+    return structuredClone(this.#session?.answers);
+  }
   get creation() {
     return structuredClone(this.#extension?.spec ?? null);
   }
@@ -243,11 +256,14 @@ export class Foundation {
     const id = this.#names.get(key);
     return id && this.#rows.has(id) ? id : null;
   }
-  #auto(e: Row) {
+  #baseAuto(e: Row) {
     return (
-      this.#def.db.kinds.get(e.kind)!.control === "utility" &&
-      !this.#session?.party.includes(e.id)
+      (this.#extension && this.#autonomy.get(e.id)) ??
+      this.#def.db.kinds.get(e.kind)!.control === "utility"
     );
+  }
+  #auto(e: Row) {
+    return this.#baseAuto(e) && !this.#session?.party.includes(e.id);
   }
   #permitted(ids: number[]) {
     const e = this.#extension!.data.entry;
@@ -316,7 +332,7 @@ export class Foundation {
       (id) =>
         !ids.includes(id) &&
         !this.#busy.has(id) &&
-        this.#def.db.kinds.get(this.#rows.get(id)!.kind)!.control === "utility",
+        this.#baseAuto(this.#rows.get(id)!),
     );
     const cancel = ids
       .map((id) => this.#busy.get(id))
@@ -488,7 +504,7 @@ export class Foundation {
     this.#rows.set(id, e);
     this.#index(e, true);
     s.born++;
-    if (k.control === "utility") {
+    if (this.#extension ? this.#baseAuto(e) : k.control === "utility") {
       s.rng = next(s.rng);
       this.#schedule(
         "wake",
@@ -521,6 +537,7 @@ export class Foundation {
       delete session.turns[id];
       this.#identities.delete(id);
       this.#allowed.delete(id);
+      this.#autonomy.delete(id);
       if (session.party.includes(id)) {
         session.party = session.party.filter((i) => i !== id);
         if (!session.party.length) {
