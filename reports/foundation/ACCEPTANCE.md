@@ -76,6 +76,10 @@ node packages/lab/cli.mjs migrate games/petri-dish.json --load tests/fixtures/ge
 node packages/lab/cli.mjs run petri-dish --load "$out/wrapped.json" --days 20
 ```
 
+## 浏览器复验记录
+
+[CI 52911128165](https://github.com/headlezmanny-source/General-Engine-Text-System/actions/runs/52911128165) 和 [CI 52911304808](https://github.com/headlezmanny-source/General-Engine-Text-System/actions/runs/52911304808) 在拒绝坏档后等待 download 事件超过 6 秒，发生在连续多次导出时。日志没有确认根因。测试现在把各场景的文件往返放在独立离线浏览器上下文中，同时另测同一页面依次切换三种场景并推进一天。保留全部存档比对和 6 秒超时，额外核验错误原因及下载状态。调整后本机连续三次 v2 输出与 browser-v2.json 逐字节一致。只改测试和记录，播放器与内核未变。高频连续导出的浏览器差异仍值得跟踪。
+
 ## 安全与下一检查点
 
 存档兼容指纹不提供身份认证或防作弊。导入会构造完整对象，字节与节点上限不能保证低端设备流畅。内容没有主机脚本、网络和文件访问权限，但解释执行仍可能耗尽单次推进预算。跨调用反复推进可持续消耗 CPU。外部指令属于受信操作。运行时检查实体与库存引用，作者自定义整数没有通用引用类型。此阶段未做第三方安全审计。

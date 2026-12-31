@@ -10,42 +10,47 @@ const browser = await chromium.launch({
 });
 const checks = [],
   errors = [];
+async function session(width) {
+  const p = await browser.newPage({
+    viewport: { width, height: 880 },
+    offline: true,
+    acceptDownloads: true,
+  });
+  p.setDefaultTimeout(6000);
+  p.on("pageerror", (e) => errors.push(e.message));
+  p.on("console", (m) => {
+    if (m.type() === "error") errors.push(m.text());
+  });
+  p.on("request", (r) => {
+    if (/^https?:/.test(r.url())) errors.push(r.url());
+  });
+  const sel = (s) => p.locator(s);
+  await p.goto(new URL("../dist/index.html", import.meta.url).href);
+  await sel('[data-action="goFarm"]').waitFor();
+  async function upload(raw, button = "#load") {
+    const [f] = await Promise.all([
+      p.waitForEvent("filechooser"),
+      sel(button).click(),
+    ]);
+    await f.setFiles({
+      name: "x.json",
+      mimeType: "application/json",
+      buffer: Buffer.from(raw),
+    });
+  }
+  const download = async () => {
+    const [d] = await Promise.all([
+      p.waitForEvent("download"),
+      sel("#save").click(),
+    ]);
+    assert.equal(await d.failure(), null);
+    return readFileSync(await d.path(), "utf8");
+  };
+  return { p, sel, upload, download };
+}
 try {
   for (const width of [1366, 390]) {
-    const p = await browser.newPage({
-      viewport: { width, height: 880 },
-      offline: true,
-      acceptDownloads: true,
-    });
-    p.setDefaultTimeout(6000);
-    p.on("pageerror", (e) => errors.push(e.message));
-    p.on("console", (m) => {
-      if (m.type() === "error") errors.push(m.text());
-    });
-    p.on("request", (r) => {
-      if (/^https?:/.test(r.url())) errors.push(r.url());
-    });
-    const sel = (s) => p.locator(s);
-    await p.goto(new URL("../dist/index.html", import.meta.url).href);
-    await sel('[data-action="goFarm"]').waitFor();
-    async function upload(raw, button = "#load") {
-      const [f] = await Promise.all([
-        p.waitForEvent("filechooser"),
-        sel(button).click(),
-      ]);
-      await f.setFiles({
-        name: "x.json",
-        mimeType: "application/json",
-        buffer: Buffer.from(raw),
-      });
-    }
-    const download = async () => {
-      const [d] = await Promise.all([
-        p.waitForEvent("download"),
-        sel("#save").click(),
-      ]);
-      return readFileSync(await d.path(), "utf8");
-    };
+    const { p, sel, upload, download } = await session(width);
     await upload(
       await migrateSave(
         sample(),
@@ -56,7 +61,20 @@ try {
       document.getElementById("time").textContent.includes("D011"),
     );
     assert.equal(JSON.parse(await download()).clock, 240);
-    for (const name of ["hospital", "settlement", "expedition"]) {
+    // Preserve continuous switching coverage, isolate each scenario's downloads.
+    const names = ["hospital", "settlement", "expedition"];
+    for (const name of names) {
+      await sel("#games").selectOption(name);
+      await p.waitForFunction(
+        (n) => document.getElementById("title").textContent === n,
+        name,
+      );
+      assert.match(await sel("#time").textContent(), /D001/);
+      await sel("#day").click();
+      assert.match(await sel("#time").textContent(), /D002/);
+    }
+    for (const name of names) {
+      const { p, sel, upload, download } = await session(width);
       const raw = readFileSync("games/foundation/" + name + ".json", "utf8"),
         w = await Foundation.open(raw);
       await sel("#games").selectOption(name);
@@ -104,7 +122,12 @@ try {
       broken.modules = {};
       await upload(JSON.stringify(broken));
       await sel("#error").waitFor({ state: "visible" });
+      assert.match(
+        await sel("#error").textContent(),
+        /module fingerprint mismatch/,
+      );
       await match("invalid import retained state");
+      await p.close();
     }
     const mod = JSON.parse(
       readFileSync("games/foundation/settlement.json", "utf8"),
