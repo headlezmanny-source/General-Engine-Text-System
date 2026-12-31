@@ -99,6 +99,27 @@ function fixture(n) {
       ],
     });
   }
+  if (n === 10000) {
+    // Preserve 500 destinations and 9500 senders without exceeding per-module authoring budgets.
+    const modules = Array.from({ length: 10 }, (_, i) => {
+      const id = "region" + i;
+      const part = {
+        ...m,
+        id,
+        places: m.places.slice(i * 50, i * 50 + 50),
+        kinds: m.kinds.slice(i * 100, i * 100 + 100),
+        actions: m.actions.slice(i * 50, i * 50 + 50),
+      };
+      if (i) {
+        part.events = [];
+        part.world = {};
+      }
+      return JSON.parse(
+        JSON.stringify(part).replaceAll("laboratory.", id + "."),
+      );
+    });
+    return JSON.stringify({ schema: 2, id: "net", modules });
+  }
   return JSON.stringify({ schema: 2, id: "net", modules: [m] });
 }
 async function record(label, raw, w, day, windows, elapsed, cpuMs) {
@@ -396,7 +417,8 @@ if (mode === "century") {
   await horizon(1000, [365, 3650, 18250, 36500], "century");
   report.loss = 1 - report.rows.at(-1).rate / report.rows[0].rate;
   if (report.loss > 0.2) process.exitCode = 1;
-} else if (mode === "stress") await stress();
+} else if (mode === "large") await horizon(10000, [30], "10k");
+else if (mode === "stress") await stress();
 else if (mode === "quick") await horizon(1000, [30], "quick");
 else throw Error(mode);
 report.totalMs = now() - start;
