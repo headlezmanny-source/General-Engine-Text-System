@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'sha256-HASH'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>GETS · 世界观察站</title>
+    <style>
+      /*THEME*/
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong
+        ><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+          <path
+            fill="#eb673b"
+            d="M0 4h32l-5 7H12l-6 10h13l2-3h-8l3-5h15L21 28H0z"
+          />
+        </svg>
+        GETS <small>GENESIS</small></strong
+      >
+      <nav>
+        <select id="games" aria-label="切换世界">
+          <option value="petri-dish">潮汐镇</option>
+          <option value="relay">极夜观测站</option>
+        </select>
+        <button id="reset">重开</button><button id="custom">载入游戏包</button
+        ><button id="load">读档</button><button id="save">存档 ↓</button>
+        <input type="file" accept=".json" id="file" hidden />
+      </nav>
+    </header>
+    <main>
+      <div id="error" role="alert"></div>
+      <section id="hero">
+        <div>
+          <div class="mono" id="plate"></div>
+          <h1 id="title"></h1>
+          <p id="intro"></p>
+        </div>
+        <svg class="horizon" viewBox="0 0 520 210" aria-hidden="true">
+          <defs>
+            <pattern
+              id="stripes"
+              width="6"
+              height="5"
+              patternUnits="userSpaceOnUse"
+            >
+              <rect width="6" height="2" fill="#223632" />
+            </pattern>
+            <linearGradient id="fade">
+              <stop stop-color="#e9e5d5" />
+              <stop offset="1" stop-color="#e9e5d5" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <circle cx="332" cy="93" r="69" fill="#ee6436" />
+          <path
+            fill="#9fae9d"
+            d="M0 138L82 102l33 11 90-70 32 34 18-4 59 57 98-69 20 4 40-36 48 36v104H0z"
+          />
+          <path
+            fill="#4b665a"
+            d="M0 143l122-36 26 6 69-28 117 60 62-31 46 5 78-30v80H0z"
+          />
+          <path
+            fill="#213833"
+            d="M0 187l67-42 103-20 101 24 100-1 52-17 97-13v92H0z"
+          />
+          <path fill="#e9e5d5" d="M0 153h520v57H0z" />
+          <path fill="url(#stripes)" d="M0 157h520v53H0z" />
+          <path
+            fill="#e9e5d5"
+            d="M260 155h79l-32 10 49 5-83 7 20 9-154 24H79l170-27-29-7 93-5-53-4 42-9z"
+          />
+          <path
+            d="M382 150l6-57h11l5 57m-22-62 12-12 12 12zM371 150v-21l-15-11-15 11v21zm-55 0v-15l-21-13-21 13v15z"
+            fill="#20312d"
+          />
+          <path
+            d="M385 92h18m-14-5v8m10-8v8m-5-17V64M75 47q10-1 15 8 7-11 18-10m8-15q7-1 13 6 5-8 14-7"
+            stroke="#20312d"
+            stroke-width="2"
+            fill="none"
+          />
+          <path fill="url(#fade)" d="M0 0h150v210H0z" />
+        </svg>
+      </section>
+      <section class="bar">
+        <div>
+          <span class="live"></span><b id="location"></b>
+          <time id="time"></time>
+        </div>
+        <div>
+          <button id="hour">+1 时</button><button id="day">+1 天</button
+          ><button id="next">推进至完成 →</button>
+        </div>
+      </section>
+      <div class="grid">
+        <section>
+          <h2>下一步 <small>ACTIONS</small></h2>
+          <div id="actions"></div>
+          <details id="requirements">
+            <summary>查看行动条件与消耗</summary>
+            <div id="why"></div>
+          </details>
+          <h2>现场记录 <small>FIELD NOTES</small></h2>
+          <div id="log" aria-live="polite"></div>
+        </section>
+        <aside>
+          <h2>个人状态 <small>PLAYER</small></h2>
+          <div id="attrs"></div>
+          <h2>世界状态 <small>WORLD</small></h2>
+          <div id="world"></div>
+          <h2>观察对象 <small>INSPECT</small></h2>
+          <select id="who" aria-label="人物"></select>
+          <div id="inspect"></div>
+        </aside>
+      </div>
+      <footer class="mono">
+        GETS / 001　·　LOCAL SESSION　 <span id="events"></span>
+      </footer>
+    </main>
+    <!-- ZOD_NOTICE -->
+    <script>
+      /*BUNDLE*/
+    </script>
+  </body>
+</html>

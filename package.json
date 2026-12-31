@@ -1,0 +1,29 @@
+{
+  "name": "gets-genesis",
+  "version": "0.1.0-rc.1",
+  "private": true,
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "node benchmarks/lint.mjs && prettier --check packages tests benchmarks research/*.mjs build.mjs",
+    "lab": "node packages/lab/cli.mjs",
+    "browser": "node tests/browser.mjs",
+    "bench": "node --expose-gc benchmarks/run.mjs"
+  },
+  "dependencies": {
+    "zod": "4.1.12"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "fast-check": "4.3.0",
+    "typescript": "5.9.3",
+    "prettier": "3.6.2",
+    "playwright-core": "1.56.1"
+  }
+}

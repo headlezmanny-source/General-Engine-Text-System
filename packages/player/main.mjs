@@ -1,0 +1,213 @@
+import { Engine } from "../core/engine.ts";
+import {
+  readPackage,
+  check,
+  PACKAGE_BYTES,
+  SAVE_BYTES,
+} from "../core/schema.ts";
+import petri from "../../games/petri-dish.json";
+import relay from "../../games/relay.json";
+const $ = (id) => document.getElementById(id);
+const games = new Map(
+  [petri, relay].map((g) => [g.manifest.id, JSON.stringify(g)]),
+);
+let game,
+  w,
+  source,
+  you,
+  loading = false,
+  packageMode = false;
+function node(tag, text) {
+  const el = document.createElement(tag);
+  el.textContent = String(text);
+  return el;
+}
+function fields(target, obj) {
+  $(target).replaceChildren(
+    ...Object.entries(obj).map(([k, v]) => {
+      const row = node("div", k);
+      row.className = "field";
+      row.append(node("b", v));
+      return row;
+    }),
+  );
+}
+const place = (id) => game.locations.find((l) => l.id === id).label;
+const stamp = (t) =>
+  "D" +
+  String(Math.floor(t / game.day) + 1).padStart(3, "0") +
+  " / " +
+  String(t % game.day).padStart(2, "0") +
+  " h";
+function inspect() {
+  const id = $("who").value;
+  if (!id) return $("inspect").replaceChildren();
+  const e = w.inspect(id);
+  fields("inspect", {
+    位置: place(e.at),
+    行动: e.pending?.action ?? "—",
+    ...e.values,
+  });
+}
+function render() {
+  const e = you && w.inspect(you),
+    stats = w.stats;
+  $("location").textContent = e ? place(e.at) : "观察模式";
+  $("time").textContent = stamp(w.time);
+  $("events").textContent = stats.events + " EVENTS";
+  $("next").disabled = !e?.pending;
+  fields("attrs", e?.values ?? {});
+  fields("world", stats.world);
+  $("actions").replaceChildren();
+  $("requirements").hidden = !e;
+  $("why").replaceChildren();
+  if (e)
+    for (const opt of w.options(you)) {
+      const a = game.actions.find((a) => a.id === opt.action);
+      const info = [];
+      if (a.at.length) info.push(a.at.map(place).join(" / "));
+      if (a.peers) info.push("同处至少 " + a.peers + " 人同行");
+      for (const [k, op, v] of a.when)
+        info.push(
+          k +
+            " " +
+            { ge: "≥", le: "≤", eq: "=", lt: "<", gt: ">" }[op] +
+            " " +
+            v,
+        );
+      for (const [k, v] of Object.entries(a.cost))
+        info.push("消耗 " + k + " × " + v);
+      if (opt.reason === "cooldown")
+        info.push("冷却至 " + stamp(e.ready[a.id]));
+      if (a.to) info.push("需有相邻路线");
+      const row = node(
+        "p",
+        (opt.reason ? "· " : "✓ ") +
+          a.label +
+          "　" +
+          (info.join("，") || "无额外条件"),
+      );
+      $("why").append(row);
+    }
+  if (e?.pending) {
+    const a = game.actions.find((x) => x.id === e.pending.action);
+    $("actions").append(
+      node("p", a.label + " · 还需 " + (e.pending.at - w.time) + " 时"),
+    );
+  } else if (e)
+    for (const a of w.options(you).filter((a) => !a.reason)) {
+      const b = node("button", a.label);
+      b.dataset.action = a.action;
+      b.append(node("span", a.duration + " h ↗"));
+      b.onclick = () =>
+        guard(() => {
+          w.intent(you, a.action);
+          render();
+        });
+      $("actions").append(b);
+    }
+  if (!$("actions").childElementCount)
+    $("actions").append(node("p", "暂无可选行动，可以推进时间。"));
+  const log = w
+    .history()
+    .filter((r) => r.text)
+    .reverse();
+  const rows = log.slice(0, 9);
+  const personal = log.find((r) => r.actor === you);
+  if (personal && !rows.includes(personal)) rows.unshift(personal);
+  $("log").replaceChildren(
+    ...rows.map((r) => {
+      const p = node("p", r.text);
+      p.prepend(node("span", stamp(r.time)));
+      if (r.actor === you) p.className = "mine";
+      return p;
+    }),
+  );
+  if (!rows.length)
+    $("log").append(
+      node("p", "时间已暂停。选择行动后推进时间，查看世界的变化。"),
+    );
+  inspect();
+}
+async function load(raw, save) {
+  const g = readPackage(raw),
+    next = await Engine.open(raw, 42, save, 256);
+  source = raw;
+  game = g;
+  w = next;
+  const manual = g.groups.find((p) => p.controller === "manual");
+  you = manual ? manual.id + ":1" : null;
+  $("title").textContent = g.manifest.title;
+  $("intro").textContent = g.manifest.intro;
+  $("plate").textContent =
+    "WORLD / " +
+    g.manifest.id.toUpperCase() +
+    "　·　" +
+    w.stats.population +
+    " ENTITIES";
+  $("who").replaceChildren(
+    ...w
+      .snapshot()
+      .entities.filter((e) => e.id !== you)
+      .slice(0, 200)
+      .map((e) => new Option(e.id, e.id)),
+  );
+  render();
+}
+async function guard(fn) {
+  if (loading) return;
+  loading = true;
+  $("error").textContent = "";
+  try {
+    await fn();
+  } catch (e) {
+    $("error").textContent = e.message;
+  } finally {
+    loading = false;
+  }
+}
+$("games").onchange = () => guard(() => load(games.get($("games").value)));
+$("who").onchange = inspect;
+$("reset").onclick = () => guard(() => load(source));
+for (const key of ["day", "hour", "next"])
+  $(key).onclick = () =>
+    guard(() => {
+      try {
+        w.advance(
+          key === "next"
+            ? w.inspect(you).pending.at
+            : w.time + (key === "day" ? w.day : 1),
+          100000,
+        );
+      } finally {
+        render();
+      }
+    });
+$("save").onclick = () =>
+  guard(() => {
+    const a = node("a", "");
+    a.download = game.manifest.id + ".save.json";
+    a.href = URL.createObjectURL(
+      new Blob([w.save()], { type: "application/json" }),
+    );
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  });
+for (const k of ["load", "custom"])
+  $(k).onclick = () => {
+    packageMode = k === "custom";
+    $("file").click();
+  };
+$("file").onchange = () =>
+  guard(async () => {
+    const file = $("file").files[0];
+    $("file").value = "";
+    if (!file) return;
+    check(file.size <= (packageMode ? PACKAGE_BYTES : SAVE_BYTES), "文件过大");
+    const raw = await file.text();
+    if (packageMode) {
+      await load(raw);
+      $("games").selectedIndex = -1;
+    } else await load(source, raw);
+  });
+guard(() => load(games.get("petri-dish")));

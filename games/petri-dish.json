@@ -1,0 +1,454 @@
+{
+  "schema": 1,
+  "manifest": {
+    "id": "petri-dish",
+    "title": "潮汐镇",
+    "intro": "清晨，最后一班渡船离了港。镇上只剩一座农场。你可以去收割，也可以先到广场听听邻居的打算。",
+    "version": "1.0"
+  },
+  "day": 24,
+  "idle": 6,
+  "spread": 24,
+  "attributes": [
+    {
+      "id": "food",
+      "scope": "world",
+      "type": "int",
+      "min": 0,
+      "max": 1000000000000
+    },
+    {
+      "id": "yield",
+      "scope": "world",
+      "type": "int",
+      "min": 0,
+      "max": 10
+    },
+    {
+      "id": "produced",
+      "scope": "world",
+      "type": "int",
+      "min": 0,
+      "max": 1000000000000
+    },
+    {
+      "id": "meals",
+      "scope": "world",
+      "type": "int",
+      "min": 0,
+      "max": 1000000000000
+    },
+    {
+      "id": "chats",
+      "scope": "world",
+      "type": "int",
+      "min": 0,
+      "max": 1000000000000
+    },
+    {
+      "id": "hunger",
+      "scope": "self",
+      "type": "int",
+      "min": 0,
+      "max": 12
+    },
+    {
+      "id": "energy",
+      "scope": "self",
+      "type": "int",
+      "min": 0,
+      "max": 10
+    },
+    {
+      "id": "coins",
+      "scope": "self",
+      "type": "int",
+      "min": 0,
+      "max": 1000000000000
+    },
+    {
+      "id": "solitude",
+      "scope": "self",
+      "type": "int",
+      "min": 0,
+      "max": 12
+    }
+  ],
+  "world": {
+    "food": 30,
+    "yield": 2,
+    "produced": 0,
+    "meals": 0,
+    "chats": 0
+  },
+  "locations": [
+    {
+      "id": "home",
+      "label": "住宅",
+      "edges": [
+        "farm",
+        "market",
+        "square"
+      ]
+    },
+    {
+      "id": "farm",
+      "label": "农场",
+      "edges": [
+        "home",
+        "market",
+        "square"
+      ]
+    },
+    {
+      "id": "market",
+      "label": "集市",
+      "edges": [
+        "home",
+        "farm",
+        "square"
+      ]
+    },
+    {
+      "id": "square",
+      "label": "广场",
+      "edges": [
+        "home",
+        "farm",
+        "market"
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "you",
+      "count": 1,
+      "at": "home",
+      "controller": "manual",
+      "values": {
+        "hunger": 3,
+        "energy": 6,
+        "coins": 3,
+        "solitude": 2
+      },
+      "actions": [
+        "harvest",
+        "buy",
+        "rest",
+        "talk",
+        "goHome",
+        "goFarm",
+        "goMarket",
+        "goSquare",
+        "wait"
+      ]
+    },
+    {
+      "id": "unit",
+      "count": 29,
+      "at": "home",
+      "controller": "utility",
+      "values": {
+        "hunger": 3,
+        "energy": 6,
+        "coins": 3,
+        "solitude": 2
+      },
+      "actions": [
+        "harvest",
+        "buy",
+        "rest",
+        "talk",
+        "goHome",
+        "goFarm",
+        "goMarket",
+        "goSquare",
+        "wait"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "harvest",
+      "label": "收割领薪",
+      "at": [
+        "farm"
+      ],
+      "base": 30,
+      "duration": 20,
+      "text": "{actor} 完成了收割，粮仓现有 {food} 份口粮。",
+      "when": [],
+      "effects": [
+        [
+          "coins",
+          "add",
+          3
+        ],
+        [
+          "food",
+          "add",
+          "yield"
+        ],
+        [
+          "produced",
+          "add",
+          "yield"
+        ]
+      ],
+      "cost": {
+        "energy": 3
+      },
+      "weights": {},
+      "cooldown": 8
+    },
+    {
+      "id": "buy",
+      "label": "购买一餐",
+      "at": [
+        "market"
+      ],
+      "base": 50,
+      "duration": 10,
+      "text": "{actor} 买下热汤，余款 {coins}。",
+      "when": [
+        [
+          "hunger",
+          "ge",
+          4
+        ]
+      ],
+      "effects": [
+        [
+          "hunger",
+          "clamp",
+          -7
+        ],
+        [
+          "meals",
+          "add",
+          1
+        ]
+      ],
+      "cost": {
+        "food": 1,
+        "coins": 2
+      },
+      "weights": {
+        "hunger": 4
+      },
+      "cooldown": 0
+    },
+    {
+      "id": "rest",
+      "label": "熄灯休息",
+      "at": [
+        "home"
+      ],
+      "base": 19,
+      "duration": 18,
+      "text": "{actor} 在港湾的汽笛声中醒来。",
+      "when": [
+        [
+          "energy",
+          "le",
+          7
+        ]
+      ],
+      "effects": [
+        [
+          "energy",
+          "set",
+          10
+        ]
+      ],
+      "cost": {},
+      "weights": {
+        "energy": -2
+      },
+      "cooldown": 0
+    },
+    {
+      "id": "talk",
+      "label": "邻里交流",
+      "at": [
+        "square"
+      ],
+      "base": 25,
+      "duration": 10,
+      "text": "{actor} 和邻居聊起了渡船。",
+      "when": [
+        [
+          "solitude",
+          "ge",
+          4
+        ]
+      ],
+      "effects": [
+        [
+          "solitude",
+          "set",
+          0
+        ],
+        [
+          "chats",
+          "add",
+          1
+        ]
+      ],
+      "cost": {},
+      "weights": {
+        "solitude": 2
+      },
+      "cooldown": 0,
+      "peers": 1
+    },
+    {
+      "id": "goHome",
+      "label": "返回住宅",
+      "at": [],
+      "base": 16,
+      "duration": 8,
+      "text": "{actor} 回到了{place}。",
+      "when": [
+        [
+          "energy",
+          "le",
+          6
+        ]
+      ],
+      "effects": [],
+      "cost": {},
+      "weights": {
+        "energy": -2
+      },
+      "cooldown": 0,
+      "to": "home"
+    },
+    {
+      "id": "goFarm",
+      "label": "前往农场",
+      "at": [],
+      "base": 20,
+      "duration": 8,
+      "text": "{actor} 走进{place}，等候开工。",
+      "when": [
+        [
+          "energy",
+          "ge",
+          4
+        ]
+      ],
+      "effects": [],
+      "cost": {},
+      "weights": {
+        "coins": -2
+      },
+      "cooldown": 0,
+      "to": "farm"
+    },
+    {
+      "id": "goMarket",
+      "label": "前往集市",
+      "at": [],
+      "base": 27,
+      "duration": 8,
+      "text": "{actor} 抵达{place}，摊头还有 {food} 份口粮。",
+      "when": [
+        [
+          "coins",
+          "ge",
+          2
+        ],
+        [
+          "food",
+          "gt",
+          0
+        ],
+        [
+          "hunger",
+          "ge",
+          4
+        ]
+      ],
+      "effects": [],
+      "cost": {},
+      "weights": {
+        "hunger": 3
+      },
+      "cooldown": 0,
+      "to": "market"
+    },
+    {
+      "id": "goSquare",
+      "label": "前往广场",
+      "at": [],
+      "base": 5,
+      "duration": 8,
+      "text": "{actor} 穿过石桥，来到{place}。",
+      "when": [
+        [
+          "solitude",
+          "ge",
+          7
+        ]
+      ],
+      "effects": [],
+      "cost": {},
+      "weights": {
+        "solitude": 2
+      },
+      "cooldown": 0,
+      "to": "square"
+    },
+    {
+      "id": "wait",
+      "label": "岸边等待",
+      "at": [],
+      "base": -100,
+      "duration": 12,
+      "text": "{actor} 望着潮水涨落。",
+      "when": [],
+      "effects": [],
+      "cost": {},
+      "weights": {},
+      "cooldown": 0
+    }
+  ],
+  "rules": [
+    {
+      "id": "metabolism",
+      "on": "*",
+      "when": [],
+      "effects": [
+        [
+          "hunger",
+          "clamp",
+          1
+        ],
+        [
+          "solitude",
+          "clamp",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fatigue",
+      "on": "*",
+      "when": [
+        [
+          "hunger",
+          "ge",
+          10
+        ]
+      ],
+      "effects": [
+        [
+          "energy",
+          "clamp",
+          -1
+        ]
+      ]
+    }
+  ]
+}
