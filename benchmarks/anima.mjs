@@ -237,6 +237,7 @@ async function stress() {
     const p = fixture("modern");
     p.modules[0].batches = [];
     p.modules[0].events = [];
+    delete p.entry.creator.after;
     const a = await open(p);
     t = now();
     for (let i = 0; i < 10000; i++) {
