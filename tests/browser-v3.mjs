@@ -86,13 +86,11 @@ try {
       }
       const save = await match("pending");
       await p.click("#day");
-      await p
-        .locator("#file")
-        .setInputFiles({
-          name: "pending.json",
-          mimeType: "application/json",
-          buffer: Buffer.from(save),
-        });
+      await p.locator("#file").setInputFiles({
+        name: "pending.json",
+        mimeType: "application/json",
+        buffer: Buffer.from(save),
+      });
       await p.waitForFunction(() =>
         document.querySelector("#time").textContent.includes("D001"),
       );
