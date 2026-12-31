@@ -1,0 +1,21 @@
+{
+  "schema": 2,
+  "id": "signal",
+  "modules": [
+    {
+      "id": "sky",
+      "version": "1",
+      "places": [{"id":"ridge"}],
+      "world": {"open":0,"windows":0},
+      "events": [
+        {
+          "id":"weather","start":1,"every":12,
+          "effects":[
+            ["set","world.open",["not","world.open"]],
+            ["if","world.open",[["add","world.windows",1]]]
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -26,8 +26,13 @@ jobs:
       - run: npm run typecheck && npm run lint && npm run build
       - run: git diff --exit-code schemas && npm test
       - run: npm run lab -- verify && npm run bench -- fast
+      - run: npm run evidence && npm run bench:foundation -- quick
+      - run: node benchmarks/contention.mjs | cmp - reports/foundation/contention.json
       - run: CHROME=$(command -v google-chrome) npm run browser
       - if: github.event_name == 'workflow_dispatch' && inputs.stress
         run: |
           node --max-old-space-size=512 --expose-gc benchmarks/run.mjs matrix 300
           node --max-old-space-size=512 --expose-gc benchmarks/run.mjs longitudinal 600
+          npm run bench:foundation -- stress
+          node --expose-gc --max-old-space-size=512 benchmarks/edges.mjs
+          npm run bench:foundation -- century

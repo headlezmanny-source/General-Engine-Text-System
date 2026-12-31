@@ -1,5 +1,7 @@
 # Authoring contract · v1
 
+This document describes GENESIS v1. Start new FOUNDATION packages with [the v2 contract](AUTHORING_V2.md).
+
 Start with [relay](../games/relay.json) or [Petri Dish](../games/petri-dish.json). JSON Schemas describe structural shape. The runtime additionally checks bounds, scopes, topology, uniqueness, references and pending job consistency. Only JSON is supported. Standard JSON.parse resolves repeated object member names to the last value. Define IDs in arrays, where duplicates are rejected.
 
 | Section | Meaning |

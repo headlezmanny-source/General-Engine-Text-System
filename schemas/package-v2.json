@@ -1,0 +1,806 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "type": "number",
+      "const": 2
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z][a-zA-Z0-9_]{0,23}$"
+    },
+    "profile": {
+      "default": "standard",
+      "type": "string",
+      "enum": [
+        "small",
+        "standard"
+      ]
+    },
+    "day": {
+      "default": 24,
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+    },
+    "spread": {
+      "default": 12,
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+    },
+    "idle": {
+      "default": 6,
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+    },
+    "modules": {
+      "minItems": 1,
+      "maxItems": 128,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z][a-zA-Z0-9_]{0,23}$"
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "needs": {
+            "default": {},
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "pattern": "^[a-zA-Z][a-zA-Z0-9_]{0,23}$"
+            },
+            "additionalProperties": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          "world": {
+            "default": {},
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "pattern": "^[a-zA-Z][a-zA-Z0-9_]{0,23}$"
+            },
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": -1000000000,
+              "maximum": 1000000000
+            }
+          },
+          "places": {
+            "default": [],
+            "maxItems": 512,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z][a-zA-Z0-9_]{0,23}$"
+                },
+                "fields": {
+                  "default": {},
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z][a-zA-Z0-9_]{0,23}$"
+                  },
+                  "additionalProperties": {
+                    "type": "integer",
+                    "minimum": -1000000000,
+                    "maximum": 1000000000
+                  }
+                },
+                "exits": {
+                  "default": [],
+                  "maxItems": 32,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z][a-zA-Z0-9_]{0,23}\\.[a-zA-Z][a-zA-Z0-9_]{0,23}$"
+                  }
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "components": {
+            "default": [],
+            "maxItems": 512,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z][a-zA-Z0-9_]{0,23}$"
+                },
+                "fields": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z][a-zA-Z0-9_]{0,23}$"
+                  },
+                  "additionalProperties": {
+                    "type": "integer",
+                    "minimum": -1000000000,
+                    "maximum": 1000000000
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "fields"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "kinds": {
+            "default": [],
+            "maxItems": 512,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z][a-zA-Z0-9_]{0,23}$"
+                },
+                "using": {
+                  "default": [],
+                  "maxItems": 32,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z][a-zA-Z0-9_]{0,23}\\.[a-zA-Z][a-zA-Z0-9_]{0,23}$"
+                  }
+                },
+                "fields": {
+                  "default": {},
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z][a-zA-Z0-9_]{0,23}$"
+                  },
+                  "additionalProperties": {
+                    "type": "integer",
+                    "minimum": -1000000000,
+                    "maximum": 1000000000
+                  }
+                },
+                "actions": {
+                  "default": [],
+                  "maxItems": 32,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z][a-zA-Z0-9_]{0,23}\\.[a-zA-Z][a-zA-Z0-9_]{0,23}$"
+                  }
+                },
+                "control": {
+                  "default": "passive",
+                  "type": "string",
+                  "enum": [
+                    "utility",
+                    "manual",
+                    "passive"
+                  ]
+                },
+                "capacity": {
+                  "default": 0,
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "slots": {
+                  "default": [],
+                  "maxItems": 8,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z][a-zA-Z0-9_]{0,23}$"
+                  }
+                },
+                "stock": {
+                  "default": {},
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z][a-zA-Z0-9_]{0,23}\\.[a-zA-Z][a-zA-Z0-9_]{0,23}$"
+                  },
+                  "additionalProperties": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000000
+                  }
+                },
+                "initial": {
+                  "default": 0,
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10000
+                },
+                "place": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z][a-zA-Z0-9_]{0,23}\\.[a-zA-Z][a-zA-Z0-9_]{0,23}$"
+                }
+              },
+              "required": [
+                "id",
+                "place"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "items": {
+            "default": [],
+            "maxItems": 512,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z][a-zA-Z0-9_]{0,23}$"
+                },
+                "unique": {
+                  "default": false,
+                  "type": "boolean"
+                },
+                "slot": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z][a-zA-Z0-9_]{0,23}$"
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "relations": {
+            "default": [],
+            "maxItems": 512,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z][a-zA-Z0-9_]{0,23}$"
+                },
+                "directed": {
+                  "default": true,
+                  "type": "boolean"
+                },
+                "limit": {
+                  "default": 128,
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 256
+                },
+                "fields": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z][a-zA-Z0-9_]{0,23}$"
+                  },
+                  "additionalProperties": {
+                    "type": "integer",
+                    "minimum": -1000000000,
+                    "maximum": 1000000000
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "fields"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "actions": {
+            "default": [],
+            "maxItems": 512,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z][a-zA-Z0-9_]{0,23}$"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "target": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z][a-zA-Z0-9_]{0,23}\\.[a-zA-Z][a-zA-Z0-9_]{0,23}$"
+                },
+                "at": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z][a-zA-Z0-9_]{0,23}\\.[a-zA-Z][a-zA-Z0-9_]{0,23}$"
+                },
+                "when": {
+                  "$ref": "#/$defs/expression"
+                },
+                "score": {
+                  "$ref": "#/$defs/expression"
+                },
+                "priority": {
+                  "default": 0,
+                  "type": "integer",
+                  "minimum": -1000000000,
+                  "maximum": 1000000000
+                },
+                "inertia": {
+                  "default": 0,
+                  "type": "integer",
+                  "minimum": -1000000000,
+                  "maximum": 1000000000
+                },
+                "duration": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000000
+                },
+                "cooldown": {
+                  "default": 0,
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "effects": {
+                  "$ref": "#/$defs/block"
+                }
+              },
+              "required": [
+                "id",
+                "duration",
+                "effects"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "events": {
+            "default": [],
+            "maxItems": 512,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z][a-zA-Z0-9_]{0,23}$"
+                },
+                "start": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000000
+                },
+                "every": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000000
+                },
+                "on": {
+                  "type": "string",
+                  "enum": [
+                    "create",
+                    "delete",
+                    "finish"
+                  ]
+                },
+                "filter": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z][a-zA-Z0-9_]{0,23}\\.[a-zA-Z][a-zA-Z0-9_]{0,23}$"
+                },
+                "when": {
+                  "$ref": "#/$defs/expression"
+                },
+                "effects": {
+                  "$ref": "#/$defs/block"
+                }
+              },
+              "required": [
+                "id",
+                "effects"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "version"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "id",
+    "modules"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "expression": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": -1000000000,
+          "maximum": 1000000000
+        },
+        {
+          "type": "string",
+          "pattern": "^(actor|target|local|location|world)\\.[A-Za-z][A-Za-z0-9_]{0,23}$"
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "enum": [
+                "not"
+              ]
+            },
+            {
+              "$ref": "#/$defs/expression"
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "enum": [
+                "+",
+                "-",
+                "*",
+                "min",
+                "max",
+                "==",
+                "!=",
+                "<",
+                ">",
+                "<=",
+                ">=",
+                "and",
+                "or"
+              ]
+            },
+            {
+              "$ref": "#/$defs/expression"
+            },
+            {
+              "$ref": "#/$defs/expression"
+            }
+          ],
+          "minItems": 3,
+          "maxItems": 3
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "enum": [
+                "qty",
+                "equipped"
+              ]
+            },
+            {
+              "enum": [
+                "actor",
+                "target"
+              ]
+            },
+            {
+              "type": "string",
+              "pattern": "^[a-zA-Z][a-zA-Z0-9_]{0,23}\\.[a-zA-Z][a-zA-Z0-9_]{0,23}$"
+            }
+          ],
+          "minItems": 3,
+          "maxItems": 3
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "enum": [
+                "edge"
+              ]
+            },
+            {
+              "type": "string",
+              "pattern": "^[a-zA-Z][a-zA-Z0-9_]{0,23}\\.[a-zA-Z][a-zA-Z0-9_]{0,23}$"
+            },
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_]{0,23}$"
+            }
+          ],
+          "minItems": 3,
+          "maxItems": 3
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "enum": [
+                "linked"
+              ]
+            },
+            {
+              "type": "string",
+              "pattern": "^[a-zA-Z][a-zA-Z0-9_]{0,23}\\.[a-zA-Z][a-zA-Z0-9_]{0,23}$"
+            },
+            {
+              "const": 0
+            }
+          ],
+          "minItems": 3,
+          "maxItems": 3
+        }
+      ]
+    },
+    "block": {
+      "type": "array",
+      "maxItems": 32,
+      "items": {
+        "anyOf": [
+          {
+            "type": "array",
+            "prefixItems": [
+              {
+                "enum": [
+                  "if"
+                ]
+              },
+              {
+                "$ref": "#/$defs/expression"
+              },
+              {
+                "$ref": "#/$defs/block"
+              }
+            ],
+            "minItems": 3,
+            "maxItems": 3
+          },
+          {
+            "type": "array",
+            "prefixItems": [
+              {
+                "enum": [
+                  "let"
+                ]
+              },
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_]{0,23}$"
+              },
+              {
+                "$ref": "#/$defs/expression"
+              }
+            ],
+            "minItems": 3,
+            "maxItems": 3
+          },
+          {
+            "type": "array",
+            "prefixItems": [
+              {
+                "enum": [
+                  "assert"
+                ]
+              },
+              {
+                "$ref": "#/$defs/expression"
+              }
+            ],
+            "minItems": 2,
+            "maxItems": 2
+          },
+          {
+            "type": "array",
+            "prefixItems": [
+              {
+                "enum": [
+                  "add",
+                  "set"
+                ]
+              },
+              {
+                "type": "string",
+                "pattern": "^(actor|target|local|location|world)\\.[A-Za-z][A-Za-z0-9_]{0,23}$"
+              },
+              {
+                "$ref": "#/$defs/expression"
+              }
+            ],
+            "minItems": 3,
+            "maxItems": 3
+          },
+          {
+            "type": "array",
+            "prefixItems": [
+              {
+                "enum": [
+                  "give",
+                  "take"
+                ]
+              },
+              {
+                "enum": [
+                  "actor",
+                  "target"
+                ]
+              },
+              {
+                "type": "string",
+                "pattern": "^[a-zA-Z][a-zA-Z0-9_]{0,23}\\.[a-zA-Z][a-zA-Z0-9_]{0,23}$"
+              },
+              {
+                "$ref": "#/$defs/expression"
+              }
+            ],
+            "minItems": 4,
+            "maxItems": 4
+          },
+          {
+            "type": "array",
+            "prefixItems": [
+              {
+                "enum": [
+                  "transfer"
+                ]
+              },
+              {
+                "enum": [
+                  "actor",
+                  "target"
+                ]
+              },
+              {
+                "enum": [
+                  "actor",
+                  "target"
+                ]
+              },
+              {
+                "type": "string",
+                "pattern": "^[a-zA-Z][a-zA-Z0-9_]{0,23}\\.[a-zA-Z][a-zA-Z0-9_]{0,23}$"
+              },
+              {
+                "$ref": "#/$defs/expression"
+              }
+            ],
+            "minItems": 5,
+            "maxItems": 5
+          },
+          {
+            "type": "array",
+            "prefixItems": [
+              {
+                "enum": [
+                  "equip",
+                  "unequip",
+                  "move"
+                ]
+              },
+              {
+                "enum": [
+                  "actor",
+                  "target"
+                ]
+              },
+              {
+                "type": "string",
+                "pattern": "^[a-zA-Z][a-zA-Z0-9_]{0,23}\\.[a-zA-Z][a-zA-Z0-9_]{0,23}$"
+              }
+            ],
+            "minItems": 3,
+            "maxItems": 3
+          },
+          {
+            "type": "array",
+            "prefixItems": [
+              {
+                "enum": [
+                  "link",
+                  "unlink",
+                  "spawn"
+                ]
+              },
+              {
+                "type": "string",
+                "pattern": "^[a-zA-Z][a-zA-Z0-9_]{0,23}\\.[a-zA-Z][a-zA-Z0-9_]{0,23}$"
+              }
+            ],
+            "minItems": 2,
+            "maxItems": 2
+          },
+          {
+            "type": "array",
+            "prefixItems": [
+              {
+                "enum": [
+                  "adjust"
+                ]
+              },
+              {
+                "type": "string",
+                "pattern": "^[a-zA-Z][a-zA-Z0-9_]{0,23}\\.[a-zA-Z][a-zA-Z0-9_]{0,23}$"
+              },
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_]{0,23}$"
+              },
+              {
+                "$ref": "#/$defs/expression"
+              }
+            ],
+            "minItems": 4,
+            "maxItems": 4
+          },
+          {
+            "type": "array",
+            "prefixItems": [
+              {
+                "enum": [
+                  "remove"
+                ]
+              },
+              {
+                "enum": [
+                  "actor",
+                  "target"
+                ]
+              }
+            ],
+            "minItems": 2,
+            "maxItems": 2
+          },
+          {
+            "type": "array",
+            "prefixItems": [
+              {
+                "enum": [
+                  "emit"
+                ]
+              },
+              {
+                "type": "string",
+                "pattern": "^[a-zA-Z][a-zA-Z0-9_]{0,23}\\.[a-zA-Z][a-zA-Z0-9_]{0,23}$"
+              },
+              {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000000
+              }
+            ],
+            "minItems": 3,
+            "maxItems": 3
+          }
+        ]
+      }
+    }
+  }
+}

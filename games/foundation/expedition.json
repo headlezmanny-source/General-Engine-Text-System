@@ -1,0 +1,259 @@
+{
+  "id": "expedition",
+  "schema": 2,
+  "modules": [
+    {
+      "id": "trek",
+      "version": "1",
+      "world": {
+        "surveys": 0,
+        "returned": 0
+      },
+      "places": [
+        {
+          "id": "base",
+          "exits": [
+            "trek.ridge"
+          ],
+          "fields": {
+            "slope": 0
+          }
+        },
+        {
+          "id": "ridge",
+          "exits": [
+            "trek.base"
+          ],
+          "fields": {
+            "slope": 2
+          }
+        }
+      ],
+      "items": [
+        {
+          "id": "meter",
+          "unique": true,
+          "slot": "tool"
+        },
+        {
+          "id": "cell"
+        }
+      ],
+      "kinds": [
+        {
+          "id": "lead",
+          "initial": 1,
+          "control": "manual",
+          "place": "trek.base",
+          "slots": [
+            "tool"
+          ],
+          "capacity": 8,
+          "stock": {
+            "trek.meter": 1,
+            "trek.cell": 4
+          },
+          "fields": {
+            "samples": 0
+          },
+          "actions": [
+            "trek.fit",
+            "trek.hike",
+            "trek.scan",
+            "trek.return",
+            "trek.refill"
+          ]
+        },
+        {
+          "id": "rover",
+          "initial": 3,
+          "control": "utility",
+          "place": "trek.base",
+          "slots": [
+            "tool"
+          ],
+          "capacity": 8,
+          "stock": {
+            "trek.meter": 1,
+            "trek.cell": 4
+          },
+          "fields": {
+            "samples": 0
+          },
+          "actions": [
+            "trek.fit",
+            "trek.hike",
+            "trek.scan",
+            "trek.return",
+            "trek.refill"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "fit",
+          "label": "装配测量仪",
+          "duration": 2,
+          "effects": [
+            [
+              "equip",
+              "actor",
+              "trek.meter"
+            ]
+          ],
+          "when": [
+            "not",
+            [
+              "equipped",
+              "actor",
+              "trek.meter"
+            ]
+          ],
+          "priority": 4
+        },
+        {
+          "id": "hike",
+          "label": "前往山脊",
+          "duration": 6,
+          "effects": [
+            [
+              "move",
+              "actor",
+              "trek.ridge"
+            ]
+          ],
+          "at": "trek.base",
+          "when": [
+            "and",
+            [
+              "equipped",
+              "actor",
+              "trek.meter"
+            ],
+            [
+              ">=",
+              [
+                "qty",
+                "actor",
+                "trek.cell"
+              ],
+              2
+            ]
+          ]
+        },
+        {
+          "id": "scan",
+          "label": "地形测绘",
+          "duration": 8,
+          "effects": [
+            [
+              "let",
+              "cost",
+              [
+                "max",
+                1,
+                "location.slope"
+              ]
+            ],
+            [
+              "take",
+              "actor",
+              "trek.cell",
+              "local.cost"
+            ],
+            [
+              "add",
+              "actor.samples",
+              1
+            ],
+            [
+              "if",
+              [
+                ">=",
+                "actor.samples",
+                2
+              ],
+              [
+                [
+                  "add",
+                  "world.surveys",
+                  1
+                ]
+              ]
+            ]
+          ],
+          "at": "trek.ridge",
+          "when": [
+            "and",
+            [
+              "equipped",
+              "actor",
+              "trek.meter"
+            ],
+            [
+              ">=",
+              [
+                "qty",
+                "actor",
+                "trek.cell"
+              ],
+              "location.slope"
+            ]
+          ],
+          "priority": 3
+        },
+        {
+          "id": "return",
+          "label": "带回数据",
+          "duration": 6,
+          "effects": [
+            [
+              "move",
+              "actor",
+              "trek.base"
+            ],
+            [
+              "set",
+              "actor.samples",
+              0
+            ],
+            [
+              "add",
+              "world.returned",
+              1
+            ]
+          ],
+          "at": "trek.ridge",
+          "when": [
+            ">",
+            "actor.samples",
+            0
+          ]
+        },
+        {
+          "id": "refill",
+          "label": "补给电池",
+          "duration": 5,
+          "effects": [
+            [
+              "give",
+              "actor",
+              "trek.cell",
+              4
+            ]
+          ],
+          "at": "trek.base",
+          "when": [
+            "==",
+            [
+              "qty",
+              "actor",
+              "trek.cell"
+            ],
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}

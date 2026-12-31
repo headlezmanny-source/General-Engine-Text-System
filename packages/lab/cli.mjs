@@ -1,3 +1,7 @@
+import { pairs } from "./pairs.mjs";
+import { content } from "./content.mjs";
+import { openWorld } from "../core/runtime.ts";
+import { Foundation } from "../core/foundation.ts";
 import { parseArgs } from "node:util";
 import { writeFileSync } from "node:fs";
 import { Engine } from "../core/engine.ts";
@@ -9,7 +13,7 @@ const output = (x) => console.log(JSON.stringify(x));
 async function main() {
   const {
     values: o,
-    positionals: [cmd, name],
+    positionals: [cmd, name, ...files],
   } = parseArgs({
     allowPositionals: true,
     options: Object.fromEntries(
@@ -24,9 +28,13 @@ async function main() {
         "format",
         "actor",
         "trace",
+        "rule",
       ].map((k) => [k, { type: "string" }]),
     ),
   });
+  if (["validate", "compose", "scaffold", "migrate", "explain"].includes(cmd))
+    return output(await content(cmd, [name, ...files].filter(Boolean), o));
+  if (cmd === "pairs") return output(await pairs());
   if (cmd === "experiment") return output(await experiment());
   if (cmd === "report") {
     const r = JSON.parse(read(name));
@@ -70,17 +78,21 @@ async function main() {
     name,
     o.population === undefined ? undefined : Number(o.population),
   );
-  const w = await Engine.open(
+  const w = await openWorld(
     raw,
     Number(o.seed ?? 42),
-    o.load ? read(o.load) : undefined,
+    o.load ? read(o.load, 67108864) : undefined,
     Number(o.trace ?? 96),
   );
   if (cmd === "inspect") {
-    const id = o.actor ?? w.snapshot().entities[0]?.id;
+    const id =
+      o.actor && w instanceof Foundation
+        ? Number(o.actor)
+        : (o.actor ?? w.snapshot().entities[0]?.id);
     return output({
       stats: w.stats,
       actor: id && w.inspect(id),
+      neighbors: id && w instanceof Foundation ? w.neighbors(id) : undefined,
       options: id && w.options(id),
       digest: await w.fingerprint(),
     });
@@ -95,7 +107,10 @@ async function main() {
     );
   if (o.intent) {
     const [id, k] = o.intent.split("=");
-    w.intent(id, k);
+    if (w instanceof Foundation) {
+      const [action, target] = k.split("@");
+      w.intent(Number(id), action, Number(target ?? 0));
+    } else w.intent(id, k);
   }
   const trajectory = [],
     times = [];
@@ -129,6 +144,7 @@ async function main() {
     bytes: Buffer.byteLength(save),
     digest: await w.fingerprint(),
     ...w.stats,
+    metrics: w.metrics,
     trajectory,
     traceSample: w.history().slice(-6),
   };

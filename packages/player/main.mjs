@@ -1,16 +1,18 @@
-import { Engine } from "../core/engine.ts";
-import {
-  readPackage,
-  check,
-  PACKAGE_BYTES,
-  SAVE_BYTES,
-} from "../core/schema.ts";
+import { openWorld } from "../core/runtime.ts";
+import { Foundation, SAVE_LIMIT } from "../core/foundation.ts";
+import { CONTENT_LIMIT } from "../core/modules.ts";
+import settlement from "../../games/foundation/settlement.json";
+import hospital from "../../games/foundation/hospital.json";
+import expedition from "../../games/foundation/expedition.json";
+import { readPackage, check } from "../core/schema.ts";
 import petri from "../../games/petri-dish.json";
 import relay from "../../games/relay.json";
 const $ = (id) => document.getElementById(id);
 const games = new Map(
   [petri, relay].map((g) => [g.manifest.id, JSON.stringify(g)]),
 );
+for (const g of [settlement, hospital, expedition])
+  games.set(g.id, JSON.stringify(g));
 let game,
   w,
   source,
@@ -42,6 +44,11 @@ const stamp = (t) =>
 function inspect() {
   const id = $("who").value;
   if (!id) return $("inspect").replaceChildren();
+  if (w instanceof Foundation) {
+    const e = w.inspect(Number(id));
+    fields("inspect", describe(e));
+    return;
+  }
   const e = w.inspect(id);
   fields("inspect", {
     位置: place(e.at),
@@ -49,7 +56,92 @@ function inspect() {
     ...e.values,
   });
 }
+function describe(e) {
+  return {
+    类型: e.kind,
+    位置: e.place,
+    行动: e.pending?.name || "—",
+    ...e.values,
+    ...Object.fromEntries(
+      Object.entries(e.bag).map(([key, o]) => [
+        key,
+        (o.worn ? "已装备 " : "") + (o.serial ? "#" + o.serial : o.n),
+      ]),
+    ),
+  };
+}
+function renderFoundation() {
+  const stats = w.stats,
+    ids = w.list(200),
+    before = $("who").value;
+  you = game.manual.size
+    ? w.list(10000).find((id) => game.manual.has(w.inspect(id).kind))
+    : null;
+  const e = you ? w.inspect(you) : null;
+  $("who").replaceChildren(
+    ...ids
+      .filter((id) => id !== you)
+      .map((id) => new Option(id + " · " + w.inspect(id).kind, id)),
+  );
+  if (ids.includes(Number(before)) && Number(before) !== you)
+    $("who").value = before;
+  $("plate").textContent =
+    "WORLD / " + game.manifest.id + " · " + stats.population + " ENTITIES";
+  $("location").textContent = e?.place ?? "观察模式";
+  $("time").textContent = stamp(w.time);
+  $("events").textContent = stats.events + " EVENTS";
+  $("next").disabled = !e?.pending;
+  $("requirements").hidden = true;
+  fields("attrs", e ? describe(e) : { 模式: "自主模拟" });
+  fields("world", {
+    ...stats.world,
+    关系数: stats.edges,
+    失败数: stats.failures,
+  });
+  $("actions").replaceChildren();
+  if (e?.pending)
+    $("actions").append(
+      node("p", e.pending.name + " · 还需 " + (e.pending.at - w.time) + " 时"),
+    );
+  else if (e)
+    for (const a of w.options(you)) {
+      const b = node("button", a.label + (a.target ? " → #" + a.target : ""));
+      b.dataset.action = a.action;
+      b.append(node("span", a.duration + " h"));
+      b.onclick = () =>
+        guard(() => {
+          w.intent(you, a.action, a.target);
+          render();
+        });
+      $("actions").append(b);
+    }
+  if (!$("actions").childElementCount)
+    $("actions").append(node("p", "推进时间，观察独立事件和自主行动。"));
+  $("log").replaceChildren(
+    ...w
+      .history()
+      .reverse()
+      .slice(0, 10)
+      .map((t) =>
+        node(
+          "p",
+          stamp(t.time) +
+            " · " +
+            t.kind +
+            " " +
+            t.name +
+            " #" +
+            t.actor +
+            (t.target ? " → #" + t.target : "") +
+            " " +
+            (t.changes.join(" / ") || t.detail),
+        ),
+      ),
+  );
+  inspect();
+}
 function render() {
+  if (w instanceof Foundation) return renderFoundation();
   const e = you && w.inspect(you),
     stats = w.stats;
   $("location").textContent = e ? place(e.at) : "观察模式";
@@ -130,8 +222,27 @@ function render() {
   inspect();
 }
 async function load(raw, save) {
-  const g = readPackage(raw),
-    next = await Engine.open(raw, 42, save, 256);
+  const next = await openWorld(raw, 42, save, 256);
+  if (next instanceof Foundation) {
+    const bundle = JSON.parse(raw);
+    const manual = new Set(
+      bundle.modules.flatMap((m) =>
+        (m.kinds ?? [])
+          .filter((k) => k.control === "manual")
+          .map((k) => m.id + "." + k.id),
+      ),
+    );
+    game = { manifest: { id: bundle.id }, manual, day: next.day };
+    w = next;
+    source = raw;
+    $("title").textContent = bundle.id;
+    $("intro").textContent = bundle.modules
+      .map((m) => m.id + " @ " + m.version)
+      .join(" · ");
+    render();
+    return;
+  }
+  const g = readPackage(raw);
   source = raw;
   game = g;
   w = next;
@@ -203,7 +314,7 @@ $("file").onchange = () =>
     const file = $("file").files[0];
     $("file").value = "";
     if (!file) return;
-    check(file.size <= (packageMode ? PACKAGE_BYTES : SAVE_BYTES), "文件过大");
+    check(file.size <= (packageMode ? CONTENT_LIMIT : SAVE_LIMIT), "文件过大");
     const raw = await file.text();
     if (packageMode) {
       await load(raw);

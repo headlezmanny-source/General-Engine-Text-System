@@ -1,0 +1,276 @@
+{
+  "id": "hospital",
+  "schema": 2,
+  "modules": [
+    {
+      "id": "ward",
+      "version": "1",
+      "needs": {
+        "goods": "1"
+      },
+      "world": {
+        "batch": 3,
+        "stock": 4,
+        "admitted": 0,
+        "assigned": 0,
+        "served": 0,
+        "exits": 0,
+        "breaks": 0
+      },
+      "places": [
+        {
+          "id": "floor",
+          "fields": {
+            "visits": 0
+          }
+        }
+      ],
+      "relations": [
+        {
+          "id": "case",
+          "fields": {
+            "stage": 0
+          },
+          "limit": 1
+        }
+      ],
+      "kinds": [
+        {
+          "id": "staff",
+          "initial": 3,
+          "place": "ward.floor",
+          "control": "utility",
+          "capacity": 2,
+          "fields": {
+            "busy": 0
+          },
+          "actions": [
+            "ward.assign",
+            "ward.fetch",
+            "ward.finish",
+            "ward.rest"
+          ]
+        },
+        {
+          "id": "visitor",
+          "initial": 1,
+          "place": "ward.floor",
+          "fields": {
+            "assigned": 0
+          }
+        }
+      ],
+      "actions": [
+        {
+          "id": "assign",
+          "label": "登记分配",
+          "duration": 2,
+          "effects": [
+            [
+              "link",
+              "ward.case"
+            ],
+            [
+              "set",
+              "target.assigned",
+              1
+            ],
+            [
+              "set",
+              "actor.busy",
+              1
+            ],
+            [
+              "add",
+              "world.assigned",
+              1
+            ]
+          ],
+          "target": "ward.visitor",
+          "when": [
+            "and",
+            [
+              "==",
+              "target.assigned",
+              0
+            ],
+            [
+              "==",
+              "actor.busy",
+              0
+            ]
+          ],
+          "priority": 3
+        },
+        {
+          "id": "fetch",
+          "label": "领取物资",
+          "duration": 3,
+          "effects": [
+            [
+              "add",
+              "world.stock",
+              -1
+            ],
+            [
+              "give",
+              "actor",
+              "goods.kit",
+              1
+            ]
+          ],
+          "when": [
+            "and",
+            [
+              ">",
+              "world.stock",
+              0
+            ],
+            [
+              "==",
+              [
+                "qty",
+                "actor",
+                "goods.kit"
+              ],
+              0
+            ]
+          ],
+          "priority": 2
+        },
+        {
+          "id": "finish",
+          "label": "完成服务",
+          "duration": 6,
+          "effects": [
+            [
+              "take",
+              "actor",
+              "goods.kit",
+              1
+            ],
+            [
+              "set",
+              "actor.busy",
+              0
+            ],
+            [
+              "adjust",
+              "ward.case",
+              "stage",
+              1
+            ],
+            [
+              "add",
+              "location.visits",
+              1
+            ],
+            [
+              "add",
+              "world.served",
+              1
+            ],
+            [
+              "remove",
+              "target"
+            ]
+          ],
+          "target": "ward.visitor",
+          "when": [
+            "and",
+            [
+              "linked",
+              "ward.case",
+              0
+            ],
+            [
+              ">",
+              [
+                "qty",
+                "actor",
+                "goods.kit"
+              ],
+              0
+            ]
+          ],
+          "priority": 4
+        },
+        {
+          "id": "rest",
+          "label": "轮休",
+          "duration": 4,
+          "effects": [
+            [
+              "add",
+              "world.breaks",
+              1
+            ]
+          ],
+          "score": -1
+        }
+      ],
+      "events": [
+        {
+          "id": "arrive",
+          "effects": [
+            [
+              "spawn",
+              "ward.visitor"
+            ],
+            [
+              "add",
+              "world.admitted",
+              1
+            ]
+          ],
+          "start": 4,
+          "every": 10
+        },
+        {
+          "id": "shipment",
+          "effects": [
+            [
+              "add",
+              "world.stock",
+              "world.batch"
+            ]
+          ],
+          "start": 8,
+          "every": 24
+        },
+        {
+          "id": "checkOut",
+          "effects": [
+            [
+              "add",
+              "world.exits",
+              1
+            ]
+          ],
+          "on": "delete",
+          "filter": "ward.visitor"
+        }
+      ]
+    },
+    {
+      "id": "goods",
+      "version": "1",
+      "items": [
+        {
+          "id": "grain"
+        },
+        {
+          "id": "kit"
+        }
+      ],
+      "components": [
+        {
+          "id": "paid",
+          "fields": {
+            "pay": 0
+          }
+        }
+      ]
+    }
+  ]
+}

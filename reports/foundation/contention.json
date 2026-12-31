@@ -1,0 +1,877 @@
+{
+  "content": "7fd68decf9abefad5956443a2c6bb0833d185c63327195f07fc3e1a750420570",
+  "score": [
+    "+",
+    30,
+    [
+      "*",
+      "world.rank",
+      [
+        "qty",
+        "target",
+        "goods.grain"
+      ]
+    ]
+  ],
+  "summary": [
+    {
+      "rank": 0,
+      "failures": 167.7,
+      "meals": 389.9,
+      "visits": 317.35,
+      "shifts": 385.2
+    },
+    {
+      "rank": 1,
+      "failures": 2.1,
+      "meals": 412.75,
+      "visits": 382.8,
+      "shifts": 403.45
+    }
+  ],
+  "sample": [
+    {
+      "rank": 0,
+      "time": 623,
+      "stock": [
+        0,
+        87
+      ],
+      "history": [
+        {
+          "id": 1141,
+          "parent": 1123,
+          "kind": "start",
+          "name": "port.buy",
+          "actor": 4,
+          "target": 1,
+          "time": 619,
+          "detail": "port.buy#1=30 port.buy#2=30 port.visit#3=9 port.visit#5=0 port.visit#6=0 port.visit#7=0 port.visit#8=0 port.visit#9=0",
+          "changes": []
+        },
+        {
+          "id": 1134,
+          "parent": 1116,
+          "kind": "complete",
+          "name": "port.buy",
+          "actor": 13,
+          "target": 1,
+          "time": 619,
+          "detail": "",
+          "changes": [
+            "1.goods.grain 1→0",
+            "13.goods.grain 0→1",
+            "13.goods.grain 1→0",
+            "actor.pay 24→23",
+            "actor.need 1→0",
+            "world.meals 331→332"
+          ]
+        },
+        {
+          "id": 1136,
+          "parent": 1127,
+          "kind": "rollback",
+          "name": "port.buy",
+          "actor": 8,
+          "target": 1,
+          "time": 619,
+          "detail": "INVALID · stale precondition",
+          "changes": []
+        },
+        {
+          "id": 1144,
+          "parent": 1126,
+          "kind": "start",
+          "name": "port.buy",
+          "actor": 14,
+          "target": 2,
+          "time": 620,
+          "detail": "port.buy#2=30 port.visit#3=9 port.visit#4=0 port.visit#5=0 port.visit#6=0 port.visit#7=0 port.visit#8=0 port.visit#9=0",
+          "changes": []
+        },
+        {
+          "id": 1137,
+          "parent": 1117,
+          "kind": "rollback",
+          "name": "port.buy",
+          "actor": 12,
+          "target": 1,
+          "time": 620,
+          "detail": "INVALID · stale precondition",
+          "changes": []
+        },
+        {
+          "id": 1138,
+          "parent": 1130,
+          "kind": "rollback",
+          "name": "port.buy",
+          "actor": 5,
+          "target": 1,
+          "time": 620,
+          "detail": "INVALID · stale precondition",
+          "changes": []
+        },
+        {
+          "id": 1148,
+          "parent": 1129,
+          "kind": "start",
+          "name": "port.buy",
+          "actor": 11,
+          "target": 1,
+          "time": 621,
+          "detail": "port.buy#1=30 port.buy#2=30 port.visit#3=9 port.visit#4=0 port.visit#5=0 port.visit#6=0 port.visit#7=0 port.visit#8=0",
+          "changes": []
+        },
+        {
+          "id": 1139,
+          "parent": 1128,
+          "kind": "complete",
+          "name": "port.buy",
+          "actor": 9,
+          "target": 1,
+          "time": 621,
+          "detail": "",
+          "changes": [
+            "1.goods.grain 1→0",
+            "9.goods.grain 0→1",
+            "9.goods.grain 1→0",
+            "actor.pay 29→28",
+            "actor.need 1→0",
+            "world.meals 332→333"
+          ]
+        },
+        {
+          "id": 1141,
+          "parent": 1123,
+          "kind": "rollback",
+          "name": "port.buy",
+          "actor": 4,
+          "target": 1,
+          "time": 623,
+          "detail": "INVALID · stale precondition",
+          "changes": []
+        }
+      ]
+    },
+    {
+      "rank": 1,
+      "time": 623,
+      "stock": [
+        41,
+        38
+      ],
+      "history": [
+        {
+          "id": 1083,
+          "parent": 1068,
+          "kind": "start",
+          "name": "port.buy",
+          "actor": 13,
+          "target": 2,
+          "time": 619,
+          "detail": "port.buy#1=71 port.buy#2=74 port.visit#3=9 port.visit#4=0 port.visit#5=0 port.visit#6=0 port.visit#7=0 port.visit#8=0",
+          "changes": []
+        },
+        {
+          "id": 1075,
+          "parent": 1059,
+          "kind": "complete",
+          "name": "port.buy",
+          "actor": 4,
+          "target": 1,
+          "time": 619,
+          "detail": "",
+          "changes": [
+            "1.goods.grain 41→40",
+            "4.goods.grain 0→1",
+            "4.goods.grain 1→0",
+            "actor.pay 32→31",
+            "actor.need 1→0",
+            "world.meals 349→350"
+          ]
+        },
+        {
+          "id": 1076,
+          "parent": 1060,
+          "kind": "complete",
+          "name": "port.buy",
+          "actor": 8,
+          "target": 2,
+          "time": 619,
+          "detail": "",
+          "changes": [
+            "2.goods.grain 44→43",
+            "8.goods.grain 0→1",
+            "8.goods.grain 1→0",
+            "actor.pay 32→31",
+            "actor.need 1→0",
+            "world.meals 350→351"
+          ]
+        },
+        {
+          "id": 1077,
+          "parent": 1061,
+          "kind": "complete",
+          "name": "port.buy",
+          "actor": 12,
+          "target": 2,
+          "time": 620,
+          "detail": "",
+          "changes": [
+            "2.goods.grain 43→42",
+            "12.goods.grain 0→1",
+            "12.goods.grain 1→0",
+            "actor.pay 27→26",
+            "actor.need 1→0",
+            "world.meals 351→352"
+          ]
+        },
+        {
+          "id": 1079,
+          "parent": 1064,
+          "kind": "complete",
+          "name": "port.buy",
+          "actor": 6,
+          "target": 2,
+          "time": 621,
+          "detail": "",
+          "changes": [
+            "2.goods.grain 42→41",
+            "6.goods.grain 0→1",
+            "6.goods.grain 1→0",
+            "actor.pay 32→31",
+            "actor.need 1→0",
+            "world.meals 352→353"
+          ]
+        },
+        {
+          "id": 1090,
+          "parent": 1072,
+          "kind": "start",
+          "name": "port.buy",
+          "actor": 5,
+          "target": 1,
+          "time": 622,
+          "detail": "port.buy#1=71 port.buy#2=71 port.visit#3=9 port.visit#4=0 port.visit#6=0 port.visit#7=0 port.visit#8=0 port.visit#9=0",
+          "changes": []
+        },
+        {
+          "id": 1081,
+          "parent": 1065,
+          "kind": "complete",
+          "name": "port.buy",
+          "actor": 7,
+          "target": 2,
+          "time": 622,
+          "detail": "",
+          "changes": [
+            "2.goods.grain 41→40",
+            "7.goods.grain 0→1",
+            "7.goods.grain 1→0",
+            "actor.pay 32→31",
+            "actor.need 1→0",
+            "world.meals 353→354"
+          ]
+        },
+        {
+          "id": 1082,
+          "parent": 1066,
+          "kind": "complete",
+          "name": "port.buy",
+          "actor": 14,
+          "target": 2,
+          "time": 622,
+          "detail": "",
+          "changes": [
+            "2.goods.grain 40→39",
+            "14.goods.grain 0→1",
+            "14.goods.grain 1→0",
+            "actor.pay 25→24",
+            "actor.need 1→0",
+            "world.meals 354→355"
+          ]
+        },
+        {
+          "id": 1083,
+          "parent": 1068,
+          "kind": "complete",
+          "name": "port.buy",
+          "actor": 13,
+          "target": 2,
+          "time": 623,
+          "detail": "",
+          "changes": [
+            "2.goods.grain 39→38",
+            "13.goods.grain 0→1",
+            "13.goods.grain 1→0",
+            "actor.pay 26→25",
+            "actor.need 1→0",
+            "world.meals 355→356"
+          ]
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "seed": 42,
+      "before": "f930ece180fd01e5e03facfe50b19fddd2f2d4664529be3575eeac15b1c5b4d4",
+      "rank": 0,
+      "failures": 203,
+      "meals": 389,
+      "visits": 294,
+      "shifts": 384,
+      "stock": [
+        1,
+        84
+      ],
+      "hash": "25dcacb351d6f8b7fb02dd34b896256711d8d6157c40fc6ce50466889fe21797"
+    },
+    {
+      "seed": 42,
+      "before": "f930ece180fd01e5e03facfe50b19fddd2f2d4664529be3575eeac15b1c5b4d4",
+      "rank": 1,
+      "failures": 1,
+      "meals": 412,
+      "visits": 383,
+      "shifts": 404,
+      "stock": [
+        40,
+        42
+      ],
+      "hash": "f32d51da35bb11894f801f8c3d00aa111cc48a6968ab625e0159bbae103e8e6f"
+    },
+    {
+      "seed": 43,
+      "before": "336a4e5edc53f6a4a56bf82aaed3077a10ed32e3a870e61f03eb7a58216cf9f9",
+      "rank": 0,
+      "failures": 132,
+      "meals": 397,
+      "visits": 335,
+      "shifts": 387,
+      "stock": [
+        0,
+        82
+      ],
+      "hash": "08b1ccbee5d2fd5f5219b6c1704132b800df78f5050fe043347dedcbf1227896"
+    },
+    {
+      "seed": 43,
+      "before": "336a4e5edc53f6a4a56bf82aaed3077a10ed32e3a870e61f03eb7a58216cf9f9",
+      "rank": 1,
+      "failures": 3,
+      "meals": 414,
+      "visits": 382,
+      "shifts": 404,
+      "stock": [
+        40,
+        42
+      ],
+      "hash": "703f3e8767503b13700a2a678e155709f7b90a164880a45c68a49a9fef0e16f9"
+    },
+    {
+      "seed": 44,
+      "before": "6452cf5725c5d5bee22b3c436d7d0c73073656afb67495db3a5da01df5053a16",
+      "rank": 0,
+      "failures": 200,
+      "meals": 380,
+      "visits": 309,
+      "shifts": 380,
+      "stock": [
+        1,
+        89
+      ],
+      "hash": "204bdaa50b21159ea9ca07b447c39e8dbbca14e917d3a56bb2552c7f38747be1"
+    },
+    {
+      "seed": 44,
+      "before": "6452cf5725c5d5bee22b3c436d7d0c73073656afb67495db3a5da01df5053a16",
+      "rank": 1,
+      "failures": 2,
+      "meals": 411,
+      "visits": 381,
+      "shifts": 404,
+      "stock": [
+        40,
+        43
+      ],
+      "hash": "af717360de8c9acd560a1ccd93ec90d38565abe8b1c546363b77469980ca3a4b"
+    },
+    {
+      "seed": 45,
+      "before": "bbfbaba0bf34957f42c3c15fb6a1be463d1ff0b387f6d1f9f89e230147d37143",
+      "rank": 0,
+      "failures": 221,
+      "meals": 378,
+      "visits": 306,
+      "shifts": 374,
+      "stock": [
+        0,
+        86
+      ],
+      "hash": "ad221617e5c24e712ff42ee7a8723428158dd3e34ba2a7168a8705bbffbaa6a7"
+    },
+    {
+      "seed": 45,
+      "before": "bbfbaba0bf34957f42c3c15fb6a1be463d1ff0b387f6d1f9f89e230147d37143",
+      "rank": 1,
+      "failures": 2,
+      "meals": 413,
+      "visits": 382,
+      "shifts": 403,
+      "stock": [
+        39,
+        41
+      ],
+      "hash": "a32bd86ad5b0b71ef49fd888af7ed438eafab5ed0c3f2fe70f24b0d62eb98828"
+    },
+    {
+      "seed": 46,
+      "before": "963b443d1108b09479b5fc0a5a44924f6e7d0315a30dedc5500c570616946bc7",
+      "rank": 0,
+      "failures": 152,
+      "meals": 393,
+      "visits": 322,
+      "shifts": 389,
+      "stock": [
+        2,
+        86
+      ],
+      "hash": "3fff0b30b9a4eaf8ee32c76b6781776e42b61cbbcfde94e82a9012a7dba8c61c"
+    },
+    {
+      "seed": 46,
+      "before": "963b443d1108b09479b5fc0a5a44924f6e7d0315a30dedc5500c570616946bc7",
+      "rank": 1,
+      "failures": 2,
+      "meals": 414,
+      "visits": 382,
+      "shifts": 405,
+      "stock": [
+        38,
+        45
+      ],
+      "hash": "daac77903203d76478dd4b8b3b1dcf663ecb9ec525c6579df075f3028d6de015"
+    },
+    {
+      "seed": 47,
+      "before": "1ce87ffcb560be32b238cd3cbc673eb4df24c44d853bd2a594f7466033d757d6",
+      "rank": 0,
+      "failures": 213,
+      "meals": 386,
+      "visits": 293,
+      "shifts": 383,
+      "stock": [
+        1,
+        84
+      ],
+      "hash": "4b929e9a479de7bf7df5a97a5febebdf822514cd29ae7efe9bd27fcdc7ab5039"
+    },
+    {
+      "seed": 47,
+      "before": "1ce87ffcb560be32b238cd3cbc673eb4df24c44d853bd2a594f7466033d757d6",
+      "rank": 1,
+      "failures": 4,
+      "meals": 413,
+      "visits": 385,
+      "shifts": 402,
+      "stock": [
+        36,
+        41
+      ],
+      "hash": "68893be8833490aec5f59e5dd79aedc83602d021be11b1527f1f3036dfd8ad20"
+    },
+    {
+      "seed": 48,
+      "before": "93569f36fce2eff181de4b365a6ff0c8d0c92bac55c978c91b69962acbbfdceb",
+      "rank": 0,
+      "failures": 193,
+      "meals": 391,
+      "visits": 301,
+      "shifts": 384,
+      "stock": [
+        0,
+        81
+      ],
+      "hash": "dca2b61fd71bd1f0b357c0d4f24741222c007acaf061ee72e60136bf8073f3dd"
+    },
+    {
+      "seed": 48,
+      "before": "93569f36fce2eff181de4b365a6ff0c8d0c92bac55c978c91b69962acbbfdceb",
+      "rank": 1,
+      "failures": 0,
+      "meals": 411,
+      "visits": 383,
+      "shifts": 403,
+      "stock": [
+        38,
+        42
+      ],
+      "hash": "2ed0bdecf7acaf9660de550b857f8b5a5a188141e8f0599ed95767bf5d1d09f2"
+    },
+    {
+      "seed": 49,
+      "before": "fba05f1e91bfe2651c24a1f078ed7e580b049b98b32af76b908f327d2783cbe5",
+      "rank": 0,
+      "failures": 149,
+      "meals": 391,
+      "visits": 326,
+      "shifts": 386,
+      "stock": [
+        0,
+        85
+      ],
+      "hash": "b071ffc273e136fac96d10b407417a8024ff5e2e15eea2c0c9879245a868c398"
+    },
+    {
+      "seed": 49,
+      "before": "fba05f1e91bfe2651c24a1f078ed7e580b049b98b32af76b908f327d2783cbe5",
+      "rank": 1,
+      "failures": 2,
+      "meals": 413,
+      "visits": 382,
+      "shifts": 402,
+      "stock": [
+        38,
+        41
+      ],
+      "hash": "d428347fb651cefef58f0ba1d64d31f0b2b922d2399ccf274a275e3bb1bc6a29"
+    },
+    {
+      "seed": 50,
+      "before": "8b3db68db2545f31e8ff355e30f1c6a9e3aa268c1d877092bb3da491a87f63ef",
+      "rank": 0,
+      "failures": 191,
+      "meals": 388,
+      "visits": 303,
+      "shifts": 384,
+      "stock": [
+        2,
+        84
+      ],
+      "hash": "8618946da41b69c7ffbe94414bf0be10c17b6ed3f180c10949f6bee2f16ef719"
+    },
+    {
+      "seed": 50,
+      "before": "8b3db68db2545f31e8ff355e30f1c6a9e3aa268c1d877092bb3da491a87f63ef",
+      "rank": 1,
+      "failures": 0,
+      "meals": 412,
+      "visits": 384,
+      "shifts": 402,
+      "stock": [
+        39,
+        41
+      ],
+      "hash": "3c579b9656e2065bfbe15dcc334a8396ef6128b5cd5ec9e2d3cef62668850bf5"
+    },
+    {
+      "seed": 51,
+      "before": "80c6f77f09bbd7ea27053f0e9362a9c3ecb47858bd88fdf6083025a06a583d70",
+      "rank": 0,
+      "failures": 58,
+      "meals": 407,
+      "visits": 354,
+      "shifts": 402,
+      "stock": [
+        0,
+        87
+      ],
+      "hash": "ed50a302e37d820dbb42b646c2ea8ccda968155739c0788c2b28761044cea486"
+    },
+    {
+      "seed": 51,
+      "before": "80c6f77f09bbd7ea27053f0e9362a9c3ecb47858bd88fdf6083025a06a583d70",
+      "rank": 1,
+      "failures": 2,
+      "meals": 414,
+      "visits": 382,
+      "shifts": 404,
+      "stock": [
+        42,
+        40
+      ],
+      "hash": "1a2eba943c68376374dbfcc04153b2d98dfa8c5e4a3562abc5d52ec0a926d77f"
+    },
+    {
+      "seed": 52,
+      "before": "d8d4c39a2bea667964d1452d0c46d135427af9d36144760a4f6bb05efc6db81c",
+      "rank": 0,
+      "failures": 148,
+      "meals": 387,
+      "visits": 335,
+      "shifts": 384,
+      "stock": [
+        0,
+        91
+      ],
+      "hash": "31e2bf610a4ec432a05d1ab4da104d94fd2f451222c96b148ed0240d0c556eed"
+    },
+    {
+      "seed": 52,
+      "before": "d8d4c39a2bea667964d1452d0c46d135427af9d36144760a4f6bb05efc6db81c",
+      "rank": 1,
+      "failures": 0,
+      "meals": 412,
+      "visits": 383,
+      "shifts": 405,
+      "stock": [
+        41,
+        46
+      ],
+      "hash": "523de63cde74bb5525bdf9aaf7884332a14053352cfa119ce0213d86220018e4"
+    },
+    {
+      "seed": 53,
+      "before": "c5013dfebe8bdbed116da2afc47588e38af42bdfcdc0417398aecf9b1599930f",
+      "rank": 0,
+      "failures": 16,
+      "meals": 409,
+      "visits": 380,
+      "shifts": 398,
+      "stock": [
+        0,
+        81
+      ],
+      "hash": "502fd35f5329d3b2abb88090d723e67e1d9b8475f77ab15bcd3f6837b0fc11a7"
+    },
+    {
+      "seed": 53,
+      "before": "c5013dfebe8bdbed116da2afc47588e38af42bdfcdc0417398aecf9b1599930f",
+      "rank": 1,
+      "failures": 2,
+      "meals": 412,
+      "visits": 382,
+      "shifts": 403,
+      "stock": [
+        40,
+        43
+      ],
+      "hash": "ea225e3593156e6921617e9b26f74a22089e0f454f4923ae2d8ba5a338088974"
+    },
+    {
+      "seed": 54,
+      "before": "16d794a211bf8103557125fa8461e66c59c45ba332dfddaa4b8c0fd94c7ca38f",
+      "rank": 0,
+      "failures": 143,
+      "meals": 395,
+      "visits": 329,
+      "shifts": 388,
+      "stock": [
+        2,
+        83
+      ],
+      "hash": "a5b28bcb26cdf4cef1b15b0c19b823be16adb30f3da5d8fb6055a246d2757476"
+    },
+    {
+      "seed": 54,
+      "before": "16d794a211bf8103557125fa8461e66c59c45ba332dfddaa4b8c0fd94c7ca38f",
+      "rank": 1,
+      "failures": 2,
+      "meals": 414,
+      "visits": 384,
+      "shifts": 404,
+      "stock": [
+        39,
+        43
+      ],
+      "hash": "413a501ca7878e4ddfca19450cbaba8623d515a981c10b98531ba7d63ec59333"
+    },
+    {
+      "seed": 55,
+      "before": "d398b6b2d385c98b71b9785a38bc82f02bcfcb1de242bb9b74fe891672912fe5",
+      "rank": 0,
+      "failures": 198,
+      "meals": 388,
+      "visits": 296,
+      "shifts": 388,
+      "stock": [
+        0,
+        90
+      ],
+      "hash": "c7609a410cb41a751b65c99521057d5f7e36ba183d85791faf3d9b0e24c0a312"
+    },
+    {
+      "seed": 55,
+      "before": "d398b6b2d385c98b71b9785a38bc82f02bcfcb1de242bb9b74fe891672912fe5",
+      "rank": 1,
+      "failures": 0,
+      "meals": 412,
+      "visits": 385,
+      "shifts": 403,
+      "stock": [
+        41,
+        40
+      ],
+      "hash": "1c12bae5b691a68aceead80b94ec365884583c30adb90628f013071557497f5a"
+    },
+    {
+      "seed": 56,
+      "before": "137d599f301cbba87f49ad17417279a63120b223a419ad6ffab38423812ca2e2",
+      "rank": 0,
+      "failures": 167,
+      "meals": 394,
+      "visits": 312,
+      "shifts": 387,
+      "stock": [
+        2,
+        77
+      ],
+      "hash": "67774a9b096fbb54d22d1c6f77aa7571fd5a49a9f7419db544c9ffc5af00524b"
+    },
+    {
+      "seed": 56,
+      "before": "137d599f301cbba87f49ad17417279a63120b223a419ad6ffab38423812ca2e2",
+      "rank": 1,
+      "failures": 4,
+      "meals": 411,
+      "visits": 384,
+      "shifts": 402,
+      "stock": [
+        39,
+        38
+      ],
+      "hash": "329092bd5a8d18e3480054677105e02567c721f1bcca0413f66d3d33a38a4a30"
+    },
+    {
+      "seed": 57,
+      "before": "0e553a267fb1b4266fe1c841c0402787864b73ee9d4f074b29a526eb35f5952b",
+      "rank": 0,
+      "failures": 198,
+      "meals": 383,
+      "visits": 312,
+      "shifts": 379,
+      "stock": [
+        1,
+        85
+      ],
+      "hash": "74e721c3a98acd93b8dc9e72f8cde330b8441568441c61b45185728b26631114"
+    },
+    {
+      "seed": 57,
+      "before": "0e553a267fb1b4266fe1c841c0402787864b73ee9d4f074b29a526eb35f5952b",
+      "rank": 1,
+      "failures": 4,
+      "meals": 412,
+      "visits": 382,
+      "shifts": 404,
+      "stock": [
+        42,
+        40
+      ],
+      "hash": "0c2b4ec40811aa40f5bdaadb189137c23e889eab76901a521811784f8f6cb3d1"
+    },
+    {
+      "seed": 58,
+      "before": "bc7fb4339c153e428164ffcd42855f21ff16f773d26cda900f4fc264f7cbf7c3",
+      "rank": 0,
+      "failures": 198,
+      "meals": 386,
+      "visits": 307,
+      "shifts": 381,
+      "stock": [
+        0,
+        85
+      ],
+      "hash": "b092a9ca076e35e41f0987c980bc13d7d78337ee81362aae1bd3b4198163e0b8"
+    },
+    {
+      "seed": 58,
+      "before": "bc7fb4339c153e428164ffcd42855f21ff16f773d26cda900f4fc264f7cbf7c3",
+      "rank": 1,
+      "failures": 2,
+      "meals": 414,
+      "visits": 383,
+      "shifts": 403,
+      "stock": [
+        41,
+        38
+      ],
+      "hash": "deab38fa5a448e90063cf8cdbe3e3293a3ef3f5b32c7be5a4e3bdd8c6cef092d"
+    },
+    {
+      "seed": 59,
+      "before": "3851227d451e006f4fb6dabf1e71c6c29150de2a6d953f6c10438f515108423c",
+      "rank": 0,
+      "failures": 194,
+      "meals": 385,
+      "visits": 310,
+      "shifts": 382,
+      "stock": [
+        1,
+        88
+      ],
+      "hash": "e3e60fcf603805260c4f44d7f4d55430d6cc138621e098f08bd737f45962c246"
+    },
+    {
+      "seed": 59,
+      "before": "3851227d451e006f4fb6dabf1e71c6c29150de2a6d953f6c10438f515108423c",
+      "rank": 1,
+      "failures": 6,
+      "meals": 415,
+      "visits": 380,
+      "shifts": 404,
+      "stock": [
+        38,
+        43
+      ],
+      "hash": "5793b9d0c04b4d7d913f4193bed34550a15390ac135f853ceca948491611a0a4"
+    },
+    {
+      "seed": 60,
+      "before": "a05ec3c2129190aab6899c9fb0921af086171f029f368fa8171bd06c11aed5a7",
+      "rank": 0,
+      "failures": 196,
+      "meals": 379,
+      "visits": 318,
+      "shifts": 377,
+      "stock": [
+        0,
+        92
+      ],
+      "hash": "0b5387013283f98e9d0e69a672d2c865b867ad23f0145b5c53ba9dbcbccb2bfd"
+    },
+    {
+      "seed": 60,
+      "before": "a05ec3c2129190aab6899c9fb0921af086171f029f368fa8171bd06c11aed5a7",
+      "rank": 1,
+      "failures": 0,
+      "meals": 413,
+      "visits": 383,
+      "shifts": 405,
+      "stock": [
+        42,
+        44
+      ],
+      "hash": "23675c2b40bf8f8aee07a000c42133a67d68e209ab41667cf96f104bcc45117e"
+    },
+    {
+      "seed": 61,
+      "before": "4c3e8e90be4b9ee44a94010390a8de9c8a873b6173ccc877ef87bdb567f08dd3",
+      "rank": 0,
+      "failures": 184,
+      "meals": 392,
+      "visits": 305,
+      "shifts": 387,
+      "stock": [
+        0,
+        83
+      ],
+      "hash": "e00fb9f2f6bfb62f60b82afab3bfc5af58acef40e91a63b7c3a35d56ff399298"
+    },
+    {
+      "seed": 61,
+      "before": "4c3e8e90be4b9ee44a94010390a8de9c8a873b6173ccc877ef87bdb567f08dd3",
+      "rank": 1,
+      "failures": 4,
+      "meals": 413,
+      "visits": 384,
+      "shifts": 403,
+      "stock": [
+        39,
+        39
+      ],
+      "hash": "f8870316ffb014beb5eacc82eae0b43106363d96a10e35634620e3aa07110aae"
+    }
+  ]
+}

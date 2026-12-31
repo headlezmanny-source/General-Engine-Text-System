@@ -1,0 +1,150 @@
+{
+  "chromium": "141.0.7390.0",
+  "node": "v24.24.0",
+  "checks": [
+    {
+      "width": 1366,
+      "name": "hospital",
+      "phase": "day",
+      "time": 24,
+      "hash": "04d6336a3823b2f805455c04a4e21985d5a28b59f7e642c3260c81b7ee9a31fc"
+    },
+    {
+      "width": 1366,
+      "name": "hospital",
+      "phase": "resumed",
+      "time": 264,
+      "hash": "b4287a704bd16b0b513f133f3623940efe3a926369fd277a2734fd50d1bfe41d"
+    },
+    {
+      "width": 1366,
+      "name": "hospital",
+      "phase": "invalid import retained state",
+      "time": 264,
+      "hash": "b4287a704bd16b0b513f133f3623940efe3a926369fd277a2734fd50d1bfe41d"
+    },
+    {
+      "width": 1366,
+      "name": "settlement",
+      "phase": "day",
+      "time": 24,
+      "hash": "8d8b587adca65b803773c07c1274dbcf3cfc307444ad2848d7bd9836fe11dd26"
+    },
+    {
+      "width": 1366,
+      "name": "settlement",
+      "phase": "resumed",
+      "time": 264,
+      "hash": "349b60d71c33a2ff20c8829756a40c32a38d583318e2901e9926c0ce46f3d667"
+    },
+    {
+      "width": 1366,
+      "name": "settlement",
+      "phase": "invalid import retained state",
+      "time": 264,
+      "hash": "349b60d71c33a2ff20c8829756a40c32a38d583318e2901e9926c0ce46f3d667"
+    },
+    {
+      "width": 1366,
+      "name": "expedition",
+      "phase": "pending",
+      "time": 0,
+      "hash": "85c06f63dcb497762bd445959ee372db3cad119cb042c7446d3ca5fad05c47da"
+    },
+    {
+      "width": 1366,
+      "name": "expedition",
+      "phase": "day",
+      "time": 26,
+      "hash": "82de49b85068d60d15c9b0f105d19047740bcd245af77eaa23367a510e685e84"
+    },
+    {
+      "width": 1366,
+      "name": "expedition",
+      "phase": "resumed",
+      "time": 264,
+      "hash": "edd241899c2632c88f0003f4d154681e80a2a11b6f322dce9b869b4ef86db7ae"
+    },
+    {
+      "width": 1366,
+      "name": "expedition",
+      "phase": "invalid import retained state",
+      "time": 264,
+      "hash": "edd241899c2632c88f0003f4d154681e80a2a11b6f322dce9b869b4ef86db7ae"
+    },
+    {
+      "width": 390,
+      "name": "hospital",
+      "phase": "day",
+      "time": 24,
+      "hash": "04d6336a3823b2f805455c04a4e21985d5a28b59f7e642c3260c81b7ee9a31fc"
+    },
+    {
+      "width": 390,
+      "name": "hospital",
+      "phase": "resumed",
+      "time": 264,
+      "hash": "b4287a704bd16b0b513f133f3623940efe3a926369fd277a2734fd50d1bfe41d"
+    },
+    {
+      "width": 390,
+      "name": "hospital",
+      "phase": "invalid import retained state",
+      "time": 264,
+      "hash": "b4287a704bd16b0b513f133f3623940efe3a926369fd277a2734fd50d1bfe41d"
+    },
+    {
+      "width": 390,
+      "name": "settlement",
+      "phase": "day",
+      "time": 24,
+      "hash": "8d8b587adca65b803773c07c1274dbcf3cfc307444ad2848d7bd9836fe11dd26"
+    },
+    {
+      "width": 390,
+      "name": "settlement",
+      "phase": "resumed",
+      "time": 264,
+      "hash": "349b60d71c33a2ff20c8829756a40c32a38d583318e2901e9926c0ce46f3d667"
+    },
+    {
+      "width": 390,
+      "name": "settlement",
+      "phase": "invalid import retained state",
+      "time": 264,
+      "hash": "349b60d71c33a2ff20c8829756a40c32a38d583318e2901e9926c0ce46f3d667"
+    },
+    {
+      "width": 390,
+      "name": "expedition",
+      "phase": "pending",
+      "time": 0,
+      "hash": "85c06f63dcb497762bd445959ee372db3cad119cb042c7446d3ca5fad05c47da"
+    },
+    {
+      "width": 390,
+      "name": "expedition",
+      "phase": "day",
+      "time": 26,
+      "hash": "82de49b85068d60d15c9b0f105d19047740bcd245af77eaa23367a510e685e84"
+    },
+    {
+      "width": 390,
+      "name": "expedition",
+      "phase": "resumed",
+      "time": 264,
+      "hash": "edd241899c2632c88f0003f4d154681e80a2a11b6f322dce9b869b4ef86db7ae"
+    },
+    {
+      "width": 390,
+      "name": "expedition",
+      "phase": "invalid import retained state",
+      "time": 264,
+      "hash": "edd241899c2632c88f0003f4d154681e80a2a11b6f322dce9b869b4ef86db7ae"
+    }
+  ],
+  "errors": [],
+  "offline": true,
+  "manualTarget": true,
+  "migrated": true
+}

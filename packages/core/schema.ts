@@ -35,7 +35,14 @@ export function decode(raw: string, limit: number): any {
   let nodes = 0;
   function visit(x: any, d: number) {
     check(
-      ++nodes <= (limit === PACKAGE_BYTES ? 30000 : 1500000) && d <= 16,
+      ++nodes <=
+        (limit === PACKAGE_BYTES
+          ? 30000
+          : limit === 67108864
+            ? 2200000
+            : limit === 1048576
+              ? 90000
+              : 1500000) && d <= 16,
       "tree size/depth",
       "LIMIT",
     );
