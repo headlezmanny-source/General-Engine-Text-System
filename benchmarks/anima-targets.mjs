@@ -9,7 +9,7 @@ const seed = 42,
     schema: 3,
     id: "fair",
     spread: 1,
-    entry: { mode: "observer" },
+    entry: { mode: "possess", eligible: ["m.observer"] },
     modules: [
       {
         id: "m",
@@ -59,14 +59,28 @@ const seed = 42,
       },
     ],
   });
+// Observe each cursor on a private fork. A busy actor correctly returns no offers.
+const probe = await Foundation.open(raw, seed, undefined, 0),
+  candidates = new Set();
+for (let step = 0; step < 16; step++) {
+  const fork = await Foundation.open(raw, 0, probe.save(), 0);
+  fork.assign([1]);
+  if (step) fork.withdraw(1);
+  const offers = fork.options(1);
+  assert.equal(offers.length, 64);
+  for (const a of offers) candidates.add(a.target);
+  probe.advance(step);
+  assert.equal(
+    probe.inspect(1).pending.target,
+    offers.sort((a, b) => b.score - a.score)[0].target,
+  );
+}
 const rounds = [];
 for (let i = 0; i < 3; i++) {
   let w = await Foundation.open(raw, seed, undefined, 0);
-  const candidates = new Set(),
-    steps = 4096,
+  const steps = 4096,
     begin = performance.now();
   for (let step = 0; step < steps; step++) {
-    if (step < 16) for (const a of w.options(1)) candidates.add(a.target);
     w.advance(step);
     if (i === 2 && step === 1900)
       w = await Foundation.open(raw, 0, w.save(), 0);
