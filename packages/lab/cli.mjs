@@ -1,3 +1,4 @@
+import { pairs } from "./pairs.mjs";
 import { content } from "./content.mjs";
 import { openWorld } from "../core/runtime.ts";
 import { Foundation } from "../core/foundation.ts";
@@ -33,6 +34,7 @@ async function main() {
   });
   if (["validate", "compose", "scaffold", "migrate", "explain"].includes(cmd))
     return output(await content(cmd, [name, ...files].filter(Boolean), o));
+  if (cmd === "pairs") return output(await pairs());
   if (cmd === "experiment") return output(await experiment());
   if (cmd === "report") {
     const r = JSON.parse(read(name));

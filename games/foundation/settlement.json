@@ -1,0 +1,330 @@
+{
+  "id": "settlement",
+  "schema": 2,
+  "modules": [
+    {
+      "id": "goods",
+      "version": "1",
+      "items": [
+        {
+          "id": "grain"
+        },
+        {
+          "id": "kit"
+        }
+      ],
+      "components": [
+        {
+          "id": "paid",
+          "fields": {
+            "pay": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "port",
+      "version": "1",
+      "needs": {
+        "goods": "1"
+      },
+      "world": {
+        "yield": 3,
+        "hires": 0,
+        "meals": 0,
+        "joins": 0,
+        "arrivals": 0,
+        "visits": 0
+      },
+      "places": [
+        {
+          "id": "dock"
+        }
+      ],
+      "relations": [
+        {
+          "id": "contract",
+          "fields": {
+            "days": 0
+          },
+          "limit": 1
+        },
+        {
+          "id": "neighbor",
+          "directed": false,
+          "fields": {
+            "trust": 1
+          }
+        }
+      ],
+      "kinds": [
+        {
+          "id": "mill",
+          "initial": 2,
+          "place": "port.dock",
+          "capacity": 1000000,
+          "fields": {
+            "staff": 0
+          }
+        },
+        {
+          "id": "worker",
+          "initial": 6,
+          "control": "utility",
+          "place": "port.dock",
+          "using": [
+            "goods.paid"
+          ],
+          "fields": {
+            "need": 1
+          },
+          "actions": [
+            "port.hire",
+            "port.shift",
+            "port.buy",
+            "port.visit",
+            "port.pause"
+          ],
+          "capacity": 4
+        }
+      ],
+      "actions": [
+        {
+          "id": "hire",
+          "label": "签订合约",
+          "duration": 3,
+          "effects": [
+            [
+              "link",
+              "port.contract"
+            ],
+            [
+              "add",
+              "target.staff",
+              1
+            ],
+            [
+              "add",
+              "world.hires",
+              1
+            ],
+            [
+              "set",
+              "actor.pay",
+              1
+            ]
+          ],
+          "target": "port.mill",
+          "when": [
+            "==",
+            "actor.pay",
+            0
+          ],
+          "score": [
+            "-",
+            20,
+            "target.staff"
+          ],
+          "priority": 5
+        },
+        {
+          "id": "shift",
+          "label": "轮班生产",
+          "duration": 10,
+          "effects": [
+            [
+              "if",
+              [
+                ">",
+                "world.yield",
+                0
+              ],
+              [
+                [
+                  "give",
+                  "target",
+                  "goods.grain",
+                  "world.yield"
+                ]
+              ]
+            ],
+            [
+              "adjust",
+              "port.contract",
+              "days",
+              1
+            ],
+            [
+              "add",
+              "actor.pay",
+              2
+            ],
+            [
+              "add",
+              "actor.need",
+              1
+            ]
+          ],
+          "target": "port.mill",
+          "when": [
+            "linked",
+            "port.contract",
+            0
+          ],
+          "score": 10,
+          "cooldown": 6
+        },
+        {
+          "id": "buy",
+          "label": "换取口粮",
+          "duration": 4,
+          "effects": [
+            [
+              "transfer",
+              "target",
+              "actor",
+              "goods.grain",
+              1
+            ],
+            [
+              "take",
+              "actor",
+              "goods.grain",
+              1
+            ],
+            [
+              "add",
+              "actor.pay",
+              -1
+            ],
+            [
+              "add",
+              "actor.need",
+              -1
+            ],
+            [
+              "add",
+              "world.meals",
+              1
+            ]
+          ],
+          "target": "port.mill",
+          "when": [
+            "and",
+            [
+              ">",
+              "actor.pay",
+              1
+            ],
+            [
+              "and",
+              [
+                ">",
+                "actor.need",
+                0
+              ],
+              [
+                ">",
+                [
+                  "qty",
+                  "target",
+                  "goods.grain"
+                ],
+                0
+              ]
+            ]
+          ],
+          "score": 30
+        },
+        {
+          "id": "visit",
+          "label": "邻里互助",
+          "duration": 6,
+          "effects": [
+            [
+              "if",
+              [
+                "not",
+                [
+                  "linked",
+                  "port.neighbor",
+                  0
+                ]
+              ],
+              [
+                [
+                  "link",
+                  "port.neighbor"
+                ]
+              ]
+            ],
+            [
+              "adjust",
+              "port.neighbor",
+              "trust",
+              1
+            ],
+            [
+              "add",
+              "world.visits",
+              1
+            ]
+          ],
+          "target": "port.worker",
+          "score": [
+            "min",
+            9,
+            [
+              "edge",
+              "port.neighbor",
+              "trust"
+            ]
+          ],
+          "cooldown": 4
+        },
+        {
+          "id": "pause",
+          "label": "等待",
+          "duration": 3,
+          "effects": [],
+          "score": -1
+        }
+      ],
+      "events": [
+        {
+          "id": "arrival",
+          "effects": [
+            [
+              "spawn",
+              "port.worker"
+            ],
+            [
+              "add",
+              "world.arrivals",
+              1
+            ]
+          ],
+          "start": 24,
+          "every": 24,
+          "when": [
+            "<",
+            "world.arrivals",
+            6
+          ]
+        },
+        {
+          "id": "join",
+          "effects": [
+            [
+              "add",
+              "world.joins",
+              1
+            ]
+          ],
+          "on": "create",
+          "filter": "port.worker"
+        }
+      ]
+    }
+  ]
+}
