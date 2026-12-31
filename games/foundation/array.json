@@ -1,0 +1,20 @@
+{
+  "id": "array",
+  "version": "1",
+  "needs": {"sky":"1"},
+  "world": {"archived":0},
+  "kinds": [
+    {"id":"dish","initial":2,"place":"sky.ridge","fields":{"seen":0}},
+    {"id":"scanner","initial":1,"place":"sky.ridge","control":"utility","actions":["array.capture"]}
+  ],
+  "actions":[
+    {
+      "id":"capture","target":"array.dish","duration":2,
+      "when":["and","world.open",["<","target.seen","world.windows"]],
+      "effects":[["set","target.seen","world.windows"]]
+    }
+  ],
+  "events":[
+    {"id":"record","on":"finish","filter":"array.capture","effects":[["add","world.archived",1]]}
+  ]
+}
