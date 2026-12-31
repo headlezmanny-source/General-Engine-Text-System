@@ -16,7 +16,7 @@ export function sample(name = "petri-dish", population) {
     ["petri-dish", "relay"].includes(name)
       ? new URL("../../games/" + name + ".json", import.meta.url)
       : name,
-    PACKAGE_BYTES,
+    1048576,
   );
   if (population === undefined) return raw;
   const g = readPackage(raw);

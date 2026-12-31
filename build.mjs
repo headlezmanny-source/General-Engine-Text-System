@@ -1,3 +1,6 @@
+import { Bundle, ModuleSchema } from "./packages/core/modules.ts";
+import { Save2 } from "./packages/core/state.ts";
+import { Compatibility } from "./packages/core/runtime.ts";
 import { build } from "esbuild";
 import { z } from "zod";
 import { GameSchema, SaveSchema } from "./packages/core/schema.ts";
@@ -11,6 +14,17 @@ for (const [name, schema] of Object.entries({
 })) {
   writeFileSync(
     "schemas/" + name + "-v1.json",
+    JSON.stringify(z.toJSONSchema(schema), null, 2) + "\n",
+  );
+}
+for (const [name, schema] of Object.entries({
+  package: Bundle,
+  module: ModuleSchema,
+  save: Save2,
+  compatibility: Compatibility,
+})) {
+  writeFileSync(
+    "schemas/" + name + "-v2.json",
     JSON.stringify(z.toJSONSchema(schema), null, 2) + "\n",
   );
 }
