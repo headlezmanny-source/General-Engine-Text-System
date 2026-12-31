@@ -1,8 +1,12 @@
 # GETS · General Engine Text System
 
-FOUNDATION 0.2.0-rc.1 is an offline, deterministic text-world engine for the browser and Node.js. Define actions, target selection, transfers, relationships and independent events in JSON. No account, GPU, model, service or runtime network access is needed.
+ANIMA 0.3.0-rc.1 is an offline, deterministic text-world engine for the browser and Node.js. Define actions, target selection, transfers, relationships and independent events in JSON. No account, GPU, model, service or runtime network access is needed.
 
-[Chinese engineering handover](reports/foundation/ACCEPTANCE.md) · [Authoring](docs/AUTHORING_V2.md) · [AI guide](docs/AI_AUTHORING.md) · [Migration](docs/MIGRATION.md) · [Performance](reports/foundation/PERFORMANCE.md) · [Draft PR #2](https://github.com/headlezmanny-source/General-Engine-Text-System/pull/2)
+[ANIMA handover](reports/anima/ACCEPTANCE.md) · [NEXUS 1 authoring](docs/NEXUS.md) · [Performance](reports/anima/PERFORMANCE.md) · [Draft PR #3](https://github.com/headlezmanny-source/General-Engine-Text-System/pull/3)
+
+Open dist/index.html, choose 北港 · 奇幻, expand 创建角色 and change the school to 雾. Try the equivalent modern and horror forms. All three use the same compiler. Run node packages/lab/cli.mjs form games/anima/fantasy.json to inspect the author contract.
+
+[FOUNDATION handover](reports/foundation/ACCEPTANCE.md) · [Authoring](docs/AUTHORING_V2.md) · [AI guide](docs/AI_AUTHORING.md) · [Migration](docs/MIGRATION.md) · [Performance](reports/foundation/PERFORMANCE.md) · [Draft PR #2](https://github.com/headlezmanny-source/General-Engine-Text-System/pull/2)
 
 ## Start here
 

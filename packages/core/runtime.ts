@@ -11,7 +11,7 @@ export const Compatibility = z.strictObject({
   payload: SaveSchema,
 });
 export function isBundle(raw: string) {
-  return decode(raw, CONTENT_LIMIT)?.schema === 2;
+  return [2, 3].includes(decode(raw, CONTENT_LIMIT)?.schema);
 }
 // Migration retains GENESIS reservation timing and stable group IDs.
 export async function migrateSave(raw: string, save: string) {
@@ -29,8 +29,9 @@ export async function openWorld(
   seed = 42,
   save?: string,
   trace = 96,
+  pause?: () => Promise<void>,
 ) {
-  if (isBundle(raw)) return Foundation.open(raw, seed, save, trace);
+  if (isBundle(raw)) return Foundation.open(raw, seed, save, trace, pause);
   if (save !== undefined) {
     const x = decode(save, SAVE_LIMIT);
     if (x?.schema === 2) {

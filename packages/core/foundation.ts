@@ -1,3 +1,15 @@
+import {
+  ANIMA,
+  Answers,
+  Session,
+  compile,
+  bound,
+  type Nexus,
+  type Identity,
+  type Answer,
+} from "./nexus.ts";
+type PlayerSession = ReturnType<typeof Session.parse>;
+type Birth = ReturnType<Nexus["roster"]>[number];
 import { check, Fault, digest, canonical, decode, parse } from "./schema.ts";
 import { next } from "./queue.ts";
 import { Agenda, type Job } from "./agenda.ts";
@@ -58,6 +70,13 @@ function sortedInsert(bucket: number[], id: number) {
 
 export class Foundation {
   #def: Definition;
+  #extension?: Nexus;
+  #session?: PlayerSession;
+  #identities = new Map<number, Identity>();
+  #names = new Map<string, number>();
+  #autonomy = new Map<number, boolean>();
+  #allowed = new Map<number, string[]>();
+
   #s: State;
   #rows = new Map<number, Row>();
   #groups = new Map<string, number[]>();
@@ -121,19 +140,218 @@ export class Foundation {
         this.#hooks.set(k, hooks);
       }
   }
-  static async open(raw: string, seed = 42, save?: string, trace = 96) {
+  static async open(
+    raw: string,
+    seed = 42,
+    save?: string,
+    trace = 96,
+    pause?: () => Promise<void>,
+    answers?: Answer,
+  ) {
     check(Number.isInteger(seed) && seed >= 0 && seed <= 4294967295, "seed");
     check(Number.isInteger(trace) && trace >= 0 && trace <= 512, "trace");
-    const def = readBundle(raw);
-    const w = new Foundation(def, seed, await digest(def.data), trace);
-    if (save !== undefined) w.#load(save);
-    else {
+    const ext = decode(raw, 1048576)?.schema === 3 ? compile(raw) : undefined;
+    const def = ext?.def ?? readBundle(raw);
+    const w = new Foundation(
+      def,
+      seed,
+      await digest(ext?.data ?? def.data),
+      trace,
+    );
+    let input = save === undefined ? undefined : decode(save, SAVE_LIMIT);
+    let plans: Birth[] = [];
+    let initial = 0;
+    if (ext) {
+      w.#extension = ext;
+      if (save !== undefined) {
+        check(
+          input?.schema === 3 &&
+            input.engine === ANIMA &&
+            input.hash === w.hash,
+          "ANIMA module fingerprint mismatch",
+          "VERSION",
+        );
+        check(answers === undefined, "cannot replace saved answers");
+        check(
+          input.session?.turns &&
+            Object.keys(input.session.turns).length <= def.limits.population,
+          "turn budget",
+        );
+        w.#session = parse(Session, input.session);
+        const { session, ...rest } = input;
+        input = { ...rest, schema: 2, engine: VERSION };
+        check(
+          Number.isInteger(input.seed) &&
+            input.seed >= 0 &&
+            input.seed <= 4294967295,
+          "seed",
+        );
+      } else
+        w.#session = {
+          generator: 1,
+          answers: parse(Answers, answers ?? {}),
+          party: [],
+          ended: false,
+          turns: {},
+        };
+      plans = ext.roster(input?.seed ?? seed, w.#session.answers);
+      for (const k of def.db.kinds.values()) initial += k.initial;
+      for (const { kit, projected, ...identity } of plans) {
+        const id = ++initial;
+        w.#identities.set(id, identity);
+        w.#names.set(identity.key, id);
+        if (kit.autonomy !== undefined) w.#autonomy.set(id, kit.autonomy);
+        if (kit.allow) w.#allowed.set(id, kit.allow);
+      }
+    } else check(answers === undefined, "creation requires ANIMA");
+    if (save !== undefined) {
+      await w.#load(input, pause);
+      if (ext) {
+        w.#validateSession(initial);
+        for (const id of w.#identities.keys())
+          if (!w.#rows.has(id)) {
+            w.#identities.delete(id);
+            w.#autonomy.delete(id);
+            w.#allowed.delete(id);
+          }
+      }
+    } else {
       for (const [k, d] of def.db.kinds)
         for (let i = 0; i < d.initial; i++) w.#create(k, 0, true);
+      for (const x of plans) w.#create(x.kind, 0, true, x);
+      for (const x of plans) {
+        const id = w.#names.get(x.key)!;
+        for (const l of x.kit.links ?? [])
+          w.#graph.insert(l.type, id, w.#names.get(l.to)!);
+        if (x.kit.after) w.schedule(x.kit.after, 1, id);
+      }
       for (const [k, ev] of def.db.events)
         if (ev.start) w.#schedule("event", k, 0, 0, ev.start, 0, 0, !!ev.every);
+      if (ext) {
+        const { entry, warmup } = ext.data;
+        if (warmup) w.advance(warmup);
+        const selected = entry.creator ? ["$entry"] : entry.initial;
+        w.#change(selected.map((k) => w.#names.get(k)!));
+      }
     }
     return w;
+  }
+  get answers() {
+    return structuredClone(this.#session?.answers);
+  }
+  get creation() {
+    return structuredClone(this.#extension?.spec ?? null);
+  }
+  get controllers() {
+    const s = this.#session;
+    return s
+      ? {
+          mode: this.#extension!.data.entry.mode,
+          party: [...s.party],
+          ended: s.ended,
+        }
+      : null;
+  }
+  resolve(key: string) {
+    const id = this.#names.get(key);
+    return id && this.#rows.has(id) ? id : null;
+  }
+  #baseAuto(e: Row) {
+    return (
+      (this.#extension && this.#autonomy.get(e.id)) ??
+      this.#def.db.kinds.get(e.kind)!.control === "utility"
+    );
+  }
+  #auto(e: Row) {
+    return this.#baseAuto(e) && !this.#session?.party.includes(e.id);
+  }
+  #permitted(ids: number[]) {
+    const e = this.#extension!.data.entry;
+    check(
+      ids.length <= (e.mode === "party" ? e.limit : 1) &&
+        new Set(ids).size === ids.length,
+      "party limit",
+    );
+    for (const id of ids) {
+      const row = this.#rows.get(id);
+      check(row, "unavailable controller " + id);
+      const key = this.#identities.get(id)?.key;
+      check(
+        (!!key && key === e.successor) ||
+          (e.mode === "create" && key === "$entry") ||
+          (e.mode === "fixed" && key === e.initial[0]) ||
+          ((e.mode === "possess" || e.mode === "party") &&
+            e.eligible.includes(row.kind)),
+        "controller permission",
+      );
+    }
+  }
+  #validateSession(initial: number) {
+    const s = this.#session!,
+      e = this.#extension!.data.entry;
+    check(
+      this.#s.entitySeq >= initial && this.time >= this.#extension!.data.warmup,
+      "initial state",
+    );
+    this.#permitted(s.party);
+    check(
+      !s.ended ||
+        (!s.party.length && e.onLoss === "end" && e.mode !== "observer"),
+      "invalid game over",
+    );
+    if (e.mode === "create" || e.mode === "fixed") {
+      const main = this.resolve(e.creator ? "$entry" : e.initial[0]),
+        next = main ?? (e.successor ? this.resolve(e.successor) : null);
+      check(
+        next
+          ? s.party[0] === next
+          : !s.party.length && s.ended === (e.onLoss === "end"),
+        "entry controller",
+      );
+    }
+    for (const k of Object.keys(s.turns))
+      check(
+        this.#rows.has(+k) && s.turns[k] <= this.#s.events,
+        "invalid cursor",
+      );
+  }
+  assign(ids: number[]) {
+    check(
+      this.#session &&
+        !this.#session.ended &&
+        ["party", "possess"].includes(this.#extension!.data.entry.mode),
+      "controller locked",
+    );
+    this.#room();
+    this.#change(ids);
+  }
+  #change(ids: number[]) {
+    this.#permitted(ids);
+    const s = this.#session!;
+    const release = s.party.filter(
+      (id) =>
+        !ids.includes(id) &&
+        !this.#busy.has(id) &&
+        this.#baseAuto(this.#rows.get(id)!),
+    );
+    const cancel = ids
+      .map((id) => this.#busy.get(id))
+      .filter((j) => j?.kind === "wake");
+    check(
+      this.#q.size - cancel.length + release.length <= this.#def.limits.jobs,
+      "controller queue budget",
+      "LIMIT",
+    );
+    for (const j of cancel) this.#cancel(j!.id);
+    s.party = [...ids];
+    for (const id of release) this.#schedule("wake", "", id, 0, 1, 0);
+  }
+  withdraw(id: number) {
+    check(this.#session?.party.includes(id), "controller permission");
+    const j = this.#busy.get(id);
+    check(j?.kind === "act", "no pending interaction");
+    this.#cancel(j.id);
+    this.#record(j, "cancel", "withdrawn");
   }
   get time() {
     return this.#s.clock;
@@ -184,7 +402,31 @@ export class Foundation {
   inspect(id: number) {
     const e = this.#rows.get(id);
     check(e, "unavailable entity " + id, "REFERENCE");
-    return structuredClone({ ...e, pending: this.#busy.get(id) ?? null });
+    const base = this.#identities.get(id);
+    let identity;
+    if (this.#extension) {
+      const properties: Identity["properties"] = {},
+        references: Record<string, number | null> = {};
+      for (const [key, f] of this.#extension.fields.get(e.kind)!) {
+        const n = f.slot ? e.values[f.slot] : 0;
+        const v = f.slot
+          ? f.type === "enum"
+            ? f.options![n]
+            : f.type === "boolean"
+              ? !!n
+              : n
+          : (base?.properties[key] ?? f.default);
+        if (f.visible) properties[key] = v;
+        if (f.visible && f.type === "ref")
+          references[key] = this.resolve(v as string);
+      }
+      identity = { ...base, properties, references };
+    }
+    return structuredClone({
+      ...e,
+      ...(identity ? { identity } : {}),
+      pending: this.#busy.get(id) ?? null,
+    });
   }
   list(limit = 200) {
     check(Number.isInteger(limit) && limit > 0 && limit <= 10000, "list limit");
@@ -201,9 +443,12 @@ export class Foundation {
   neighbors(id: number) {
     return structuredClone(this.#graph.neighbors(id));
   }
-  snapshot(): State {
+  snapshot() {
     return structuredClone({
       ...this.#s,
+      ...(this.#session
+        ? { schema: 3, engine: ANIMA, session: this.#session }
+        : {}),
       entities: [...this.#rows.values()],
       edges: this.#graph.snapshot(),
       queue: this.#q.snapshot(),
@@ -226,14 +471,14 @@ export class Foundation {
       if (!bucket.length) this.#groups.delete(key);
     }
   }
-  #create(key: string, parent: number, initial = false) {
+  #create(key: string, parent: number, initial = false, plan?: Birth) {
     const s = this.#s,
       id = ++s.entitySeq,
       k = this.#def.db.kinds.get(key)!;
     const e: Row = {
       id,
       kind: key,
-      place: k.place,
+      place: plan?.kit.place ?? k.place,
       values: this.#def.attributes(k),
       bag: {},
       ready: {},
@@ -241,16 +486,25 @@ export class Foundation {
       failed: "",
       goal: null,
     };
-    for (const name of Object.keys(k.stock).sort())
+    if (plan) Object.assign(e.values, plan.projected);
+    const stock = plan ? { ...k.stock, ...plan.kit.stock } : k.stock;
+    for (const name of Object.keys(stock).sort())
       e.bag[name] = {
-        n: k.stock[name],
+        n: stock[name],
         serial: this.#def.db.items.get(name)!.unique ? ++s.itemSeq : 0,
         worn: false,
       };
+    if (plan) {
+      for (const key of plan.kit.equip ?? []) {
+        check(e.bag[key] && !e.bag[key].worn, "missing equipment " + key);
+        e.bag[key].worn = true;
+      }
+      validateBag(this.#def.db, e);
+    }
     this.#rows.set(id, e);
     this.#index(e, true);
     s.born++;
-    if (k.control === "utility") {
+    if (this.#extension ? this.#baseAuto(e) : k.control === "utility") {
       s.rng = next(s.rng);
       this.#schedule(
         "wake",
@@ -272,13 +526,28 @@ export class Foundation {
       owner.failed = j.name;
       this.#s.failures++;
       this.#record(j, "cancel", "target removed by " + parent);
-      if (this.#def.db.kinds.get(owner.kind)!.control === "utility")
-        this.#schedule("wake", "", owner.id, 0, 1, parent);
+      if (this.#auto(owner)) this.#schedule("wake", "", owner.id, 0, 1, parent);
     }
     this.#graph.clear(id);
     this.#index(e, false);
     this.#rows.delete(id);
     this.#s.removed++;
+    const session = this.#session;
+    if (session) {
+      delete session.turns[id];
+      this.#identities.delete(id);
+      this.#allowed.delete(id);
+      this.#autonomy.delete(id);
+      if (session.party.includes(id)) {
+        session.party = session.party.filter((i) => i !== id);
+        if (!session.party.length) {
+          const policy = this.#extension!.data.entry;
+          const next = policy.successor && this.resolve(policy.successor);
+          if (next) this.#change([next]);
+          else session.ended = policy.onLoss === "end";
+        }
+      }
+    }
   }
   #schedule(
     kind: Job["kind"],
@@ -434,12 +703,12 @@ export class Foundation {
       !!this.#value(a.when, { actor: e, target, local: {} })
     );
   }
-  #offers(e: Row) {
+  #offers(e: Row, deciding = false) {
     const k = this.#def.db.kinds.get(e.kind)!,
       out: Offer[] = [];
     if (k.control === "passive" || this.#busy.get(e.id)?.kind === "act")
       return out;
-    for (const key of k.actions) {
+    for (const key of this.#allowed.get(e.id) ?? k.actions) {
       const a = this.#def.db.actions.get(key)!;
       if ((a.at && a.at !== e.place) || e.ready[key] > this.time) continue;
       const offer = (target?: Row) => {
@@ -469,10 +738,28 @@ export class Foundation {
       else {
         this.#metrics.queries++;
         const ids = this.#groups.get(a.target + "/" + e.place);
-        if (ids)
-          for (let i = 0; i < Math.min(ids.length, this.#def.limits.scan); i++)
-            offer(this.#rows.get(ids[i]));
+        if (ids) {
+          const n = ids.length,
+            width = Math.min(n, this.#def.limits.scan);
+          const turns = this.#session?.turns;
+          const turn = turns?.[e.id] ?? 0;
+          // Rotate whole windows then shift the origin, including equal-score ties.
+          const start =
+            turns && n > width
+              ? ((turn % Math.ceil(n / width)) * width +
+                  Math.floor(turn / Math.ceil(n / width)) +
+                  e.id -
+                  1) %
+                n
+              : 0;
+          for (let i = 0; i < width; i++)
+            offer(this.#rows.get(ids[start ? (start + i) % n : i]));
+        }
       }
+    }
+    if (deciding && this.#session) {
+      const t = this.#session.turns;
+      t[e.id] = (t[e.id] ?? 0) + 1;
     }
     return out;
   }
@@ -488,7 +775,7 @@ export class Foundation {
     check(
       a &&
         k.control !== "passive" &&
-        k.actions.includes(key) &&
+        (this.#allowed.get(e.id) ?? k.actions).includes(key) &&
         current?.kind !== "act" &&
         Number.isInteger(target) &&
         (target === 0 || this.#rows.has(target)) &&
@@ -504,12 +791,16 @@ export class Foundation {
     this.#room();
     const e = this.#rows.get(id);
     check(e, "unknown actor " + id, "REFERENCE");
+    check(
+      !this.#session || this.#session.party.includes(id),
+      "controller permission",
+    );
     this.#begin(e, key, target, 0);
   }
   #decide(e: Row, parent: number) {
     this.#metrics.decisions++;
     let best: Offer | undefined;
-    const offers = this.#offers(e);
+    const offers = this.#offers(e, true);
     for (const offer of offers)
       if (
         !best ||
@@ -575,7 +866,18 @@ export class Foundation {
           case "set":
           case "add": {
             const [bag, k] = this.#field(ctx, a);
-            tx.write(bag, k, (op === "add" ? bag[k] : 0) + val(b), a);
+            const n = (op === "add" ? bag[k] : 0) + val(b);
+            if (
+              this.#extension &&
+              (a.startsWith("actor.") || a.startsWith("target."))
+            )
+              bound(
+                this.#extension,
+                a.startsWith("actor.") ? actor!.kind : target!.kind,
+                k,
+                n,
+              );
+            tx.write(bag, k, n, a);
             break;
           }
           case "give":
@@ -691,11 +993,7 @@ export class Foundation {
       // Reserve the current actor's next decision, recurrence and a possible spawn.
       const reserve =
         Number(!!spawn && db.kinds.get(spawn)!.control === "utility") +
-        Number(
-          j.repeat ||
-            (j.kind === "act" &&
-              db.kinds.get(actor!.kind)!.control === "utility"),
-        );
+        Number(j.repeat || (j.kind === "act" && this.#auto(actor!)));
       check(
         this.#q.size + posts.length + reserve <= this.#def.limits.jobs,
         "queue budget",
@@ -779,17 +1077,13 @@ export class Foundation {
             e.ready[j.name] =
               this.time + Math.max(a.cooldown, ok ? 0 : this.#def.data.idle);
         }
-        if (
-          this.#rows.has(j.owner) &&
-          db.kinds.get(e.kind)!.control === "utility"
-        )
-          this.#decide(e, j.id);
+        if (this.#rows.has(j.owner) && this.#auto(e)) this.#decide(e, j.id);
       }
     }
     s.clock = until;
   }
-  #load(raw: string) {
-    const input = decode(raw, SAVE_LIMIT);
+  async #load(input: ReturnType<typeof decode>, pause?: () => Promise<void>) {
+    let batch = 0;
     check(
       input?.schema === 2 && input.engine === VERSION,
       "expected FOUNDATION save",
@@ -806,6 +1100,16 @@ export class Foundation {
         "oversized " + k,
         "LIMIT",
       );
+    const s = parse(Save2, { ...input, entities: [], edges: [], queue: [] }),
+      old = this.#s,
+      db = this.#def.db;
+    check(
+      s.hash === old.hash &&
+        s.game === old.game &&
+        canonical(s.modules) === canonical(old.modules),
+      "module fingerprint mismatch",
+      "VERSION",
+    );
     // Fail early on invalid rows instead of accumulating thousands of schema issues.
     for (const [table, validator] of [
       ["entities", Save2.shape.entities.element],
@@ -813,6 +1117,7 @@ export class Foundation {
       ["queue", Save2.shape.queue.element],
     ] as const) {
       for (const row of input[table]) {
+        if (pause && ++batch % 512 === 0) await pause();
         check(
           row && typeof row === "object" && Object.keys(row).length <= 12,
           "invalid " + table + " row",
@@ -839,16 +1144,10 @@ export class Foundation {
           );
       }
     }
-    const s = parse(Save2, input),
-      old = this.#s,
-      db = this.#def.db;
-    check(
-      s.hash === old.hash &&
-        s.game === old.game &&
-        canonical(s.modules) === canonical(old.modules),
-      "module fingerprint mismatch",
-      "VERSION",
-    );
+    // Input is a private JSON tree. Row schemas have no defaults or transforms.
+    s.entities = input.entities;
+    s.queue = input.queue;
+    s.edges = input.edges;
     check(
       s.born === s.entitySeq &&
         s.born - s.removed === s.entities.length &&
@@ -874,6 +1173,7 @@ export class Foundation {
     const serials = new Set<number>();
     let previous = 0;
     for (const e of s.entities) {
+      if (pause && ++batch % 512 === 0) await pause();
       const k = db.kinds.get(e.kind);
       check(
         k &&
@@ -883,6 +1183,12 @@ export class Foundation {
           sameKeys(e.values, this.#def.attributes(k)),
         "entity " + e.id,
       );
+      if (this.#extension) {
+        const x = this.#identities.get(e.id);
+        check(!x || x.kind === e.kind, "authored kind");
+        for (const [key, v] of Object.entries(e.values))
+          bound(this.#extension, e.kind, key, v);
+      }
       previous = e.id;
       for (const key of [e.last, e.failed])
         check(!key || k.actions.includes(key), "action feedback");
@@ -912,10 +1218,12 @@ export class Foundation {
       this.#index(e, true);
     }
     for (const edge of s.edges) {
+      if (pause && ++batch % 512 === 0) await pause();
       check(this.#rows.has(edge.a) && this.#rows.has(edge.b), "dangling edge");
       this.#graph.insert(edge.type, edge.a, edge.b, edge.values);
     }
     for (const j of s.queue) {
+      if (pause && ++batch % 512 === 0) await pause();
       const owner = this.#rows.get(j.owner);
       check(
         validId(j.id) &&
@@ -942,7 +1250,7 @@ export class Foundation {
         const k = db.kinds.get(owner.kind)!;
         if (j.kind === "wake")
           check(
-            k.control === "utility" &&
+            this.#auto(owner) &&
               !j.target &&
               !j.name &&
               j.at <=
@@ -954,7 +1262,7 @@ export class Foundation {
           check(
             a &&
               k.control !== "passive" &&
-              k.actions.includes(j.name) &&
+              (this.#allowed.get(owner.id) ?? k.actions).includes(j.name) &&
               j.at >= a.duration &&
               j.at <= s.clock + a.duration &&
               (!a.target
@@ -969,10 +1277,7 @@ export class Foundation {
       this.#q.push(j);
     }
     for (const e of s.entities)
-      check(
-        db.kinds.get(e.kind)!.control !== "utility" || this.#busy.has(e.id),
-        "missing controller wake",
-      );
+      check(!this.#auto(e) || this.#busy.has(e.id), "missing controller wake");
     s.entities = [];
     s.edges = [];
     s.queue = [];

@@ -1,0 +1,316 @@
+{
+  "commit": "2f976bf3051496f8fabd2d25203905ffef6f0bf9",
+  "node": "v24.24.0",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "N": 1024,
+  "K": 64,
+  "D": 4096,
+  "policies": [
+    {
+      "mode": "prefix",
+      "ms": 6.227724999999992,
+      "coverage": 64,
+      "winners": 1,
+      "misses": 0,
+      "hits": 0,
+      "mean": 63,
+      "reads": 262144
+    },
+    {
+      "mode": "rotate",
+      "ms": 6.177468999999974,
+      "coverage": 1024,
+      "winners": 16,
+      "misses": 0,
+      "hits": 256,
+      "mean": 540.375,
+      "reads": 262144
+    },
+    {
+      "mode": "sample",
+      "ms": 11.283391999999992,
+      "coverage": 1024,
+      "winners": 91,
+      "misses": 0,
+      "hits": 227,
+      "mean": 922.937744140625,
+      "reads": 262144
+    },
+    {
+      "mode": "eligible",
+      "ms": 9.118840000000006,
+      "coverage": 148,
+      "winners": 22,
+      "misses": 0,
+      "hits": 1771,
+      "mean": 851.55615234375,
+      "reads": 262144
+    },
+    {
+      "mode": "scoreIndex",
+      "ms": 5.991411999999997,
+      "coverage": 64,
+      "winners": 1,
+      "misses": 0,
+      "hits": 4096,
+      "mean": 1023,
+      "reads": 262144
+    },
+    {
+      "mode": "prefix",
+      "ms": 3.5702339999999992,
+      "coverage": 64,
+      "winners": 1,
+      "misses": 0,
+      "hits": 0,
+      "mean": 63,
+      "reads": 262144
+    },
+    {
+      "mode": "rotate",
+      "ms": 3.077022999999997,
+      "coverage": 1024,
+      "winners": 16,
+      "misses": 0,
+      "hits": 256,
+      "mean": 540.375,
+      "reads": 262144
+    },
+    {
+      "mode": "sample",
+      "ms": 12.402823999999981,
+      "coverage": 1024,
+      "winners": 91,
+      "misses": 0,
+      "hits": 227,
+      "mean": 922.937744140625,
+      "reads": 262144
+    },
+    {
+      "mode": "eligible",
+      "ms": 3.127478999999994,
+      "coverage": 148,
+      "winners": 22,
+      "misses": 0,
+      "hits": 1771,
+      "mean": 851.55615234375,
+      "reads": 262144
+    },
+    {
+      "mode": "scoreIndex",
+      "ms": 3.307818999999995,
+      "coverage": 64,
+      "winners": 1,
+      "misses": 0,
+      "hits": 4096,
+      "mean": 1023,
+      "reads": 262144
+    },
+    {
+      "mode": "prefix",
+      "ms": 2.3552190000000053,
+      "coverage": 64,
+      "winners": 1,
+      "misses": 0,
+      "hits": 0,
+      "mean": 63,
+      "reads": 262144
+    },
+    {
+      "mode": "rotate",
+      "ms": 2.6615280000000325,
+      "coverage": 1024,
+      "winners": 16,
+      "misses": 0,
+      "hits": 256,
+      "mean": 540.375,
+      "reads": 262144
+    },
+    {
+      "mode": "sample",
+      "ms": 7.210814000000028,
+      "coverage": 1024,
+      "winners": 91,
+      "misses": 0,
+      "hits": 227,
+      "mean": 922.937744140625,
+      "reads": 262144
+    },
+    {
+      "mode": "eligible",
+      "ms": 3.0732470000000376,
+      "coverage": 148,
+      "winners": 22,
+      "misses": 0,
+      "hits": 1771,
+      "mean": 851.55615234375,
+      "reads": 262144
+    },
+    {
+      "mode": "scoreIndex",
+      "ms": 2.806496999999979,
+      "coverage": 64,
+      "winners": 1,
+      "misses": 0,
+      "hits": 4096,
+      "mean": 1023,
+      "reads": 262144
+    },
+    {
+      "mode": "prefix",
+      "ms": 2.5209580000000074,
+      "coverage": 64,
+      "winners": 1,
+      "misses": 0,
+      "hits": 0,
+      "mean": 63,
+      "reads": 262144
+    },
+    {
+      "mode": "rotate",
+      "ms": 2.706846999999982,
+      "coverage": 1024,
+      "winners": 16,
+      "misses": 0,
+      "hits": 256,
+      "mean": 540.375,
+      "reads": 262144
+    },
+    {
+      "mode": "sample",
+      "ms": 7.208641,
+      "coverage": 1024,
+      "winners": 91,
+      "misses": 0,
+      "hits": 227,
+      "mean": 922.937744140625,
+      "reads": 262144
+    },
+    {
+      "mode": "eligible",
+      "ms": 3.160888,
+      "coverage": 148,
+      "winners": 22,
+      "misses": 0,
+      "hits": 1771,
+      "mean": 851.55615234375,
+      "reads": 262144
+    },
+    {
+      "mode": "scoreIndex",
+      "ms": 2.8699510000000146,
+      "coverage": 64,
+      "winners": 1,
+      "misses": 0,
+      "hits": 4096,
+      "mean": 1023,
+      "reads": 262144
+    }
+  ],
+  "start": {
+    "rss": 159092736,
+    "heapTotal": 96198656,
+    "heapUsed": 25608232,
+    "external": 11588017,
+    "arrayBuffers": 212583,
+    "total_physical_size": 95887360,
+    "malloced_memory": 286792,
+    "peakKiB": 160708
+  },
+  "elapsed": 626.379889,
+  "hot": {
+    "rss": 260149248,
+    "heapTotal": 200105984,
+    "heapUsed": 125812280,
+    "external": 11588057,
+    "arrayBuffers": 212583,
+    "total_physical_size": 200310784,
+    "malloced_memory": 286792,
+    "peakKiB": 254052
+  },
+  "gcMs": 9.725040000000035,
+  "retained": {
+    "rss": 238096384,
+    "heapTotal": 163831808,
+    "heapUsed": 25610592,
+    "external": 11588057,
+    "arrayBuffers": 212583,
+    "total_physical_size": 164036608,
+    "malloced_memory": 286792,
+    "peakKiB": 254052
+  },
+  "saveMs": 83.89014399999996,
+  "bytes": 2548180,
+  "serialized": {
+    "rss": 244781056,
+    "heapTotal": 168935424,
+    "heapUsed": 55000528,
+    "external": 11588057,
+    "arrayBuffers": 212583,
+    "total_physical_size": 169140224,
+    "malloced_memory": 286792,
+    "peakKiB": 254052
+  },
+  "imports": [
+    {
+      "ms": 115.44265799999994,
+      "segments": 79,
+      "maxMs": 31.77998599999978,
+      "memory": {
+        "rss": 249217024,
+        "heapTotal": 173817856,
+        "heapUsed": 79429776,
+        "external": 11588057,
+        "arrayBuffers": 212583,
+        "total_physical_size": 174022656,
+        "malloced_memory": 286792,
+        "peakKiB": 254052
+      }
+    },
+    {
+      "ms": 107.23658100000011,
+      "segments": 79,
+      "maxMs": 26.974737000000005,
+      "memory": {
+        "rss": 253636608,
+        "heapTotal": 181436416,
+        "heapUsed": 82053040,
+        "external": 11588025,
+        "arrayBuffers": 212583,
+        "total_physical_size": 180092928,
+        "malloced_memory": 286792,
+        "peakKiB": 254052
+      }
+    },
+    {
+      "ms": 109.90092199999981,
+      "segments": 79,
+      "maxMs": 33.09672299999988,
+      "memory": {
+        "rss": 255225856,
+        "heapTotal": 181436416,
+        "heapUsed": 76532496,
+        "external": 11588025,
+        "arrayBuffers": 212583,
+        "total_physical_size": 179576832,
+        "malloced_memory": 286792,
+        "peakKiB": 255420
+      }
+    },
+    {
+      "ms": 105.78527900000017,
+      "segments": 79,
+      "maxMs": 27.06612300000006,
+      "memory": {
+        "rss": 256929792,
+        "heapTotal": 181436416,
+        "heapUsed": 78536848,
+        "external": 11588025,
+        "arrayBuffers": 212583,
+        "total_physical_size": 178028544,
+        "malloced_memory": 286792,
+        "peakKiB": 256700
+      }
+    }
+  ]
+}

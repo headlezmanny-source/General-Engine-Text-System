@@ -21,7 +21,7 @@
             d="M0 4h32l-5 7H12l-6 10h13l2-3h-8l3-5h15L21 28H0z"
           />
         </svg>
-        GETS <small>FOUNDATION</small></strong
+        GETS <small>ANIMA</small></strong
       >
       <nav>
         <select id="games" aria-label="切换世界">
@@ -30,6 +30,10 @@
           <option value="settlement">定居点</option>
           <option value="hospital">医院</option>
           <option value="expedition">远征</option>
+          <option value="fantasy">北港 · 奇幻</option>
+          <option value="modern">北港 · 现代</option>
+          <option value="horror">北港 · 异闻</option>
+          <option value="council">北港 · 议事厅</option>
         </select>
         <button id="reset">重开</button><button id="custom">载入游戏包</button
         ><button id="load">读档</button><button id="save">存档 ↓</button>
@@ -38,6 +42,7 @@
     </header>
     <main>
       <div id="error" role="alert"></div>
+      <div id="entry" hidden></div>
       <section id="hero">
         <div>
           <div class="mono" id="plate"></div>

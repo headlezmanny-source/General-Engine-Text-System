@@ -1,0 +1,46 @@
+{
+  "api": 1,
+  "id": "academy",
+  "version": "1",
+  "needs": { "port": "1" },
+  "budget": 8,
+  "capabilities": ["attributes", "state", "interactions", "events", "actions"],
+  "attributes": [
+    {
+      "id": "qualified",
+      "kind": "port.member",
+      "type": "boolean",
+      "label": "通过考核",
+      "default": false,
+      "slot": "qualified"
+    }
+  ],
+  "world": { "certificates": 0, "revisions": 0, "consultations": 0 },
+  "interactions": [
+    {
+      "id": "defend",
+      "label": "申请答辩",
+      "actor": "port.member",
+      "target": "port.member",
+      "when": ["and", ["not", "actor.qualified"], [">=", "target.skill", 5]],
+      "response": ["and", "target.ready", [">=", "actor.skill", 3]],
+      "duration": 3,
+      "cooldown": 12,
+      "effects": [["set", "actor.qualified", 1], ["emit", "academy.register", 1]],
+      "decline": [["add", "world.revisions", 1], ["set", "actor.skill", ["min", 10, ["+", "actor.skill", 1]]]]
+    }
+  ],
+  "events": [
+    { "id": "register", "effects": [["add", "world.certificates", 1]] }
+  ],
+  "actions": [
+    {
+      "id": "consult",
+      "label": "参加评议",
+      "duration": 6,
+      "when": "actor.qualified",
+      "effects": [["add", "world.consultations", 1]]
+    }
+  ],
+  "grants": [{ "kind": "port.member", "action": "academy.consult" }]
+}

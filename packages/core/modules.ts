@@ -141,7 +141,10 @@ export function context<T>(path: string, f: () => T): T {
     throw e;
   }
 }
-export function readBundle(raw: string) {
+export function readBundle(
+  raw: string,
+  grants?: ReadonlyMap<string, string[]>,
+) {
   const input = decode(raw, CONTENT_LIMIT);
   check(
     Array.isArray(input?.modules) && input.modules.length <= 128,
@@ -227,6 +230,10 @@ export function readBundle(raw: string) {
           merge(composed, db.components.get(c)!.fields, c);
         }
         for (const a of k.actions) requireRef("actions", a);
+        for (const a of grants?.get(m.id + "." + k.id) ?? []) {
+          check(db.actions.has(a), "unknown grant " + a);
+          k.actions.push(a);
+        }
         check(
           new Set(k.actions).size === k.actions.length,
           "duplicate binding",

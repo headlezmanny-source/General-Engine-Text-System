@@ -1,3 +1,8 @@
+import { matches } from "../core/nexus.ts";
+import fantasy from "../../games/anima/fantasy.json";
+import modern from "../../games/anima/modern.json";
+import horror from "../../games/anima/horror.json";
+import council from "../../games/anima/council.json";
 import { openWorld } from "../core/runtime.ts";
 import { Foundation, SAVE_LIMIT } from "../core/foundation.ts";
 import { CONTENT_LIMIT } from "../core/modules.ts";
@@ -11,7 +16,15 @@ const $ = (id) => document.getElementById(id);
 const games = new Map(
   [petri, relay].map((g) => [g.manifest.id, JSON.stringify(g)]),
 );
-for (const g of [settlement, hospital, expedition])
+for (const g of [
+  settlement,
+  hospital,
+  expedition,
+  fantasy,
+  modern,
+  horror,
+  council,
+])
   games.set(g.id, JSON.stringify(g));
 let game,
   w,
@@ -58,6 +71,9 @@ function inspect() {
 }
 function describe(e) {
   return {
+    ...(e.identity
+      ? { 名称: e.identity.name ?? e.kind, ...e.identity.properties }
+      : {}),
     类型: e.kind,
     位置: e.place,
     行动: e.pending?.name || "—",
@@ -74,9 +90,13 @@ function renderFoundation() {
   const stats = w.stats,
     ids = w.list(200),
     before = $("who").value;
-  you = game.manual.size
-    ? w.list(10000).find((id) => game.manual.has(w.inspect(id).kind))
-    : null;
+  you = w.controllers
+    ? w.controllers.party.includes(you)
+      ? you
+      : w.controllers.party[0]
+    : game.manual.size
+      ? w.list(10000).find((id) => game.manual.has(w.inspect(id).kind))
+      : null;
   const e = you ? w.inspect(you) : null;
   $("who").replaceChildren(
     ...ids
@@ -99,6 +119,43 @@ function renderFoundation() {
     失败数: stats.failures,
   });
   $("actions").replaceChildren();
+  if (w.controllers) {
+    for (const id of w.controllers.party)
+      if (id !== you) {
+        const b = node("button", "切换到 #" + id);
+        b.onclick = () =>
+          guard(() => {
+            you = id;
+            render();
+          });
+        $("actions").append(b);
+      }
+    if (
+      ["possess", "party"].includes(w.controllers.mode) &&
+      !w.controllers.ended
+    ) {
+      const ids = node("input", "");
+      ids.placeholder = "角色 ID，以逗号分隔";
+      ids.value = w.controllers.party.join(",");
+      const b = node("button", "接管选定角色");
+      b.onclick = () =>
+        guard(() => {
+          w.assign(ids.value.trim() ? ids.value.split(",").map(Number) : []);
+          render();
+        });
+      $("actions").append(ids, b);
+    }
+    if (e?.pending) {
+      const b = node("button", "撤销行动");
+      b.onclick = () =>
+        guard(() => {
+          w.withdraw(you);
+          render();
+        });
+      $("actions").append(b);
+    }
+    if (w.controllers.ended) $("actions").append(node("p", "角色控制已结束。"));
+  }
   if (e?.pending)
     $("actions").append(
       node("p", e.pending.name + " · 还需 " + (e.pending.at - w.time) + " 时"),
@@ -221,8 +278,98 @@ function render() {
     );
   inspect();
 }
-async function load(raw, save) {
-  const next = await openWorld(raw, 42, save, 256);
+function creation(spec, previous) {
+  const root = $("entry");
+  root.replaceChildren();
+  root.hidden = !spec;
+  if (!spec) return;
+  const panel = node("details", ""),
+    summary = node(
+      "summary",
+      "创建角色 · 新开局（可分配 " + spec.budget + " 点）",
+    );
+  panel.append(summary);
+  root.append(panel);
+  const controls = [];
+  function add(key, label, value, choices, type, desc) {
+    const row = node("label", label + " "),
+      input = node(choices ? "select" : "input", "");
+    if (choices) for (const v of choices) input.add(new Option(v, v));
+    else input.type = type;
+    input.name = key;
+    input.value = String(value);
+    row.append(input);
+    if (desc) row.append(node("small", desc));
+    panel.append(row);
+    return { row, input };
+  }
+  const name = add(
+    "name",
+    "名称",
+    previous?.name ?? spec.name,
+    null,
+    "text",
+  ).input;
+  const bg = spec.backgrounds.length
+    ? add(
+        "background",
+        "背景",
+        previous?.background ?? spec.backgrounds[0],
+        spec.backgrounds,
+      ).input
+    : null;
+  for (const f of spec.fields) {
+    const { row, input } = add(
+      f.key,
+      f.label + (f.cost ? " ×" + f.cost : ""),
+      previous?.values?.[f.key] ?? f.default,
+      f.options ?? (f.type === "boolean" ? ["true", "false"] : null),
+      f.type === "int" ? "number" : "text",
+      f.description,
+    );
+    if (f.min != null) input.min = String(f.min);
+    if (f.max != null) input.max = String(f.max);
+    controls.push({ row, input, f });
+  }
+  const points = node("small", "");
+  const read = () => {
+    const values = {};
+    let cost = 0;
+    for (const { row, input, f } of controls) {
+      row.hidden =
+        !!f.showIf &&
+        (!Object.hasOwn(values, f.showIf.field) || !matches(f.showIf, values));
+      if (row.hidden) continue;
+      values[f.key] =
+        f.type === "int"
+          ? Number(input.value)
+          : f.type === "boolean"
+            ? input.value === "true"
+            : f.type === "tags"
+              ? input.value.split(",").filter(Boolean)
+              : input.value;
+      if (f.cost) cost += f.cost * (values[f.key] - f.min);
+    }
+    points.textContent = cost + " / " + spec.budget + " 点";
+    return {
+      name: name.value,
+      ...(bg ? { background: bg.value } : {}),
+      values,
+    };
+  };
+  panel.oninput = read;
+  read();
+  const b = node("button", "创建并重新开始");
+  b.id = "create";
+  b.onclick = () => guard(() => load(source, undefined, read()));
+  panel.append(points, b);
+}
+async function load(raw, save, answers) {
+  const pause = () => new Promise((resolve) => setTimeout(resolve, 0));
+  const next = answers
+    ? await Foundation.open(raw, 42, undefined, 256, pause, answers)
+    : await openWorld(raw, 42, save, 256, pause);
+  creation(next.creation, next.answers);
   if (next instanceof Foundation) {
     const bundle = JSON.parse(raw);
     const manual = new Set(

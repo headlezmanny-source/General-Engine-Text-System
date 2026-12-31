@@ -246,3 +246,26 @@ summary {
 details p {
   margin-top: 6px;
 }
+#entry details {
+  margin: 1rem 0;
+}
+#entry summary {
+  cursor: pointer;
+}
+#entry label:not([hidden]) {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0.75rem 0.75rem 0.75rem 0;
+  max-width: 100%;
+}
+#entry input,
+#entry select,
+#actions input {
+  padding: 0.5rem;
+  max-width: 100%;
+  min-width: 0;
+}
+#entry small {
+  margin-right: 1rem;
+}

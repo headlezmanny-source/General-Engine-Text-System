@@ -1,0 +1,80 @@
+{
+  "id": "magic",
+  "version": "1",
+  "api": 1,
+  "capabilities": [
+    "actions",
+    "attributes"
+  ],
+  "budget": 32,
+  "needs": {
+    "port": "1"
+  },
+  "attributes": [
+    {
+      "id": "mp",
+      "kind": "port.member",
+      "label": "MP",
+      "type": "int",
+      "default": 4,
+      "create": true,
+      "slot": "mp",
+      "min": 0,
+      "max": 10,
+      "cost": 1
+    },
+    {
+      "id": "school",
+      "kind": "port.member",
+      "label": "学派",
+      "type": "enum",
+      "default": "光",
+      "create": true,
+      "options": [
+        "光",
+        "雾"
+      ],
+      "slot": "school"
+    },
+    {
+      "id": "vow",
+      "kind": "port.member",
+      "label": "誓言",
+      "type": "text",
+      "default": "守望",
+      "create": true,
+      "showIf": {
+        "field": "magic.school",
+        "op": "eq",
+        "value": "雾"
+      },
+      "max": 16
+    }
+  ],
+  "actions": [
+    {
+      "id": "glow",
+      "label": "点亮浮灯",
+      "duration": 2,
+      "when": [
+        ">=",
+        "actor.mp",
+        2
+      ],
+      "effects": [
+        [
+          "add",
+          "actor.mp",
+          -2
+        ]
+      ],
+      "score": 3
+    }
+  ],
+  "grants": [
+    {
+      "kind": "port.member",
+      "action": "magic.glow"
+    }
+  ]
+}

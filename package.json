@@ -1,6 +1,6 @@
 {
   "name": "gets-genesis",
-  "version": "0.2.0-rc.1",
+  "version": "0.3.0-rc.1",
   "private": true,
   "type": "module",
   "license": "UNLICENSED",
@@ -13,9 +13,9 @@
     "typecheck": "tsc --noEmit",
     "lint": "node benchmarks/lint.mjs && prettier --check packages tests benchmarks research/*.mjs build.mjs",
     "lab": "node packages/lab/cli.mjs",
-    "browser": "node tests/browser.mjs && node tests/browser-v2.mjs",
+    "browser": "node tests/browser.mjs && node tests/browser-v2.mjs && node tests/browser-v3.mjs",
     "bench": "node --expose-gc benchmarks/run.mjs",
-    "evidence": "node benchmarks/check.mjs && node benchmarks/verify-foundation.mjs",
+    "evidence": "node benchmarks/check.mjs && node benchmarks/verify-foundation.mjs && node benchmarks/verify-anima.mjs",
     "bench:foundation": "node --expose-gc --max-old-space-size=512 benchmarks/foundation.mjs"
   },
   "dependencies": {

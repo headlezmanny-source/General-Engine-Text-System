@@ -1,0 +1,280 @@
+{
+  "schema": 3,
+  "id": "harbor",
+  "modules": [
+    {
+      "id": "port",
+      "version": "1",
+      "api": 1,
+      "capabilities": [
+        "definitions",
+        "population",
+        "attributes",
+        "actions",
+        "events",
+        "state"
+      ],
+      "budget": 32,
+      "places": [
+        {
+          "id": "hall",
+          "exits": [
+            "port.pier"
+          ]
+        },
+        {
+          "id": "pier",
+          "exits": [
+            "port.hall"
+          ]
+        }
+      ],
+      "world": {
+        "entries": 0
+      },
+      "kinds": [
+        {
+          "id": "guild",
+          "place": "port.hall"
+        },
+        {
+          "id": "member",
+          "place": "port.hall",
+          "control": "utility",
+          "capacity": 5,
+          "slots": [
+            "pin"
+          ],
+          "actions": [
+            "port.walk"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "seal",
+          "unique": true,
+          "slot": "pin"
+        },
+        {
+          "id": "token"
+        }
+      ],
+      "relations": [
+        {
+          "id": "memberOf",
+          "fields": {
+            "rank": 1
+          }
+        }
+      ],
+      "attributes": [
+        {
+          "id": "skill",
+          "kind": "port.member",
+          "label": "技能",
+          "type": "int",
+          "default": 2,
+          "create": true,
+          "slot": "skill",
+          "min": 0,
+          "max": 10,
+          "cost": 1
+        },
+        {
+          "id": "tags",
+          "kind": "port.member",
+          "label": "特质",
+          "type": "tags",
+          "default": [],
+          "create": false
+        },
+        {
+          "id": "sponsor",
+          "kind": "port.member",
+          "label": "所属机构",
+          "type": "ref",
+          "default": "port.guild",
+          "create": false
+        },
+        {
+          "id": "ready",
+          "kind": "port.member",
+          "label": "愿意合作",
+          "type": "boolean",
+          "default": true,
+          "create": true,
+          "slot": "ready"
+        }
+      ],
+      "profiles": [
+        {
+          "id": "resident",
+          "kind": "port.member",
+          "stock": {
+            "port.seal": 1
+          },
+          "equip": [
+            "port.seal"
+          ],
+          "links": [
+            {
+              "type": "port.memberOf",
+              "to": "port.guild"
+            }
+          ]
+        },
+        {
+          "id": "visitor",
+          "kind": "port.member",
+          "place": "port.pier",
+          "stock": {
+            "port.token": 2
+          },
+          "values": {
+            "port.tags": [
+              "traveller"
+            ]
+          }
+        }
+      ],
+      "people": [
+        {
+          "id": "guide",
+          "kind": "port.member",
+          "name": "岑",
+          "bio": "轮值的领航员。",
+          "profile": "port.resident",
+          "values": {
+            "port.skill": 5
+          },
+          "allow": [
+            "port.walk"
+          ]
+        },
+        {
+          "id": "guild",
+          "kind": "port.guild",
+          "name": "北港公会"
+        }
+      ],
+      "generators": [
+        {
+          "id": "crew",
+          "kind": "port.member",
+          "names": [
+            [
+              "陆",
+              2
+            ],
+            [
+              "杨",
+              1
+            ]
+          ],
+          "profiles": [
+            [
+              "port.resident",
+              2
+            ],
+            [
+              "port.visitor",
+              1
+            ]
+          ],
+          "ranges": {
+            "port.skill": [
+              1,
+              7
+            ]
+          },
+          "pools": {
+            "port.ready": [
+              [
+                true,
+                3
+              ],
+              [
+                false,
+                1
+              ]
+            ]
+          },
+          "require": [
+            {
+              "field": "port.skill",
+              "op": "ge",
+              "value": 2
+            }
+          ],
+          "tries": 12
+        }
+      ],
+      "batches": [
+        {
+          "id": "roster",
+          "preset": "port.crew",
+          "count": 6
+        }
+      ],
+      "actions": [
+        {
+          "id": "walk",
+          "label": "渡船",
+          "duration": 2,
+          "when": 1,
+          "effects": [
+            [
+              "move",
+              "actor",
+              "port.hall"
+            ]
+          ],
+          "at": "port.pier"
+        }
+      ],
+      "events": [
+        {
+          "id": "arrive",
+          "start": 36,
+          "effects": [
+            [
+              "spawn",
+              "port.member"
+            ]
+          ]
+        },
+        {
+          "id": "enter",
+          "effects": [
+            [
+              "add",
+              "world.entries",
+              1
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "entry": {
+    "mode": "create",
+    "creator": {
+      "kind": "port.member",
+      "name": "旅人",
+      "budget": 8,
+      "backgrounds": [
+        "port.resident",
+        "port.visitor"
+      ],
+      "after": "port.enter",
+      "require": [
+        {
+          "field": "port.skill",
+          "op": "ge",
+          "value": 1
+        }
+      ]
+    }
+  }
+}

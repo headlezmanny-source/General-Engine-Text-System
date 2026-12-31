@@ -1,0 +1,68 @@
+{
+  "id": "service",
+  "version": "1",
+  "api": 1,
+  "capabilities": [
+    "events",
+    "state",
+    "actions"
+  ],
+  "budget": 32,
+  "needs": {
+    "port": "1",
+    "law": "1"
+  },
+  "world": {
+    "demand": 0,
+    "handled": 0
+  },
+  "events": [
+    {
+      "id": "register",
+      "on": "create",
+      "filter": "law.case",
+      "effects": [
+        [
+          "add",
+          "world.demand",
+          1
+        ]
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "help",
+      "label": "协助登记",
+      "duration": 2,
+      "when": [
+        ">",
+        "world.demand",
+        0
+      ],
+      "effects": [
+        [
+          "add",
+          "world.demand",
+          -1
+        ],
+        [
+          "add",
+          "world.handled",
+          1
+        ]
+      ],
+      "score": [
+        "+",
+        "world.demand",
+        15
+      ]
+    }
+  ],
+  "grants": [
+    {
+      "kind": "port.member",
+      "action": "service.help"
+    }
+  ]
+}

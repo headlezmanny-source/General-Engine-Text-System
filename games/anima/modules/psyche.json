@@ -1,0 +1,77 @@
+{
+  "id": "psyche",
+  "version": "1",
+  "api": 1,
+  "capabilities": [
+    "attributes",
+    "actions"
+  ],
+  "budget": 32,
+  "needs": {
+    "port": "1"
+  },
+  "attributes": [
+    {
+      "id": "sanity",
+      "kind": "port.member",
+      "label": "SANITY",
+      "type": "int",
+      "default": 7,
+      "create": true,
+      "slot": "sanity",
+      "min": 0,
+      "max": 10
+    },
+    {
+      "id": "lore",
+      "kind": "port.member",
+      "label": "禁忌知识",
+      "type": "int",
+      "default": 2,
+      "create": true,
+      "slot": "lore",
+      "min": 0,
+      "max": 10,
+      "cost": 1
+    }
+  ],
+  "actions": [
+    {
+      "id": "study",
+      "label": "解读旧档",
+      "duration": 2,
+      "when": [
+        "and",
+        [
+          ">",
+          "actor.sanity",
+          0
+        ],
+        [
+          "<",
+          "actor.lore",
+          10
+        ]
+      ],
+      "effects": [
+        [
+          "add",
+          "actor.sanity",
+          -1
+        ],
+        [
+          "add",
+          "actor.lore",
+          1
+        ]
+      ],
+      "score": "actor.sanity"
+    }
+  ],
+  "grants": [
+    {
+      "kind": "port.member",
+      "action": "psyche.study"
+    }
+  ]
+}

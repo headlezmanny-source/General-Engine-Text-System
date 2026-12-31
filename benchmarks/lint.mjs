@@ -60,6 +60,7 @@ for (const path of readdirSync("packages", { recursive: true }).filter((x) =>
             "./foundation.ts",
             "./engine.ts",
             "./state.ts",
+            "./nexus.ts",
           ].includes(n.moduleSpecifier.text),
           loc(),
         );
