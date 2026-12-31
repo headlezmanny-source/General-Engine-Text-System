@@ -1,0 +1,68 @@
+{
+  "id": "social",
+  "version": "1",
+  "api": 1,
+  "capabilities": [
+    "interactions",
+    "definitions",
+    "state"
+  ],
+  "budget": 32,
+  "needs": {
+    "port": "1"
+  },
+  "world": {
+    "refusals": 0
+  },
+  "relations": [
+    {
+      "id": "trust",
+      "fields": {
+        "level": 0
+      }
+    }
+  ],
+  "interactions": [
+    {
+      "id": "ask",
+      "label": "邀请协作",
+      "duration": 2,
+      "when": [
+        "not",
+        [
+          "linked",
+          "social.trust",
+          0
+        ]
+      ],
+      "effects": [
+        [
+          "link",
+          "social.trust"
+        ],
+        [
+          "adjust",
+          "social.trust",
+          "level",
+          1
+        ]
+      ],
+      "score": [
+        "+",
+        "actor.skill",
+        1
+      ],
+      "target": "port.member",
+      "cooldown": 6,
+      "actor": "port.member",
+      "response": "target.ready",
+      "decline": [
+        [
+          "add",
+          "world.refusals",
+          1
+        ]
+      ]
+    }
+  ]
+}

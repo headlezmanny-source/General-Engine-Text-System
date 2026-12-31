@@ -1,0 +1,619 @@
+{
+  "schema": 3,
+  "id": "council",
+  "modules": [
+    {
+      "id": "port",
+      "version": "1",
+      "api": 1,
+      "capabilities": [
+        "definitions",
+        "population",
+        "attributes",
+        "actions",
+        "events",
+        "state"
+      ],
+      "budget": 32,
+      "places": [
+        {
+          "id": "hall",
+          "exits": [
+            "port.pier"
+          ]
+        },
+        {
+          "id": "pier",
+          "exits": [
+            "port.hall"
+          ]
+        }
+      ],
+      "world": {
+        "entries": 0
+      },
+      "kinds": [
+        {
+          "id": "guild",
+          "place": "port.hall"
+        },
+        {
+          "id": "member",
+          "place": "port.hall",
+          "control": "utility",
+          "capacity": 5,
+          "slots": [
+            "pin"
+          ],
+          "actions": [
+            "port.walk"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "seal",
+          "unique": true,
+          "slot": "pin"
+        },
+        {
+          "id": "token"
+        }
+      ],
+      "relations": [
+        {
+          "id": "memberOf",
+          "fields": {
+            "rank": 1
+          }
+        }
+      ],
+      "attributes": [
+        {
+          "id": "skill",
+          "kind": "port.member",
+          "label": "技能",
+          "type": "int",
+          "default": 2,
+          "create": true,
+          "slot": "skill",
+          "min": 0,
+          "max": 10,
+          "cost": 1
+        },
+        {
+          "id": "tags",
+          "kind": "port.member",
+          "label": "特质",
+          "type": "tags",
+          "default": [],
+          "create": false
+        },
+        {
+          "id": "sponsor",
+          "kind": "port.member",
+          "label": "所属机构",
+          "type": "ref",
+          "default": "port.guild",
+          "create": false
+        },
+        {
+          "id": "ready",
+          "kind": "port.member",
+          "label": "愿意合作",
+          "type": "boolean",
+          "default": true,
+          "create": true,
+          "slot": "ready"
+        }
+      ],
+      "profiles": [
+        {
+          "id": "resident",
+          "kind": "port.member",
+          "stock": {
+            "port.seal": 1
+          },
+          "equip": [
+            "port.seal"
+          ],
+          "links": [
+            {
+              "type": "port.memberOf",
+              "to": "port.guild"
+            }
+          ]
+        },
+        {
+          "id": "visitor",
+          "kind": "port.member",
+          "place": "port.pier",
+          "stock": {
+            "port.token": 2
+          },
+          "values": {
+            "port.tags": [
+              "traveller"
+            ]
+          }
+        }
+      ],
+      "people": [
+        {
+          "id": "guide",
+          "kind": "port.member",
+          "name": "岑",
+          "bio": "轮值的领航员。",
+          "profile": "port.resident",
+          "values": {
+            "port.skill": 5
+          },
+          "allow": [
+            "port.walk"
+          ]
+        },
+        {
+          "id": "guild",
+          "kind": "port.guild",
+          "name": "北港公会"
+        }
+      ],
+      "generators": [
+        {
+          "id": "crew",
+          "kind": "port.member",
+          "names": [
+            [
+              "陆",
+              2
+            ],
+            [
+              "杨",
+              1
+            ]
+          ],
+          "profiles": [
+            [
+              "port.resident",
+              2
+            ],
+            [
+              "port.visitor",
+              1
+            ]
+          ],
+          "ranges": {
+            "port.skill": [
+              1,
+              7
+            ]
+          },
+          "pools": {
+            "port.ready": [
+              [
+                true,
+                3
+              ],
+              [
+                false,
+                1
+              ]
+            ]
+          },
+          "require": [
+            {
+              "field": "port.skill",
+              "op": "ge",
+              "value": 2
+            }
+          ],
+          "tries": 12
+        }
+      ],
+      "batches": [
+        {
+          "id": "roster",
+          "preset": "port.crew",
+          "count": 6
+        }
+      ],
+      "actions": [
+        {
+          "id": "walk",
+          "label": "渡船",
+          "duration": 2,
+          "when": 1,
+          "effects": [
+            [
+              "move",
+              "actor",
+              "port.hall"
+            ]
+          ],
+          "at": "port.pier"
+        }
+      ],
+      "events": [
+        {
+          "id": "arrive",
+          "start": 36,
+          "effects": [
+            [
+              "spawn",
+              "port.member"
+            ]
+          ]
+        },
+        {
+          "id": "enter",
+          "effects": [
+            [
+              "add",
+              "world.entries",
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conflict",
+      "version": "1",
+      "api": 1,
+      "capabilities": [
+        "interactions",
+        "events",
+        "state",
+        "attributes"
+      ],
+      "budget": 32,
+      "needs": {
+        "port": "1"
+      },
+      "world": {
+        "contests": 0
+      },
+      "attributes": [
+        {
+          "id": "energy",
+          "kind": "port.member",
+          "label": "体力",
+          "type": "int",
+          "default": 2,
+          "create": false,
+          "slot": "energy",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "id": "condition",
+          "kind": "port.member",
+          "label": "状态",
+          "type": "int",
+          "default": 6,
+          "create": false,
+          "slot": "condition",
+          "min": 0,
+          "max": 10
+        }
+      ],
+      "interactions": [
+        {
+          "id": "match",
+          "label": "发起挑战",
+          "duration": 2,
+          "when": [
+            "and",
+            [
+              ">",
+              "actor.energy",
+              0
+            ],
+            [
+              ">",
+              "target.condition",
+              0
+            ]
+          ],
+          "effects": [
+            [
+              "add",
+              "target.condition",
+              -1
+            ],
+            [
+              "emit",
+              "conflict.outcome",
+              1
+            ]
+          ],
+          "score": 12,
+          "target": "port.member",
+          "actor": "port.member",
+          "response": [
+            ">=",
+            "actor.skill",
+            "target.skill"
+          ],
+          "costs": [
+            [
+              "add",
+              "actor.energy",
+              -1
+            ]
+          ],
+          "decline": [
+            [
+              "add",
+              "actor.condition",
+              -1
+            ]
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "outcome",
+          "effects": [
+            [
+              "add",
+              "world.contests",
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "law",
+      "version": "1",
+      "api": 1,
+      "capabilities": [
+        "definitions",
+        "state",
+        "events",
+        "actions"
+      ],
+      "budget": 32,
+      "needs": {
+        "port": "1",
+        "conflict": "1"
+      },
+      "world": {
+        "jurisdiction": 1,
+        "opened": 0,
+        "closed": 0
+      },
+      "kinds": [
+        {
+          "id": "case",
+          "place": "port.hall"
+        }
+      ],
+      "events": [
+        {
+          "id": "review",
+          "on": "finish",
+          "filter": "conflict.match",
+          "when": [
+            "and",
+            "world.jurisdiction",
+            [
+              "==",
+              "actor.energy",
+              0
+            ]
+          ],
+          "effects": [
+            [
+              "emit",
+              "law.violation",
+              1
+            ]
+          ]
+        },
+        {
+          "id": "violation",
+          "effects": [
+            [
+              "spawn",
+              "law.case"
+            ],
+            [
+              "add",
+              "world.opened",
+              1
+            ]
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "resolve",
+          "label": "复核记录",
+          "duration": 2,
+          "when": [
+            ">=",
+            "actor.skill",
+            3
+          ],
+          "effects": [
+            [
+              "remove",
+              "target"
+            ],
+            [
+              "add",
+              "world.closed",
+              1
+            ]
+          ],
+          "target": "law.case",
+          "score": 30
+        }
+      ],
+      "grants": [
+        {
+          "kind": "port.member",
+          "action": "law.resolve"
+        }
+      ]
+    },
+    {
+      "id": "service",
+      "version": "1",
+      "api": 1,
+      "capabilities": [
+        "events",
+        "state",
+        "actions"
+      ],
+      "budget": 32,
+      "needs": {
+        "port": "1",
+        "law": "1"
+      },
+      "world": {
+        "demand": 0,
+        "handled": 0
+      },
+      "events": [
+        {
+          "id": "register",
+          "on": "create",
+          "filter": "law.case",
+          "effects": [
+            [
+              "add",
+              "world.demand",
+              1
+            ]
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "help",
+          "label": "协助登记",
+          "duration": 2,
+          "when": [
+            ">",
+            "world.demand",
+            0
+          ],
+          "effects": [
+            [
+              "add",
+              "world.demand",
+              -1
+            ],
+            [
+              "add",
+              "world.handled",
+              1
+            ]
+          ],
+          "score": [
+            "+",
+            "world.demand",
+            15
+          ]
+        }
+      ],
+      "grants": [
+        {
+          "kind": "port.member",
+          "action": "service.help"
+        }
+      ]
+    },
+    {
+      "id": "social",
+      "version": "1",
+      "api": 1,
+      "capabilities": [
+        "interactions",
+        "definitions",
+        "state"
+      ],
+      "budget": 32,
+      "needs": {
+        "port": "1"
+      },
+      "world": {
+        "refusals": 0
+      },
+      "relations": [
+        {
+          "id": "trust",
+          "fields": {
+            "level": 0
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "ask",
+          "label": "邀请协作",
+          "duration": 2,
+          "when": [
+            "not",
+            [
+              "linked",
+              "social.trust",
+              0
+            ]
+          ],
+          "effects": [
+            [
+              "link",
+              "social.trust"
+            ],
+            [
+              "adjust",
+              "social.trust",
+              "level",
+              1
+            ]
+          ],
+          "score": [
+            "+",
+            "actor.skill",
+            1
+          ],
+          "target": "port.member",
+          "cooldown": 6,
+          "actor": "port.member",
+          "response": "target.ready",
+          "decline": [
+            [
+              "add",
+              "world.refusals",
+              1
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "entry": {
+    "mode": "create",
+    "creator": {
+      "kind": "port.member",
+      "name": "旅人",
+      "budget": 8,
+      "backgrounds": [
+        "port.resident",
+        "port.visitor"
+      ],
+      "after": "port.enter",
+      "require": [
+        {
+          "field": "port.skill",
+          "op": "ge",
+          "value": 1
+        }
+      ]
+    }
+  }
+}

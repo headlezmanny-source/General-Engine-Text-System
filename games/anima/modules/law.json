@@ -1,0 +1,95 @@
+{
+  "id": "law",
+  "version": "1",
+  "api": 1,
+  "capabilities": [
+    "definitions",
+    "state",
+    "events",
+    "actions"
+  ],
+  "budget": 32,
+  "needs": {
+    "port": "1",
+    "conflict": "1"
+  },
+  "world": {
+    "jurisdiction": 1,
+    "opened": 0,
+    "closed": 0
+  },
+  "kinds": [
+    {
+      "id": "case",
+      "place": "port.hall"
+    }
+  ],
+  "events": [
+    {
+      "id": "review",
+      "on": "finish",
+      "filter": "conflict.match",
+      "when": [
+        "and",
+        "world.jurisdiction",
+        [
+          "==",
+          "actor.energy",
+          0
+        ]
+      ],
+      "effects": [
+        [
+          "emit",
+          "law.violation",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "violation",
+      "effects": [
+        [
+          "spawn",
+          "law.case"
+        ],
+        [
+          "add",
+          "world.opened",
+          1
+        ]
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "resolve",
+      "label": "复核记录",
+      "duration": 2,
+      "when": [
+        ">=",
+        "actor.skill",
+        3
+      ],
+      "effects": [
+        [
+          "remove",
+          "target"
+        ],
+        [
+          "add",
+          "world.closed",
+          1
+        ]
+      ],
+      "target": "law.case",
+      "score": 30
+    }
+  ],
+  "grants": [
+    {
+      "kind": "port.member",
+      "action": "law.resolve"
+    }
+  ]
+}

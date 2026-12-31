@@ -1,0 +1,48 @@
+{
+  "id": "modern",
+  "version": "1",
+  "api": 1,
+  "capabilities": [
+    "attributes"
+  ],
+  "budget": 32,
+  "needs": {
+    "port": "1"
+  },
+  "attributes": [
+    {
+      "id": "education",
+      "kind": "port.member",
+      "label": "学历",
+      "type": "enum",
+      "default": "大学",
+      "create": true,
+      "options": [
+        "中学",
+        "大学",
+        "研究生"
+      ]
+    },
+    {
+      "id": "assets",
+      "kind": "port.member",
+      "label": "资产",
+      "type": "int",
+      "default": 2,
+      "create": true,
+      "slot": "assets",
+      "min": 0,
+      "max": 10,
+      "cost": 1
+    },
+    {
+      "id": "occupation",
+      "kind": "port.member",
+      "label": "职业",
+      "type": "text",
+      "default": "测绘员",
+      "create": true,
+      "max": 24
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "id": "conflict",
+  "version": "1",
+  "api": 1,
+  "capabilities": [
+    "interactions",
+    "events",
+    "state",
+    "attributes"
+  ],
+  "budget": 32,
+  "needs": {
+    "port": "1"
+  },
+  "world": {
+    "contests": 0
+  },
+  "attributes": [
+    {
+      "id": "energy",
+      "kind": "port.member",
+      "label": "体力",
+      "type": "int",
+      "default": 2,
+      "create": false,
+      "slot": "energy",
+      "min": 0,
+      "max": 10
+    },
+    {
+      "id": "condition",
+      "kind": "port.member",
+      "label": "状态",
+      "type": "int",
+      "default": 6,
+      "create": false,
+      "slot": "condition",
+      "min": 0,
+      "max": 10
+    }
+  ],
+  "interactions": [
+    {
+      "id": "match",
+      "label": "发起挑战",
+      "duration": 2,
+      "when": [
+        "and",
+        [
+          ">",
+          "actor.energy",
+          0
+        ],
+        [
+          ">",
+          "target.condition",
+          0
+        ]
+      ],
+      "effects": [
+        [
+          "add",
+          "target.condition",
+          -1
+        ],
+        [
+          "emit",
+          "conflict.outcome",
+          1
+        ]
+      ],
+      "score": 12,
+      "target": "port.member",
+      "actor": "port.member",
+      "response": [
+        ">=",
+        "actor.skill",
+        "target.skill"
+      ],
+      "costs": [
+        [
+          "add",
+          "actor.energy",
+          -1
+        ]
+      ],
+      "decline": [
+        [
+          "add",
+          "actor.condition",
+          -1
+        ]
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "outcome",
+      "effects": [
+        [
+          "add",
+          "world.contests",
+          1
+        ]
+      ]
+    }
+  ]
+}
