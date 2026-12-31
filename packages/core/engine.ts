@@ -59,6 +59,18 @@ export class Engine {
   #log: Trace[] = [];
   #limit: number;
   #cursor = 0;
+  #evaluations = 0;
+  #decisions = 0;
+  // Non-reentrant completion. Reuse at most 16 action plus 16 x 16 rule slots.
+  #scratch: Change[] = [];
+  #writes = 0;
+  get metrics() {
+    return {
+      evaluations: this.#evaluations,
+      decisions: this.#decisions,
+      undoSlots: this.#scratch.length,
+    };
+  }
   #waiting = new Set<Actor>();
   static async open(raw: string, seed = 42, save?: string, trace = 96) {
     check(
@@ -340,6 +352,7 @@ export class Engine {
     );
   }
   #reason(e: Actor, p: Plan, located = false) {
+    this.#evaluations++;
     const a = p.a;
     if (e.job?.action) return "busy";
     if (!located && !this.#reachable(e.at, a)) return "location";
@@ -425,6 +438,7 @@ export class Engine {
     this.#start(e, p, 0);
   }
   #choose(e: Actor, parent: number) {
+    this.#decisions++;
     const choices: Choice[] | undefined = this.#limit ? [] : undefined;
     let best: Plan | undefined,
       high = -Infinity;
@@ -466,7 +480,8 @@ export class Engine {
   #complete(e: Actor, job: Job) {
     const p = this.#plans.get(job.action!)!,
       a = p.a;
-    const changes: Change[] = [];
+    this.#writes = 0;
+    const changes: Change[] = this.#limit ? [] : this.#scratch;
     let valid = this.#apply(e, a.effects, a.id, changes);
     if (valid)
       for (const r of p.rules)
@@ -478,11 +493,11 @@ export class Engine {
           break;
         }
     if (!valid) {
-      for (let i = changes.length - 1; i >= 0; i--) {
+      for (let i = this.#writes - 1; i >= 0; i--) {
         const c = changes[i];
         this.#bag(e, c.key)[c.key] = c.before;
       }
-      changes.length = 0;
+      if (this.#limit) changes.length = 0;
     } else {
       this.#state.counts[a.id]++;
       if (a.to) {
@@ -522,7 +537,13 @@ export class Engine {
       if (op === "clamp") after = Math.min(d.max, Math.max(d.min, after));
       if (after < d.min || after > d.max) return false;
       if (before !== after) {
-        changes.push({ key, before, after, by });
+        const row = changes[this.#writes++];
+        if (row) {
+          row.key = key;
+          row.before = before;
+          row.after = after;
+          row.by = by;
+        } else changes.push({ key, before, after, by });
         bag[key] = after;
       }
     }
