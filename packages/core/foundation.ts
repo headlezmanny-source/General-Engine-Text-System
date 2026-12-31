@@ -121,12 +121,18 @@ export class Foundation {
         this.#hooks.set(k, hooks);
       }
   }
-  static async open(raw: string, seed = 42, save?: string, trace = 96) {
+  static async open(
+    raw: string,
+    seed = 42,
+    save?: string,
+    trace = 96,
+    pause?: () => Promise<void>,
+  ) {
     check(Number.isInteger(seed) && seed >= 0 && seed <= 4294967295, "seed");
     check(Number.isInteger(trace) && trace >= 0 && trace <= 512, "trace");
     const def = readBundle(raw);
     const w = new Foundation(def, seed, await digest(def.data), trace);
-    if (save !== undefined) w.#load(save);
+    if (save !== undefined) await w.#load(decode(save, SAVE_LIMIT), pause);
     else {
       for (const [k, d] of def.db.kinds)
         for (let i = 0; i < d.initial; i++) w.#create(k, 0, true);
@@ -788,8 +794,8 @@ export class Foundation {
     }
     s.clock = until;
   }
-  #load(raw: string) {
-    const input = decode(raw, SAVE_LIMIT);
+  async #load(input: ReturnType<typeof decode>, pause?: () => Promise<void>) {
+    let batch = 0;
     check(
       input?.schema === 2 && input.engine === VERSION,
       "expected FOUNDATION save",
@@ -806,6 +812,16 @@ export class Foundation {
         "oversized " + k,
         "LIMIT",
       );
+    const s = parse(Save2, { ...input, entities: [], edges: [], queue: [] }),
+      old = this.#s,
+      db = this.#def.db;
+    check(
+      s.hash === old.hash &&
+        s.game === old.game &&
+        canonical(s.modules) === canonical(old.modules),
+      "module fingerprint mismatch",
+      "VERSION",
+    );
     // Fail early on invalid rows instead of accumulating thousands of schema issues.
     for (const [table, validator] of [
       ["entities", Save2.shape.entities.element],
@@ -813,6 +829,7 @@ export class Foundation {
       ["queue", Save2.shape.queue.element],
     ] as const) {
       for (const row of input[table]) {
+        if (pause && ++batch % 512 === 0) await pause();
         check(
           row && typeof row === "object" && Object.keys(row).length <= 12,
           "invalid " + table + " row",
@@ -839,16 +856,10 @@ export class Foundation {
           );
       }
     }
-    const s = parse(Save2, input),
-      old = this.#s,
-      db = this.#def.db;
-    check(
-      s.hash === old.hash &&
-        s.game === old.game &&
-        canonical(s.modules) === canonical(old.modules),
-      "module fingerprint mismatch",
-      "VERSION",
-    );
+    // Input is a private JSON tree. Row schemas have no defaults or transforms.
+    s.entities = input.entities;
+    s.queue = input.queue;
+    s.edges = input.edges;
     check(
       s.born === s.entitySeq &&
         s.born - s.removed === s.entities.length &&
@@ -874,6 +885,7 @@ export class Foundation {
     const serials = new Set<number>();
     let previous = 0;
     for (const e of s.entities) {
+      if (pause && ++batch % 512 === 0) await pause();
       const k = db.kinds.get(e.kind);
       check(
         k &&
@@ -912,10 +924,12 @@ export class Foundation {
       this.#index(e, true);
     }
     for (const edge of s.edges) {
+      if (pause && ++batch % 512 === 0) await pause();
       check(this.#rows.has(edge.a) && this.#rows.has(edge.b), "dangling edge");
       this.#graph.insert(edge.type, edge.a, edge.b, edge.values);
     }
     for (const j of s.queue) {
+      if (pause && ++batch % 512 === 0) await pause();
       const owner = this.#rows.get(j.owner);
       check(
         validId(j.id) &&
