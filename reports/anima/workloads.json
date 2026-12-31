@@ -1,0 +1,1204 @@
+{
+  "commit": "f6e1e47bada59a466c2e2791c5dde6000e5e6fde",
+  "core": "87637f038f85c973d271eb899a7670f74617dd50",
+  "seed": 42,
+  "node": "v24.24.0",
+  "os": [
+    "Linux",
+    "6.18.64",
+    "x64"
+  ],
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "parallel": 9,
+  "ram": 10451402752,
+  "rows": [
+    {
+      "test": "creation",
+      "n": 500,
+      "mode": "plain",
+      "round": 0,
+      "ms": 13.963908000000004,
+      "perSec": 35806.595116496035,
+      "retainedDelta": 837072,
+      "sourceBytes": 1393,
+      "before": {
+        "rss": 83189760,
+        "heapTotal": 35823616,
+        "heapUsed": 16604296,
+        "external": 11629084,
+        "arrayBuffers": 212407,
+        "peakKiB": 81240
+      },
+      "after": {
+        "rss": 84107264,
+        "heapTotal": 36610048,
+        "heapUsed": 17441368,
+        "external": 11719585,
+        "arrayBuffers": 212407,
+        "peakKiB": 82136
+      },
+      "saveBytes": 119251
+    },
+    {
+      "test": "creation",
+      "n": 500,
+      "mode": "named",
+      "round": 0,
+      "ms": 20.03851800000001,
+      "perSec": 24951.94504903006,
+      "retainedDelta": 971984,
+      "sourceBytes": 169658,
+      "before": {
+        "rss": 85155840,
+        "heapTotal": 36687872,
+        "heapUsed": 17640264,
+        "external": 11714007,
+        "arrayBuffers": 212407,
+        "peakKiB": 83160
+      },
+      "after": {
+        "rss": 91164672,
+        "heapTotal": 37736448,
+        "heapUsed": 18612248,
+        "external": 11714039,
+        "arrayBuffers": 212407,
+        "peakKiB": 90200
+      },
+      "saveBytes": 119251
+    },
+    {
+      "test": "creation",
+      "n": 500,
+      "mode": "generated",
+      "round": 0,
+      "ms": 9.27725300000003,
+      "perSec": 53895.26403990474,
+      "retainedDelta": 595648,
+      "sourceBytes": 1427,
+      "before": {
+        "rss": 90836992,
+        "heapTotal": 37396480,
+        "heapUsed": 17287616,
+        "external": 11714007,
+        "arrayBuffers": 212407,
+        "peakKiB": 90200
+      },
+      "after": {
+        "rss": 91099136,
+        "heapTotal": 36872192,
+        "heapUsed": 17883264,
+        "external": 11719729,
+        "arrayBuffers": 212407,
+        "peakKiB": 90200
+      },
+      "saveBytes": 119251
+    },
+    {
+      "test": "creation",
+      "n": 10000,
+      "mode": "generated",
+      "round": 0,
+      "ms": 100.32849300000004,
+      "perSec": 99672.58254342558,
+      "retainedDelta": 9987040,
+      "sourceBytes": 1429,
+      "before": {
+        "rss": 91361280,
+        "heapTotal": 36872192,
+        "heapUsed": 17375168,
+        "external": 11714007,
+        "arrayBuffers": 212407,
+        "peakKiB": 90200
+      },
+      "after": {
+        "rss": 124723200,
+        "heapTotal": 100204544,
+        "heapUsed": 27362208,
+        "external": 11714039,
+        "arrayBuffers": 212407,
+        "peakKiB": 123140
+      },
+      "saveBytes": 2408842
+    },
+    {
+      "test": "controllers",
+      "round": 0,
+      "ms": 39.94259299999999,
+      "changes": 20000,
+      "stats": {
+        "time": 0,
+        "population": 1000,
+        "queue": 998,
+        "edges": 0,
+        "events": 0,
+        "failures": 0,
+        "born": 1000,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 0
+        },
+        "counts": {
+          "port.work": 0
+        }
+      },
+      "memory": {
+        "rss": 171704320,
+        "heapTotal": 106024960,
+        "heapUsed": 69667136,
+        "external": 11719810,
+        "arrayBuffers": 212407,
+        "peakKiB": 167800
+      }
+    },
+    {
+      "test": "compose",
+      "n": 1,
+      "round": 0,
+      "ms": 10.893222000000037,
+      "compiles": 20
+    },
+    {
+      "test": "compose",
+      "n": 16,
+      "round": 0,
+      "ms": 18.421558000000005,
+      "compiles": 20
+    },
+    {
+      "test": "compose",
+      "n": 64,
+      "round": 0,
+      "ms": 35.58560499999999,
+      "compiles": 20
+    },
+    {
+      "test": "compose",
+      "n": 128,
+      "round": 0,
+      "ms": 60.835154999999986,
+      "compiles": 20
+    },
+    {
+      "test": "inactive",
+      "round": 0,
+      "n": 0,
+      "ms": 700.8062259999999,
+      "events": 200000,
+      "stats": {
+        "time": 15120,
+        "population": 1000,
+        "queue": 1000,
+        "edges": 0,
+        "events": 210070,
+        "failures": 0,
+        "born": 1000,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 209070
+        },
+        "counts": {
+          "port.work": 209070
+        }
+      }
+    },
+    {
+      "test": "inactive",
+      "round": 0,
+      "n": 32,
+      "ms": 646.5960909999999,
+      "events": 200000,
+      "stats": {
+        "time": 15120,
+        "population": 1000,
+        "queue": 1000,
+        "edges": 0,
+        "events": 210070,
+        "failures": 0,
+        "born": 1000,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 209070
+        },
+        "counts": {
+          "port.work": 209070
+        }
+      }
+    },
+    {
+      "test": "heterogeneous",
+      "round": 0,
+      "ms": 2139.5427139999997,
+      "stats": {
+        "time": 720,
+        "population": 184,
+        "queue": 182,
+        "edges": 10318,
+        "events": 36902,
+        "failures": 5973,
+        "born": 365,
+        "removed": 181,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 181,
+          "jurisdiction": 1,
+          "opened": 181,
+          "closed": 181,
+          "demand": 0,
+          "handled": 181,
+          "refusals": 4345
+        },
+        "counts": {
+          "port.walk": 57,
+          "conflict.match": 362,
+          "law.resolve": 181,
+          "service.help": 181,
+          "social.ask": 14538
+        }
+      },
+      "metrics": {
+        "queries": 92692,
+        "evaluations": 3820283,
+        "decisions": 35995,
+        "rejected": 0,
+        "changes": 26542,
+        "cancellations": 5592
+      },
+      "memory": {
+        "rss": 301772800,
+        "heapTotal": 179650560,
+        "heapUsed": 73908264,
+        "external": 11714039,
+        "arrayBuffers": 212407,
+        "peakKiB": 295568
+      },
+      "hash": "2ba187d3d872a80896a61a2f36de39cfd5c2a70464b11077dba3b5b2f1fafe52"
+    },
+    {
+      "test": "withdraw",
+      "round": 0,
+      "ms": 17.225022999999965,
+      "stats": {
+        "time": 0,
+        "population": 3,
+        "queue": 1,
+        "edges": 2,
+        "events": 0,
+        "failures": 0,
+        "born": 3,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 0,
+          "refusals": 0
+        },
+        "counts": {
+          "port.walk": 0,
+          "social.ask": 0
+        }
+      },
+      "metrics": {
+        "queries": 0,
+        "evaluations": 10000,
+        "decisions": 0,
+        "rejected": 0,
+        "changes": 0,
+        "cancellations": 10001
+      }
+    },
+    {
+      "test": "creation",
+      "n": 500,
+      "mode": "plain",
+      "round": 1,
+      "ms": 1.7402809999994133,
+      "perSec": 287309.92293782934,
+      "retainedDelta": 298608,
+      "sourceBytes": 1393,
+      "before": {
+        "rss": 295374848,
+        "heapTotal": 159383552,
+        "heapUsed": 18432512,
+        "external": 11722137,
+        "arrayBuffers": 212407,
+        "peakKiB": 297132
+      },
+      "after": {
+        "rss": 295374848,
+        "heapTotal": 158334976,
+        "heapUsed": 18731120,
+        "external": 11715523,
+        "arrayBuffers": 217985,
+        "peakKiB": 297132
+      },
+      "saveBytes": 119251
+    },
+    {
+      "test": "creation",
+      "n": 500,
+      "mode": "named",
+      "round": 1,
+      "ms": 15.647385999999642,
+      "perSec": 31954.219062532964,
+      "retainedDelta": 775752,
+      "sourceBytes": 169658,
+      "before": {
+        "rss": 297078784,
+        "heapTotal": 158674944,
+        "heapUsed": 18968192,
+        "external": 11709913,
+        "arrayBuffers": 212407,
+        "peakKiB": 297132
+      },
+      "after": {
+        "rss": 300064768,
+        "heapTotal": 158412800,
+        "heapUsed": 19743944,
+        "external": 12220328,
+        "arrayBuffers": 212407,
+        "peakKiB": 297132
+      },
+      "saveBytes": 119251
+    },
+    {
+      "test": "creation",
+      "n": 500,
+      "mode": "generated",
+      "round": 1,
+      "ms": 4.641373999999814,
+      "perSec": 107726.72057886737,
+      "retainedDelta": 195136,
+      "sourceBytes": 1427,
+      "before": {
+        "rss": 300249088,
+        "heapTotal": 158072832,
+        "heapUsed": 18931568,
+        "external": 11709913,
+        "arrayBuffers": 212407,
+        "peakKiB": 297132
+      },
+      "after": {
+        "rss": 300249088,
+        "heapTotal": 158072832,
+        "heapUsed": 19126704,
+        "external": 11715635,
+        "arrayBuffers": 212407,
+        "peakKiB": 297132
+      },
+      "saveBytes": 119251
+    },
+    {
+      "test": "creation",
+      "n": 10000,
+      "mode": "generated",
+      "round": 1,
+      "ms": 75.01665500000036,
+      "perSec": 133303.73101813128,
+      "retainedDelta": 10237720,
+      "sourceBytes": 1429,
+      "before": {
+        "rss": 300249088,
+        "heapTotal": 158072832,
+        "heapUsed": 18648808,
+        "external": 11709913,
+        "arrayBuffers": 212407,
+        "peakKiB": 297132
+      },
+      "after": {
+        "rss": 303869952,
+        "heapTotal": 165306368,
+        "heapUsed": 28886528,
+        "external": 11715641,
+        "arrayBuffers": 212407,
+        "peakKiB": 298076
+      },
+      "saveBytes": 2408842
+    },
+    {
+      "test": "controllers",
+      "round": 1,
+      "ms": 55.935199999999895,
+      "changes": 20000,
+      "stats": {
+        "time": 0,
+        "population": 1000,
+        "queue": 998,
+        "edges": 0,
+        "events": 0,
+        "failures": 0,
+        "born": 1000,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 0
+        },
+        "counts": {
+          "port.work": 0
+        }
+      },
+      "memory": {
+        "rss": 311816192,
+        "heapTotal": 172228608,
+        "heapUsed": 95609936,
+        "external": 11715716,
+        "arrayBuffers": 218178,
+        "peakKiB": 304508
+      }
+    },
+    {
+      "test": "compose",
+      "n": 1,
+      "round": 1,
+      "ms": 5.855375000000095,
+      "compiles": 20
+    },
+    {
+      "test": "compose",
+      "n": 16,
+      "round": 1,
+      "ms": 13.986953999999969,
+      "compiles": 20
+    },
+    {
+      "test": "compose",
+      "n": 64,
+      "round": 1,
+      "ms": 33.58624999999938,
+      "compiles": 20
+    },
+    {
+      "test": "compose",
+      "n": 128,
+      "round": 1,
+      "ms": 57.934110000000146,
+      "compiles": 20
+    },
+    {
+      "test": "inactive",
+      "round": 1,
+      "n": 32,
+      "ms": 514.0847299999996,
+      "events": 200000,
+      "stats": {
+        "time": 15120,
+        "population": 1000,
+        "queue": 1000,
+        "edges": 0,
+        "events": 210070,
+        "failures": 0,
+        "born": 1000,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 209070
+        },
+        "counts": {
+          "port.work": 209070
+        }
+      }
+    },
+    {
+      "test": "inactive",
+      "round": 1,
+      "n": 0,
+      "ms": 538.247977,
+      "events": 200000,
+      "stats": {
+        "time": 15120,
+        "population": 1000,
+        "queue": 1000,
+        "edges": 0,
+        "events": 210070,
+        "failures": 0,
+        "born": 1000,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 209070
+        },
+        "counts": {
+          "port.work": 209070
+        }
+      }
+    },
+    {
+      "test": "heterogeneous",
+      "round": 1,
+      "ms": 2125.67562,
+      "stats": {
+        "time": 720,
+        "population": 184,
+        "queue": 182,
+        "edges": 10318,
+        "events": 36902,
+        "failures": 5973,
+        "born": 365,
+        "removed": 181,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 181,
+          "jurisdiction": 1,
+          "opened": 181,
+          "closed": 181,
+          "demand": 0,
+          "handled": 181,
+          "refusals": 4345
+        },
+        "counts": {
+          "port.walk": 57,
+          "conflict.match": 362,
+          "law.resolve": 181,
+          "service.help": 181,
+          "social.ask": 14538
+        }
+      },
+      "metrics": {
+        "queries": 92692,
+        "evaluations": 3820283,
+        "decisions": 35995,
+        "rejected": 0,
+        "changes": 26542,
+        "cancellations": 5592
+      },
+      "memory": {
+        "rss": 314187776,
+        "heapTotal": 168005632,
+        "heapUsed": 39066408,
+        "external": 11709945,
+        "arrayBuffers": 212407,
+        "peakKiB": 306824
+      },
+      "hash": "2ba187d3d872a80896a61a2f36de39cfd5c2a70464b11077dba3b5b2f1fafe52"
+    },
+    {
+      "test": "withdraw",
+      "round": 1,
+      "ms": 8.849487999999837,
+      "stats": {
+        "time": 0,
+        "population": 3,
+        "queue": 1,
+        "edges": 2,
+        "events": 0,
+        "failures": 0,
+        "born": 3,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 0,
+          "refusals": 0
+        },
+        "counts": {
+          "port.walk": 0,
+          "social.ask": 0
+        }
+      },
+      "metrics": {
+        "queries": 0,
+        "evaluations": 10000,
+        "decisions": 0,
+        "rejected": 0,
+        "changes": 0,
+        "cancellations": 10001
+      }
+    },
+    {
+      "test": "creation",
+      "n": 500,
+      "mode": "plain",
+      "round": 2,
+      "ms": 1.363538999999946,
+      "perSec": 366692.84853606665,
+      "retainedDelta": 295664,
+      "sourceBytes": 1393,
+      "before": {
+        "rss": 313090048,
+        "heapTotal": 156237824,
+        "heapUsed": 18446736,
+        "external": 11722137,
+        "arrayBuffers": 212407,
+        "peakKiB": 309256
+      },
+      "after": {
+        "rss": 313090048,
+        "heapTotal": 156237824,
+        "heapUsed": 18742400,
+        "external": 11715523,
+        "arrayBuffers": 212407,
+        "peakKiB": 309256
+      },
+      "saveBytes": 119251
+    },
+    {
+      "test": "creation",
+      "n": 500,
+      "mode": "named",
+      "round": 2,
+      "ms": 7.981123000001389,
+      "perSec": 62647.825374939464,
+      "retainedDelta": 723304,
+      "sourceBytes": 169658,
+      "before": {
+        "rss": 313352192,
+        "heapTotal": 156577792,
+        "heapUsed": 18955832,
+        "external": 11709913,
+        "arrayBuffers": 212407,
+        "peakKiB": 309256
+      },
+      "after": {
+        "rss": 313331712,
+        "heapTotal": 157102080,
+        "heapUsed": 19679136,
+        "external": 12220328,
+        "arrayBuffers": 212407,
+        "peakKiB": 309256
+      },
+      "saveBytes": 119251
+    },
+    {
+      "test": "creation",
+      "n": 500,
+      "mode": "generated",
+      "round": 2,
+      "ms": 3.906519999998636,
+      "perSec": 127991.15325153194,
+      "retainedDelta": 481832,
+      "sourceBytes": 1427,
+      "before": {
+        "rss": 313069568,
+        "heapTotal": 156499968,
+        "heapUsed": 18411640,
+        "external": 11709913,
+        "arrayBuffers": 212407,
+        "peakKiB": 309256
+      },
+      "after": {
+        "rss": 313069568,
+        "heapTotal": 156499968,
+        "heapUsed": 18893472,
+        "external": 11715635,
+        "arrayBuffers": 212407,
+        "peakKiB": 309256
+      },
+      "saveBytes": 119251
+    },
+    {
+      "test": "creation",
+      "n": 10000,
+      "mode": "generated",
+      "round": 2,
+      "ms": 62.51992799999971,
+      "perSec": 159949.00058106348,
+      "retainedDelta": 10225320,
+      "sourceBytes": 1429,
+      "before": {
+        "rss": 313069568,
+        "heapTotal": 156499968,
+        "heapUsed": 18416696,
+        "external": 11709913,
+        "arrayBuffers": 212407,
+        "peakKiB": 309256
+      },
+      "after": {
+        "rss": 315772928,
+        "heapTotal": 165044224,
+        "heapUsed": 28642016,
+        "external": 11715641,
+        "arrayBuffers": 212407,
+        "peakKiB": 309700
+      },
+      "saveBytes": 2408842
+    },
+    {
+      "test": "controllers",
+      "round": 2,
+      "ms": 42.24232699999993,
+      "changes": 20000,
+      "stats": {
+        "time": 0,
+        "population": 1000,
+        "queue": 998,
+        "edges": 0,
+        "events": 0,
+        "failures": 0,
+        "born": 1000,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 0
+        },
+        "counts": {
+          "port.work": 0
+        }
+      },
+      "memory": {
+        "rss": 320704512,
+        "heapTotal": 172228608,
+        "heapUsed": 95225880,
+        "external": 11715716,
+        "arrayBuffers": 218178,
+        "peakKiB": 313188
+      }
+    },
+    {
+      "test": "compose",
+      "n": 1,
+      "round": 2,
+      "ms": 6.748230999999578,
+      "compiles": 20
+    },
+    {
+      "test": "compose",
+      "n": 16,
+      "round": 2,
+      "ms": 13.994018999999753,
+      "compiles": 20
+    },
+    {
+      "test": "compose",
+      "n": 64,
+      "round": 2,
+      "ms": 34.83052999999927,
+      "compiles": 20
+    },
+    {
+      "test": "compose",
+      "n": 128,
+      "round": 2,
+      "ms": 67.29810699999871,
+      "compiles": 20
+    },
+    {
+      "test": "inactive",
+      "round": 2,
+      "n": 0,
+      "ms": 501.2341120000001,
+      "events": 200000,
+      "stats": {
+        "time": 15120,
+        "population": 1000,
+        "queue": 1000,
+        "edges": 0,
+        "events": 210070,
+        "failures": 0,
+        "born": 1000,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 209070
+        },
+        "counts": {
+          "port.work": 209070
+        }
+      }
+    },
+    {
+      "test": "inactive",
+      "round": 2,
+      "n": 32,
+      "ms": 539.8461800000005,
+      "events": 200000,
+      "stats": {
+        "time": 15120,
+        "population": 1000,
+        "queue": 1000,
+        "edges": 0,
+        "events": 210070,
+        "failures": 0,
+        "born": 1000,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 209070
+        },
+        "counts": {
+          "port.work": 209070
+        }
+      }
+    },
+    {
+      "test": "heterogeneous",
+      "round": 2,
+      "ms": 2304.3438540000006,
+      "stats": {
+        "time": 720,
+        "population": 184,
+        "queue": 182,
+        "edges": 10318,
+        "events": 36902,
+        "failures": 5973,
+        "born": 365,
+        "removed": 181,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 181,
+          "jurisdiction": 1,
+          "opened": 181,
+          "closed": 181,
+          "demand": 0,
+          "handled": 181,
+          "refusals": 4345
+        },
+        "counts": {
+          "port.walk": 57,
+          "conflict.match": 362,
+          "law.resolve": 181,
+          "service.help": 181,
+          "social.ask": 14538
+        }
+      },
+      "metrics": {
+        "queries": 92692,
+        "evaluations": 3820283,
+        "decisions": 35995,
+        "rejected": 0,
+        "changes": 26542,
+        "cancellations": 5592
+      },
+      "memory": {
+        "rss": 315068416,
+        "heapTotal": 167481344,
+        "heapUsed": 46354136,
+        "external": 11709945,
+        "arrayBuffers": 212407,
+        "peakKiB": 313188
+      },
+      "hash": "2ba187d3d872a80896a61a2f36de39cfd5c2a70464b11077dba3b5b2f1fafe52"
+    },
+    {
+      "test": "withdraw",
+      "round": 2,
+      "ms": 15.893816000001607,
+      "stats": {
+        "time": 0,
+        "population": 3,
+        "queue": 1,
+        "edges": 2,
+        "events": 0,
+        "failures": 0,
+        "born": 3,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 0,
+          "refusals": 0
+        },
+        "counts": {
+          "port.walk": 0,
+          "social.ask": 0
+        }
+      },
+      "metrics": {
+        "queries": 0,
+        "evaluations": 10000,
+        "decisions": 0,
+        "rejected": 0,
+        "changes": 0,
+        "cancellations": 10001
+      }
+    },
+    {
+      "test": "creation",
+      "n": 500,
+      "mode": "plain",
+      "round": 3,
+      "ms": 1.9828849999994418,
+      "perSec": 252157.84072204932,
+      "retainedDelta": 294072,
+      "sourceBytes": 1393,
+      "before": {
+        "rss": 314744832,
+        "heapTotal": 160432128,
+        "heapUsed": 18553504,
+        "external": 11722137,
+        "arrayBuffers": 212407,
+        "peakKiB": 313188
+      },
+      "after": {
+        "rss": 314597376,
+        "heapTotal": 156237824,
+        "heapUsed": 18847576,
+        "external": 11715523,
+        "arrayBuffers": 212407,
+        "peakKiB": 313188
+      },
+      "saveBytes": 119251
+    },
+    {
+      "test": "creation",
+      "n": 500,
+      "mode": "named",
+      "round": 3,
+      "ms": 12.042226999999912,
+      "perSec": 41520.55927861214,
+      "retainedDelta": 724448,
+      "sourceBytes": 169658,
+      "before": {
+        "rss": 314859520,
+        "heapTotal": 156577792,
+        "heapUsed": 19059096,
+        "external": 11709913,
+        "arrayBuffers": 212407,
+        "peakKiB": 313188
+      },
+      "after": {
+        "rss": 315068416,
+        "heapTotal": 157626368,
+        "heapUsed": 19783544,
+        "external": 12220328,
+        "arrayBuffers": 212407,
+        "peakKiB": 313188
+      },
+      "saveBytes": 119251
+    },
+    {
+      "test": "creation",
+      "n": 500,
+      "mode": "generated",
+      "round": 3,
+      "ms": 4.341352999999799,
+      "perSec": 115171.46843392443,
+      "retainedDelta": 481432,
+      "sourceBytes": 1427,
+      "before": {
+        "rss": 314728448,
+        "heapTotal": 156499968,
+        "heapUsed": 18515888,
+        "external": 11709913,
+        "arrayBuffers": 212407,
+        "peakKiB": 313188
+      },
+      "after": {
+        "rss": 314728448,
+        "heapTotal": 156762112,
+        "heapUsed": 18997320,
+        "external": 11715635,
+        "arrayBuffers": 212407,
+        "peakKiB": 313188
+      },
+      "saveBytes": 119251
+    },
+    {
+      "test": "creation",
+      "n": 10000,
+      "mode": "generated",
+      "round": 3,
+      "ms": 72.39477499999884,
+      "perSec": 138131.51570676418,
+      "retainedDelta": 10238600,
+      "sourceBytes": 1429,
+      "before": {
+        "rss": 314728448,
+        "heapTotal": 156237824,
+        "heapUsed": 18519728,
+        "external": 11709913,
+        "arrayBuffers": 212407,
+        "peakKiB": 313188
+      },
+      "after": {
+        "rss": 318750720,
+        "heapTotal": 165568512,
+        "heapUsed": 28758328,
+        "external": 11715641,
+        "arrayBuffers": 212407,
+        "peakKiB": 313188
+      },
+      "saveBytes": 2408842
+    },
+    {
+      "test": "controllers",
+      "round": 3,
+      "ms": 32.76913500000046,
+      "changes": 20000,
+      "stats": {
+        "time": 0,
+        "population": 1000,
+        "queue": 998,
+        "edges": 0,
+        "events": 0,
+        "failures": 0,
+        "born": 1000,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 0
+        },
+        "counts": {
+          "port.work": 0
+        }
+      },
+      "memory": {
+        "rss": 323559424,
+        "heapTotal": 172228608,
+        "heapUsed": 88648968,
+        "external": 11715716,
+        "arrayBuffers": 218178,
+        "peakKiB": 315976
+      }
+    },
+    {
+      "test": "compose",
+      "n": 1,
+      "round": 3,
+      "ms": 14.445541999999477,
+      "compiles": 20
+    },
+    {
+      "test": "compose",
+      "n": 16,
+      "round": 3,
+      "ms": 16.712703999999576,
+      "compiles": 20
+    },
+    {
+      "test": "compose",
+      "n": 64,
+      "round": 3,
+      "ms": 54.28365400000075,
+      "compiles": 20
+    },
+    {
+      "test": "compose",
+      "n": 128,
+      "round": 3,
+      "ms": 66.14899399999922,
+      "compiles": 20
+    },
+    {
+      "test": "inactive",
+      "round": 3,
+      "n": 32,
+      "ms": 497.9635989999988,
+      "events": 200000,
+      "stats": {
+        "time": 15120,
+        "population": 1000,
+        "queue": 1000,
+        "edges": 0,
+        "events": 210070,
+        "failures": 0,
+        "born": 1000,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 209070
+        },
+        "counts": {
+          "port.work": 209070
+        }
+      }
+    },
+    {
+      "test": "inactive",
+      "round": 3,
+      "n": 0,
+      "ms": 570.2885879999994,
+      "events": 200000,
+      "stats": {
+        "time": 15120,
+        "population": 1000,
+        "queue": 1000,
+        "edges": 0,
+        "events": 210070,
+        "failures": 0,
+        "born": 1000,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 209070
+        },
+        "counts": {
+          "port.work": 209070
+        }
+      }
+    },
+    {
+      "test": "heterogeneous",
+      "round": 3,
+      "ms": 2382.859628,
+      "stats": {
+        "time": 720,
+        "population": 184,
+        "queue": 182,
+        "edges": 10318,
+        "events": 36902,
+        "failures": 5973,
+        "born": 365,
+        "removed": 181,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 181,
+          "jurisdiction": 1,
+          "opened": 181,
+          "closed": 181,
+          "demand": 0,
+          "handled": 181,
+          "refusals": 4345
+        },
+        "counts": {
+          "port.walk": 57,
+          "conflict.match": 362,
+          "law.resolve": 181,
+          "service.help": 181,
+          "social.ask": 14538
+        }
+      },
+      "metrics": {
+        "queries": 92692,
+        "evaluations": 3820283,
+        "decisions": 35995,
+        "rejected": 0,
+        "changes": 26542,
+        "cancellations": 5592
+      },
+      "memory": {
+        "rss": 316882944,
+        "heapTotal": 168005632,
+        "heapUsed": 41223344,
+        "external": 11709945,
+        "arrayBuffers": 212407,
+        "peakKiB": 315976
+      },
+      "hash": "2ba187d3d872a80896a61a2f36de39cfd5c2a70464b11077dba3b5b2f1fafe52"
+    },
+    {
+      "test": "withdraw",
+      "round": 3,
+      "ms": 9.45565600000009,
+      "stats": {
+        "time": 0,
+        "population": 3,
+        "queue": 1,
+        "edges": 2,
+        "events": 0,
+        "failures": 0,
+        "born": 3,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 0,
+          "refusals": 0
+        },
+        "counts": {
+          "port.walk": 0,
+          "social.ask": 0
+        }
+      },
+      "metrics": {
+        "queries": 0,
+        "evaluations": 10000,
+        "decisions": 0,
+        "rejected": 0,
+        "changes": 0,
+        "cancellations": 10001
+      }
+    }
+  ]
+}

@@ -1,0 +1,533 @@
+[
+  {
+    "stage": "warm",
+    "time": 539.354429,
+    "events": 25396,
+    "memory": {
+      "rss": 96104448,
+      "heapTotal": 36610048,
+      "heapUsed": 17802776,
+      "external": 11609784,
+      "arrayBuffers": 212407
+    },
+    "peakKiB": 93852,
+    "allocatedBytes": 116529088,
+    "bytesPerEvent": null,
+    "bytesPerMs": null,
+    "eventsGC": [
+      {
+        "pause": 1.7,
+        "gc": "s",
+        "allocated": 6092864
+      },
+      {
+        "pause": 2.1,
+        "gc": "s",
+        "allocated": 940432
+      },
+      {
+        "pause": 1.3,
+        "gc": "s",
+        "allocated": 6972976
+      },
+      {
+        "pause": 2.4,
+        "gc": "s",
+        "allocated": 1272840
+      },
+      {
+        "pause": 1.5,
+        "gc": "s",
+        "allocated": 5023752
+      },
+      {
+        "pause": 3.1,
+        "gc": "s",
+        "allocated": 3095272
+      },
+      {
+        "pause": 56.7,
+        "gc": "mc",
+        "allocated": 2068320
+      },
+      {
+        "pause": 0.8,
+        "gc": "s",
+        "allocated": 8913080
+      },
+      {
+        "pause": 1.6,
+        "gc": "s",
+        "allocated": 7491072
+      },
+      {
+        "pause": 0.4,
+        "gc": "s",
+        "allocated": 8002032
+      },
+      {
+        "pause": 0.4,
+        "gc": "s",
+        "allocated": 7967944
+      },
+      {
+        "pause": 0.4,
+        "gc": "s",
+        "allocated": 7965208
+      },
+      {
+        "pause": 0.9,
+        "gc": "s",
+        "allocated": 7994016
+      },
+      {
+        "pause": 0.4,
+        "gc": "s",
+        "allocated": 7966040
+      },
+      {
+        "pause": 0.4,
+        "gc": "s",
+        "allocated": 7947184
+      },
+      {
+        "pause": 0.4,
+        "gc": "s",
+        "allocated": 7952288
+      },
+      {
+        "pause": 0.3,
+        "gc": "s",
+        "allocated": 7964056
+      },
+      {
+        "pause": 0.3,
+        "gc": "s",
+        "allocated": 7935488
+      },
+      {
+        "pause": 6.5,
+        "gc": "mc",
+        "allocated": 2964224
+      }
+    ]
+  },
+  {
+    "stage": "advance",
+    "time": 1665.758067,
+    "events": 275396,
+    "memory": {
+      "rss": 259448832,
+      "heapTotal": 156147712,
+      "heapUsed": 17782776,
+      "external": 11609306,
+      "arrayBuffers": 212407
+    },
+    "peakKiB": 253596,
+    "allocatedBytes": 739762976,
+    "bytesPerEvent": 2959.051904,
+    "bytesPerMs": 656747.6799999468,
+    "eventsGC": [
+      {
+        "pause": 0.4,
+        "gc": "s",
+        "allocated": 8886936
+      },
+      {
+        "pause": 3.8,
+        "gc": "s",
+        "allocated": 8156792
+      },
+      {
+        "pause": 0.9,
+        "gc": "s",
+        "allocated": 16850280
+      },
+      {
+        "pause": 1.6,
+        "gc": "s",
+        "allocated": 16494448
+      },
+      {
+        "pause": 5.4,
+        "gc": "s",
+        "allocated": 16162008
+      },
+      {
+        "pause": 13.2,
+        "gc": "s",
+        "allocated": 16164272
+      },
+      {
+        "pause": 4.3,
+        "gc": "s",
+        "allocated": 16116032
+      },
+      {
+        "pause": 23.1,
+        "gc": "s",
+        "allocated": 16362240
+      },
+      {
+        "pause": 27.5,
+        "gc": "s",
+        "allocated": 16165608
+      },
+      {
+        "pause": 1.5,
+        "gc": "mc",
+        "allocated": 23441760
+      },
+      {
+        "pause": 1.1,
+        "gc": "s",
+        "allocated": 35568816
+      },
+      {
+        "pause": 1.6,
+        "gc": "s",
+        "allocated": 32555808
+      },
+      {
+        "pause": 1.5,
+        "gc": "s",
+        "allocated": 32469344
+      },
+      {
+        "pause": 2.4,
+        "gc": "s",
+        "allocated": 32632376
+      },
+      {
+        "pause": 5.3,
+        "gc": "s",
+        "allocated": 32476304
+      },
+      {
+        "pause": 32.9,
+        "gc": "s",
+        "allocated": 32643672
+      },
+      {
+        "pause": 18.6,
+        "gc": "s",
+        "allocated": 32627000
+      },
+      {
+        "pause": 9,
+        "gc": "s",
+        "allocated": 68100032
+      },
+      {
+        "pause": 15.8,
+        "gc": "s",
+        "allocated": 65051616
+      },
+      {
+        "pause": 2.2,
+        "gc": "mc",
+        "allocated": 7032680
+      },
+      {
+        "pause": 2.1,
+        "gc": "s",
+        "allocated": 71356296
+      },
+      {
+        "pause": 3.1,
+        "gc": "s",
+        "allocated": 64941640
+      },
+      {
+        "pause": 3.4,
+        "gc": "s",
+        "allocated": 65300368
+      },
+      {
+        "pause": 5.5,
+        "gc": "mc",
+        "allocated": 12206648
+      }
+    ]
+  },
+  {
+    "stage": "advance",
+    "time": 2227.456725,
+    "events": 525396,
+    "memory": {
+      "rss": 289333248,
+      "heapTotal": 156147712,
+      "heapUsed": 17772888,
+      "external": 11609306,
+      "arrayBuffers": 212407
+    },
+    "peakKiB": 282552,
+    "allocatedBytes": 739007848,
+    "bytesPerEvent": 2956.031392,
+    "bytesPerMs": 1315666.0381410418,
+    "eventsGC": [
+      {
+        "pause": 1.4,
+        "gc": "s",
+        "allocated": 70982304
+      },
+      {
+        "pause": 3.6,
+        "gc": "s",
+        "allocated": 65555864
+      },
+      {
+        "pause": 2.8,
+        "gc": "s",
+        "allocated": 65223200
+      },
+      {
+        "pause": 2.9,
+        "gc": "s",
+        "allocated": 65450664
+      },
+      {
+        "pause": 2.8,
+        "gc": "s",
+        "allocated": 65257880
+      },
+      {
+        "pause": 5.2,
+        "gc": "s",
+        "allocated": 65292440
+      },
+      {
+        "pause": 4.9,
+        "gc": "s",
+        "allocated": 65294016
+      },
+      {
+        "pause": 6.2,
+        "gc": "s",
+        "allocated": 65431712
+      },
+      {
+        "pause": 7.6,
+        "gc": "s",
+        "allocated": 65283840
+      },
+      {
+        "pause": 2.5,
+        "gc": "mc",
+        "allocated": 17144192
+      },
+      {
+        "pause": 1.9,
+        "gc": "s",
+        "allocated": 71184128
+      },
+      {
+        "pause": 6.1,
+        "gc": "mc",
+        "allocated": 56907608
+      }
+    ]
+  },
+  {
+    "stage": "advance",
+    "time": 2806.22465,
+    "events": 775396,
+    "memory": {
+      "rss": 290250752,
+      "heapTotal": 156147712,
+      "heapUsed": 17775088,
+      "external": 11609306,
+      "arrayBuffers": 212407
+    },
+    "peakKiB": 283448,
+    "allocatedBytes": 741865312,
+    "bytesPerEvent": 2967.461248,
+    "bytesPerMs": 1281801.0120377694,
+    "eventsGC": [
+      {
+        "pause": 1.3,
+        "gc": "s",
+        "allocated": 70786024
+      },
+      {
+        "pause": 3.7,
+        "gc": "s",
+        "allocated": 65805768
+      },
+      {
+        "pause": 2.3,
+        "gc": "s",
+        "allocated": 65345656
+      },
+      {
+        "pause": 4.2,
+        "gc": "s",
+        "allocated": 65305280
+      },
+      {
+        "pause": 2.6,
+        "gc": "s",
+        "allocated": 65269024
+      },
+      {
+        "pause": 2.5,
+        "gc": "s",
+        "allocated": 65451024
+      },
+      {
+        "pause": 2.5,
+        "gc": "s",
+        "allocated": 65274192
+      },
+      {
+        "pause": 2.5,
+        "gc": "s",
+        "allocated": 65268072
+      },
+      {
+        "pause": 2.5,
+        "gc": "s",
+        "allocated": 65279600
+      },
+      {
+        "pause": 2.1,
+        "gc": "mc",
+        "allocated": 21951344
+      },
+      {
+        "pause": 1.7,
+        "gc": "s",
+        "allocated": 71184144
+      },
+      {
+        "pause": 5.5,
+        "gc": "mc",
+        "allocated": 54945184
+      }
+    ]
+  },
+  {
+    "stage": "advance",
+    "time": 3305.14965,
+    "events": 1025396,
+    "memory": {
+      "rss": 286695424,
+      "heapTotal": 152891392,
+      "heapUsed": 12611288,
+      "external": 11605212,
+      "arrayBuffers": 212407
+    },
+    "peakKiB": 284088,
+    "allocatedBytes": 740950992,
+    "bytesPerEvent": 2963.803968,
+    "bytesPerMs": 1485094.9381169523,
+    "eventsGC": [
+      {
+        "pause": 1.2,
+        "gc": "s",
+        "allocated": 70817432
+      },
+      {
+        "pause": 3,
+        "gc": "s",
+        "allocated": 65721640
+      },
+      {
+        "pause": 2.5,
+        "gc": "s",
+        "allocated": 65243584
+      },
+      {
+        "pause": 2.7,
+        "gc": "s",
+        "allocated": 65443952
+      },
+      {
+        "pause": 3.2,
+        "gc": "s",
+        "allocated": 65267232
+      },
+      {
+        "pause": 3.4,
+        "gc": "s",
+        "allocated": 65267120
+      },
+      {
+        "pause": 3.5,
+        "gc": "s",
+        "allocated": 65469032
+      },
+      {
+        "pause": 2.8,
+        "gc": "s",
+        "allocated": 65280672
+      },
+      {
+        "pause": 2.9,
+        "gc": "s",
+        "allocated": 65260160
+      },
+      {
+        "pause": 2.8,
+        "gc": "mc",
+        "allocated": 20349256
+      },
+      {
+        "pause": 1.8,
+        "gc": "s",
+        "allocated": 71187184
+      },
+      {
+        "pause": 5.6,
+        "gc": "mc",
+        "allocated": 55643728
+      }
+    ]
+  },
+  {
+    "stage": "save",
+    "time": 3318.246721,
+    "events": 1025396,
+    "memory": {
+      "rss": 286957568,
+      "heapTotal": 149716992,
+      "heapUsed": 12826392,
+      "external": 11605212,
+      "arrayBuffers": 212407
+    },
+    "peakKiB": 284088,
+    "allocatedBytes": 7822640,
+    "bytesPerEvent": null,
+    "bytesPerMs": 597281.6364819214,
+    "eventsGC": [
+      {
+        "pause": 5.2,
+        "gc": "mc",
+        "allocated": 7822640
+      }
+    ]
+  },
+  {
+    "stage": "load",
+    "time": 3339.87075,
+    "events": 1025396,
+    "memory": {
+      "rss": 287088640,
+      "heapTotal": 150503424,
+      "heapUsed": 13643360,
+      "external": 11839449,
+      "arrayBuffers": 212407
+    },
+    "peakKiB": 284088,
+    "allocatedBytes": 19479352,
+    "bytesPerEvent": null,
+    "bytesPerMs": 900819.7316050557,
+    "eventsGC": [
+      {
+        "pause": 5.5,
+        "gc": "mc",
+        "allocated": 19479352
+      }
+    ]
+  }
+]

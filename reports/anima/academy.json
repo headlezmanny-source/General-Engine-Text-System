@@ -1,0 +1,228 @@
+{
+  "core": "87637f038f85c973d271eb899a7670f74617dd50",
+  "node": "v24.24.0",
+  "moduleBytes": 1329,
+  "seed": 42,
+  "rows": [
+    {
+      "round": 0,
+      "active": false,
+      "open20Ms": 47.835001000000005,
+      "ms": 21.91796199999999,
+      "stats": {
+        "time": 8760,
+        "population": 10,
+        "queue": 8,
+        "edges": 8,
+        "events": 11673,
+        "failures": 0,
+        "born": 10,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 1
+        },
+        "counts": {
+          "port.walk": 0
+        }
+      },
+      "bytes": 3551,
+      "hash": "02770f4c1bd00bcdaaf521e0b5d4f176983dac4523a626c358ea3ed925b2077f"
+    },
+    {
+      "round": 0,
+      "active": true,
+      "open20Ms": 24.019278000000043,
+      "ms": 71.61083299999996,
+      "stats": {
+        "time": 8760,
+        "population": 10,
+        "queue": 8,
+        "edges": 8,
+        "events": 11682,
+        "failures": 0,
+        "born": 10,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "certificates": 7,
+          "revisions": 1,
+          "consultations": 10196
+        },
+        "counts": {
+          "port.walk": 0,
+          "academy.consult": 10196,
+          "academy.defend": 8
+        }
+      },
+      "bytes": 4123,
+      "hash": "a700211e3ac378a546f7ca0bed295894eae61f1da368c8a52555342ea8031887"
+    },
+    {
+      "round": 1,
+      "active": true,
+      "open20Ms": 22.828508999999997,
+      "ms": 56.353136000000006,
+      "stats": {
+        "time": 8760,
+        "population": 10,
+        "queue": 8,
+        "edges": 8,
+        "events": 11682,
+        "failures": 0,
+        "born": 10,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "certificates": 7,
+          "revisions": 1,
+          "consultations": 10196
+        },
+        "counts": {
+          "port.walk": 0,
+          "academy.consult": 10196,
+          "academy.defend": 8
+        }
+      },
+      "bytes": 4123,
+      "hash": "a700211e3ac378a546f7ca0bed295894eae61f1da368c8a52555342ea8031887"
+    },
+    {
+      "round": 1,
+      "active": false,
+      "open20Ms": 15.439151000000038,
+      "ms": 5.488764000000003,
+      "stats": {
+        "time": 8760,
+        "population": 10,
+        "queue": 8,
+        "edges": 8,
+        "events": 11673,
+        "failures": 0,
+        "born": 10,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 1
+        },
+        "counts": {
+          "port.walk": 0
+        }
+      },
+      "bytes": 3551,
+      "hash": "02770f4c1bd00bcdaaf521e0b5d4f176983dac4523a626c358ea3ed925b2077f"
+    },
+    {
+      "round": 2,
+      "active": false,
+      "open20Ms": 13.787239999999997,
+      "ms": 5.471767999999997,
+      "stats": {
+        "time": 8760,
+        "population": 10,
+        "queue": 8,
+        "edges": 8,
+        "events": 11673,
+        "failures": 0,
+        "born": 10,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 1
+        },
+        "counts": {
+          "port.walk": 0
+        }
+      },
+      "bytes": 3551,
+      "hash": "02770f4c1bd00bcdaaf521e0b5d4f176983dac4523a626c358ea3ed925b2077f"
+    },
+    {
+      "round": 2,
+      "active": true,
+      "open20Ms": 18.242841999999996,
+      "ms": 53.85067700000002,
+      "stats": {
+        "time": 8760,
+        "population": 10,
+        "queue": 8,
+        "edges": 8,
+        "events": 11682,
+        "failures": 0,
+        "born": 10,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "certificates": 7,
+          "revisions": 1,
+          "consultations": 10196
+        },
+        "counts": {
+          "port.walk": 0,
+          "academy.consult": 10196,
+          "academy.defend": 8
+        }
+      },
+      "bytes": 4123,
+      "hash": "a700211e3ac378a546f7ca0bed295894eae61f1da368c8a52555342ea8031887"
+    },
+    {
+      "round": 3,
+      "active": true,
+      "open20Ms": 19.892128999999954,
+      "ms": 51.649080000000026,
+      "stats": {
+        "time": 8760,
+        "population": 10,
+        "queue": 8,
+        "edges": 8,
+        "events": 11682,
+        "failures": 0,
+        "born": 10,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "certificates": 7,
+          "revisions": 1,
+          "consultations": 10196
+        },
+        "counts": {
+          "port.walk": 0,
+          "academy.consult": 10196,
+          "academy.defend": 8
+        }
+      },
+      "bytes": 4123,
+      "hash": "a700211e3ac378a546f7ca0bed295894eae61f1da368c8a52555342ea8031887"
+    },
+    {
+      "round": 3,
+      "active": false,
+      "open20Ms": 13.199145999999928,
+      "ms": 5.343376000000035,
+      "stats": {
+        "time": 8760,
+        "population": 10,
+        "queue": 8,
+        "edges": 8,
+        "events": 11673,
+        "failures": 0,
+        "born": 10,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 1
+        },
+        "counts": {
+          "port.walk": 0
+        }
+      },
+      "bytes": 3551,
+      "hash": "02770f4c1bd00bcdaaf521e0b5d4f176983dac4523a626c358ea3ed925b2077f"
+    }
+  ]
+}

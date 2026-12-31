@@ -1,0 +1,4769 @@
+{
+  "commit": "93d27464b84cc98dc2f902c05a5548da27d828f2",
+  "core": "87637f038f85c973d271eb899a7670f74617dd50",
+  "seed": 42,
+  "node": "v24.24.0",
+  "os": [
+    "Linux",
+    "6.18.64",
+    "x64"
+  ],
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "parallel": 9,
+  "ram": 10451402752,
+  "rows": [
+    {
+      "test": "pair",
+      "seed": 1,
+      "modules": [],
+      "hash": "4405850a187db1743ac2a8427524cfc15c53c7b93c554114d94789e689184193",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 6,
+        "events": 94,
+        "failures": 0,
+        "born": 10,
+        "removed": 0,
+        "trace": 6,
+        "world": {
+          "entries": 1
+        },
+        "counts": {
+          "port.walk": 2
+        }
+      },
+      "metrics": {
+        "queries": 0,
+        "evaluations": 6,
+        "decisions": 92,
+        "rejected": 0,
+        "changes": 1,
+        "cancellations": 1
+      },
+      "bytes": 3373
+    },
+    {
+      "test": "pair",
+      "seed": 1,
+      "modules": [
+        "conflict"
+      ],
+      "hash": "6d8b33da00aef520cd9c2daecce39f8b72e1fad99347d8e971a9f58f7c3b25b0",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 6,
+        "events": 113,
+        "failures": 1,
+        "born": 10,
+        "removed": 0,
+        "trace": 44,
+        "world": {
+          "entries": 1,
+          "contests": 8
+        },
+        "counts": {
+          "port.walk": 2,
+          "conflict.match": 14
+        }
+      },
+      "metrics": {
+        "queries": 88,
+        "evaluations": 743,
+        "decisions": 103,
+        "rejected": 0,
+        "changes": 37,
+        "cancellations": 1
+      },
+      "bytes": 3753
+    },
+    {
+      "test": "pair",
+      "seed": 1,
+      "modules": [
+        "conflict",
+        "law"
+      ],
+      "hash": "3303376f67b5e25007359844cb299c24ec16b8f1b0afdf5fff9b3c482ab50602",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 6,
+        "events": 154,
+        "failures": 26,
+        "born": 17,
+        "removed": 7,
+        "trace": 129,
+        "world": {
+          "entries": 1,
+          "contests": 8,
+          "jurisdiction": 1,
+          "opened": 7,
+          "closed": 7
+        },
+        "counts": {
+          "port.walk": 2,
+          "conflict.match": 14,
+          "law.resolve": 7
+        }
+      },
+      "metrics": {
+        "queries": 217,
+        "evaluations": 981,
+        "decisions": 123,
+        "rejected": 0,
+        "changes": 51,
+        "cancellations": 26
+      },
+      "bytes": 3859
+    },
+    {
+      "test": "pair",
+      "seed": 1,
+      "modules": [
+        "conflict",
+        "law",
+        "service"
+      ],
+      "hash": "38b59c365405b469774b6ec8b1eef26004241d1a44e24ba53fa9d322336da153",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 6,
+        "events": 170,
+        "failures": 30,
+        "born": 17,
+        "removed": 7,
+        "trace": 158,
+        "world": {
+          "entries": 1,
+          "contests": 8,
+          "jurisdiction": 1,
+          "opened": 7,
+          "closed": 7,
+          "demand": 0,
+          "handled": 7
+        },
+        "counts": {
+          "port.walk": 2,
+          "conflict.match": 14,
+          "law.resolve": 7,
+          "service.help": 7
+        }
+      },
+      "metrics": {
+        "queries": 235,
+        "evaluations": 1176,
+        "decisions": 132,
+        "rejected": 0,
+        "changes": 72,
+        "cancellations": 20
+      },
+      "bytes": 4003
+    },
+    {
+      "test": "pair",
+      "seed": 1,
+      "modules": [
+        "conflict",
+        "law",
+        "service",
+        "social"
+      ],
+      "hash": "19471c7789a82166f95fa433408b0522cf19f00b01f99de18ee57a473b760c12",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 29,
+        "events": 201,
+        "failures": 38,
+        "born": 17,
+        "removed": 7,
+        "trace": 260,
+        "world": {
+          "entries": 1,
+          "contests": 8,
+          "jurisdiction": 1,
+          "opened": 7,
+          "closed": 7,
+          "demand": 0,
+          "handled": 7,
+          "refusals": 19
+        },
+        "counts": {
+          "port.walk": 2,
+          "conflict.match": 14,
+          "law.resolve": 7,
+          "service.help": 7,
+          "social.ask": 42
+        }
+      },
+      "metrics": {
+        "queries": 396,
+        "evaluations": 2250,
+        "decisions": 163,
+        "rejected": 0,
+        "changes": 137,
+        "cancellations": 23
+      },
+      "bytes": 5420
+    },
+    {
+      "test": "pair",
+      "seed": 2,
+      "modules": [],
+      "hash": "d8031433e592436bb1eb3a495231d267ba8a5a94fea18d63e236b3868b1472ef",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 5,
+        "events": 93,
+        "failures": 0,
+        "born": 10,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 1
+        },
+        "counts": {
+          "port.walk": 3
+        }
+      },
+      "metrics": {
+        "queries": 0,
+        "evaluations": 9,
+        "decisions": 91,
+        "rejected": 0,
+        "changes": 1,
+        "cancellations": 1
+      },
+      "bytes": 3328
+    },
+    {
+      "test": "pair",
+      "seed": 2,
+      "modules": [
+        "conflict"
+      ],
+      "hash": "176888beead7c919ca73b17b98f0b9e74b74ac9644f37fe73641dc3b118c3e55",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 5,
+        "events": 108,
+        "failures": 1,
+        "born": 10,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 6
+        },
+        "counts": {
+          "port.walk": 3,
+          "conflict.match": 14
+        }
+      },
+      "metrics": {
+        "queries": 86,
+        "evaluations": 714,
+        "decisions": 100,
+        "rejected": 0,
+        "changes": 35,
+        "cancellations": 1
+      },
+      "bytes": 3695
+    },
+    {
+      "test": "pair",
+      "seed": 2,
+      "modules": [
+        "conflict",
+        "law"
+      ],
+      "hash": "c99b4dede88e08711b4e474e7955afd172e18a5b279fdab0939d79ea7e54c7c0",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 5,
+        "events": 151,
+        "failures": 24,
+        "born": 17,
+        "removed": 7,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 6,
+          "jurisdiction": 1,
+          "opened": 7,
+          "closed": 7
+        },
+        "counts": {
+          "port.walk": 3,
+          "conflict.match": 14,
+          "law.resolve": 7
+        }
+      },
+      "metrics": {
+        "queries": 217,
+        "evaluations": 976,
+        "decisions": 122,
+        "rejected": 0,
+        "changes": 49,
+        "cancellations": 24
+      },
+      "bytes": 3807
+    },
+    {
+      "test": "pair",
+      "seed": 2,
+      "modules": [
+        "conflict",
+        "law",
+        "service"
+      ],
+      "hash": "33e32bb16012956caaf0401fee3a696df9be41415deb078279a91828fc674222",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 5,
+        "events": 164,
+        "failures": 30,
+        "born": 17,
+        "removed": 7,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 6,
+          "jurisdiction": 1,
+          "opened": 7,
+          "closed": 7,
+          "demand": 0,
+          "handled": 7
+        },
+        "counts": {
+          "port.walk": 3,
+          "conflict.match": 14,
+          "law.resolve": 7,
+          "service.help": 7
+        }
+      },
+      "metrics": {
+        "queries": 229,
+        "evaluations": 1162,
+        "decisions": 128,
+        "rejected": 0,
+        "changes": 70,
+        "cancellations": 24
+      },
+      "bytes": 3962
+    },
+    {
+      "test": "pair",
+      "seed": 2,
+      "modules": [
+        "conflict",
+        "law",
+        "service",
+        "social"
+      ],
+      "hash": "6e28fa38e3ffa9f41bf5cd9033c46f9fa7875943e219f41251064481ad2a54ad",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 33,
+        "events": 192,
+        "failures": 22,
+        "born": 17,
+        "removed": 7,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 6,
+          "jurisdiction": 1,
+          "opened": 7,
+          "closed": 7,
+          "demand": 0,
+          "handled": 7,
+          "refusals": 19
+        },
+        "counts": {
+          "port.walk": 3,
+          "conflict.match": 14,
+          "law.resolve": 7,
+          "service.help": 7,
+          "social.ask": 47
+        }
+      },
+      "metrics": {
+        "queries": 371,
+        "evaluations": 2108,
+        "decisions": 156,
+        "rejected": 0,
+        "changes": 145,
+        "cancellations": 17
+      },
+      "bytes": 5599
+    },
+    {
+      "test": "pair",
+      "seed": 3,
+      "modules": [],
+      "hash": "5a9804b6a327bf5a29ca160bfe98254f8b206e169b3ce443414054f8febfae40",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 7,
+        "events": 89,
+        "failures": 0,
+        "born": 10,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 1
+        },
+        "counts": {
+          "port.walk": 1
+        }
+      },
+      "metrics": {
+        "queries": 0,
+        "evaluations": 3,
+        "decisions": 87,
+        "rejected": 0,
+        "changes": 1,
+        "cancellations": 1
+      },
+      "bytes": 3415
+    },
+    {
+      "test": "pair",
+      "seed": 3,
+      "modules": [
+        "conflict"
+      ],
+      "hash": "c8a53d71c79c63cc1e83eb2e70d03abc80d98b67b2b77951d1f6b26ce83cb408",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 7,
+        "events": 104,
+        "failures": 0,
+        "born": 10,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 4
+        },
+        "counts": {
+          "port.walk": 1,
+          "conflict.match": 14
+        }
+      },
+      "metrics": {
+        "queries": 87,
+        "evaluations": 758,
+        "decisions": 98,
+        "rejected": 0,
+        "changes": 33,
+        "cancellations": 1
+      },
+      "bytes": 3793
+    },
+    {
+      "test": "pair",
+      "seed": 3,
+      "modules": [
+        "conflict",
+        "law"
+      ],
+      "hash": "bd41be64b8035a4a2775cf1828f0b7f7ab699be35702bdc070df0088b7a4e117",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 7,
+        "events": 140,
+        "failures": 17,
+        "born": 17,
+        "removed": 7,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 4,
+          "jurisdiction": 1,
+          "opened": 7,
+          "closed": 7
+        },
+        "counts": {
+          "port.walk": 1,
+          "conflict.match": 14,
+          "law.resolve": 7
+        }
+      },
+      "metrics": {
+        "queries": 204,
+        "evaluations": 953,
+        "decisions": 113,
+        "rejected": 0,
+        "changes": 47,
+        "cancellations": 18
+      },
+      "bytes": 3891
+    },
+    {
+      "test": "pair",
+      "seed": 3,
+      "modules": [
+        "conflict",
+        "law",
+        "service"
+      ],
+      "hash": "fed30c3d7d6fce5d421ae6a28bf64b26ce4868c7d80ae3c1d08cbff6093ee786",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 7,
+        "events": 154,
+        "failures": 18,
+        "born": 17,
+        "removed": 7,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 4,
+          "jurisdiction": 1,
+          "opened": 7,
+          "closed": 7,
+          "demand": 0,
+          "handled": 7
+        },
+        "counts": {
+          "port.walk": 1,
+          "conflict.match": 14,
+          "law.resolve": 7,
+          "service.help": 7
+        }
+      },
+      "metrics": {
+        "queries": 218,
+        "evaluations": 1143,
+        "decisions": 120,
+        "rejected": 0,
+        "changes": 68,
+        "cancellations": 15
+      },
+      "bytes": 4004
+    },
+    {
+      "test": "pair",
+      "seed": 3,
+      "modules": [
+        "conflict",
+        "law",
+        "service",
+        "social"
+      ],
+      "hash": "baa375a48bc84c16ee27188a36378a917cbefc45d45395952b1fa57eef2aa984",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 28,
+        "events": 186,
+        "failures": 22,
+        "born": 17,
+        "removed": 7,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 4,
+          "jurisdiction": 1,
+          "opened": 7,
+          "closed": 7,
+          "demand": 0,
+          "handled": 7,
+          "refusals": 24
+        },
+        "counts": {
+          "port.walk": 1,
+          "conflict.match": 14,
+          "law.resolve": 7,
+          "service.help": 7,
+          "social.ask": 45
+        }
+      },
+      "metrics": {
+        "queries": 368,
+        "evaluations": 2254,
+        "decisions": 152,
+        "rejected": 0,
+        "changes": 134,
+        "cancellations": 19
+      },
+      "bytes": 5325
+    },
+    {
+      "test": "pair",
+      "seed": 4,
+      "modules": [],
+      "hash": "3d2c2d8327d9ec26199e68658aeaa934738c3d8dfe773e6e573b238d75a8f6db",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 5,
+        "events": 91,
+        "failures": 0,
+        "born": 10,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 1
+        },
+        "counts": {
+          "port.walk": 3
+        }
+      },
+      "metrics": {
+        "queries": 0,
+        "evaluations": 9,
+        "decisions": 89,
+        "rejected": 0,
+        "changes": 1,
+        "cancellations": 1
+      },
+      "bytes": 3326
+    },
+    {
+      "test": "pair",
+      "seed": 4,
+      "modules": [
+        "conflict"
+      ],
+      "hash": "f235280df5e3de8e73ddd1125ac36e5ef0b721c3d82937b5b10348ec29581eeb",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 5,
+        "events": 106,
+        "failures": 1,
+        "born": 10,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 6
+        },
+        "counts": {
+          "port.walk": 3,
+          "conflict.match": 14
+        }
+      },
+      "metrics": {
+        "queries": 84,
+        "evaluations": 681,
+        "decisions": 98,
+        "rejected": 0,
+        "changes": 35,
+        "cancellations": 1
+      },
+      "bytes": 3695
+    },
+    {
+      "test": "pair",
+      "seed": 4,
+      "modules": [
+        "conflict",
+        "law"
+      ],
+      "hash": "8cd3cafb7a3a5d390c68712b8dce14f1542d1e6766581aa22861896b34cdc686",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 5,
+        "events": 141,
+        "failures": 13,
+        "born": 17,
+        "removed": 7,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 6,
+          "jurisdiction": 1,
+          "opened": 7,
+          "closed": 7
+        },
+        "counts": {
+          "port.walk": 3,
+          "conflict.match": 14,
+          "law.resolve": 7
+        }
+      },
+      "metrics": {
+        "queries": 198,
+        "evaluations": 830,
+        "decisions": 112,
+        "rejected": 0,
+        "changes": 49,
+        "cancellations": 13
+      },
+      "bytes": 3792
+    },
+    {
+      "test": "pair",
+      "seed": 4,
+      "modules": [
+        "conflict",
+        "law",
+        "service"
+      ],
+      "hash": "22225685e6bb1015b1750e4f616f3457e4c6def19209eb301396f8f2a5b7f9b4",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 5,
+        "events": 162,
+        "failures": 27,
+        "born": 17,
+        "removed": 7,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 6,
+          "jurisdiction": 1,
+          "opened": 7,
+          "closed": 7,
+          "demand": 0,
+          "handled": 7
+        },
+        "counts": {
+          "port.walk": 3,
+          "conflict.match": 14,
+          "law.resolve": 7,
+          "service.help": 7
+        }
+      },
+      "metrics": {
+        "queries": 228,
+        "evaluations": 1084,
+        "decisions": 126,
+        "rejected": 0,
+        "changes": 70,
+        "cancellations": 21
+      },
+      "bytes": 3928
+    },
+    {
+      "test": "pair",
+      "seed": 4,
+      "modules": [
+        "conflict",
+        "law",
+        "service",
+        "social"
+      ],
+      "hash": "d27ec4bb378215ff2a3430ef1b80f42b76feac2e74a8bb36d0d9fea680c9e0cc",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 47,
+        "events": 189,
+        "failures": 30,
+        "born": 17,
+        "removed": 7,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 6,
+          "jurisdiction": 1,
+          "opened": 7,
+          "closed": 7,
+          "demand": 0,
+          "handled": 7,
+          "refusals": 0
+        },
+        "counts": {
+          "port.walk": 3,
+          "conflict.match": 14,
+          "law.resolve": 7,
+          "service.help": 7,
+          "social.ask": 42
+        }
+      },
+      "metrics": {
+        "queries": 360,
+        "evaluations": 1887,
+        "decisions": 153,
+        "rejected": 0,
+        "changes": 154,
+        "cancellations": 21
+      },
+      "bytes": 6439
+    },
+    {
+      "test": "pair",
+      "seed": 5,
+      "modules": [],
+      "hash": "853d8b64e3fb760b8d9df2de75d16f1572d82988c77b224e5d595304df17a213",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 6,
+        "events": 90,
+        "failures": 0,
+        "born": 10,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 1
+        },
+        "counts": {
+          "port.walk": 2
+        }
+      },
+      "metrics": {
+        "queries": 0,
+        "evaluations": 6,
+        "decisions": 88,
+        "rejected": 0,
+        "changes": 1,
+        "cancellations": 1
+      },
+      "bytes": 3369
+    },
+    {
+      "test": "pair",
+      "seed": 5,
+      "modules": [
+        "conflict"
+      ],
+      "hash": "fbfc57d48502964478f512d91b777bd8ea6e33a37fa843a58fd2311bbeaa0dfd",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 6,
+        "events": 107,
+        "failures": 0,
+        "born": 10,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 6
+        },
+        "counts": {
+          "port.walk": 2,
+          "conflict.match": 14
+        }
+      },
+      "metrics": {
+        "queries": 88,
+        "evaluations": 745,
+        "decisions": 99,
+        "rejected": 0,
+        "changes": 35,
+        "cancellations": 1
+      },
+      "bytes": 3735
+    },
+    {
+      "test": "pair",
+      "seed": 5,
+      "modules": [
+        "conflict",
+        "law"
+      ],
+      "hash": "72174a814aa9eaf58f51dcf01a540ad59bacb97e3dd4d5ae2bbd49ec5f7818b2",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 6,
+        "events": 146,
+        "failures": 20,
+        "born": 17,
+        "removed": 7,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 6,
+          "jurisdiction": 1,
+          "opened": 7,
+          "closed": 7
+        },
+        "counts": {
+          "port.walk": 2,
+          "conflict.match": 14,
+          "law.resolve": 7
+        }
+      },
+      "metrics": {
+        "queries": 212,
+        "evaluations": 957,
+        "decisions": 117,
+        "rejected": 0,
+        "changes": 49,
+        "cancellations": 21
+      },
+      "bytes": 3844
+    },
+    {
+      "test": "pair",
+      "seed": 5,
+      "modules": [
+        "conflict",
+        "law",
+        "service"
+      ],
+      "hash": "0d8f887b6e7a9d8313b488bbb5038c9d36fa15c84ce795fd4cdd7dea7ecc7bde",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 6,
+        "events": 160,
+        "failures": 27,
+        "born": 17,
+        "removed": 7,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 6,
+          "jurisdiction": 1,
+          "opened": 7,
+          "closed": 7,
+          "demand": 0,
+          "handled": 7
+        },
+        "counts": {
+          "port.walk": 2,
+          "conflict.match": 14,
+          "law.resolve": 7,
+          "service.help": 7
+        }
+      },
+      "metrics": {
+        "queries": 226,
+        "evaluations": 1138,
+        "decisions": 124,
+        "rejected": 0,
+        "changes": 70,
+        "cancellations": 21
+      },
+      "bytes": 3996
+    },
+    {
+      "test": "pair",
+      "seed": 5,
+      "modules": [
+        "conflict",
+        "law",
+        "service",
+        "social"
+      ],
+      "hash": "a21ac3dde344c9e2825d64a5ec96bbdd61cce2099c2242944a4a2daf9d70f754",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 13,
+        "events": 191,
+        "failures": 29,
+        "born": 17,
+        "removed": 7,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 6,
+          "jurisdiction": 1,
+          "opened": 7,
+          "closed": 7,
+          "demand": 0,
+          "handled": 7,
+          "refusals": 34
+        },
+        "counts": {
+          "port.walk": 2,
+          "conflict.match": 14,
+          "law.resolve": 7,
+          "service.help": 7,
+          "social.ask": 41
+        }
+      },
+      "metrics": {
+        "queries": 384,
+        "evaluations": 2271,
+        "decisions": 155,
+        "rejected": 0,
+        "changes": 118,
+        "cancellations": 22
+      },
+      "bytes": 4543
+    },
+    {
+      "test": "pair",
+      "seed": 6,
+      "modules": [],
+      "hash": "9d46b032ebf357eaba526cda12ccf6808383b73f6f14baa2f7c1efe804c9cda1",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 5,
+        "events": 93,
+        "failures": 0,
+        "born": 10,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 1
+        },
+        "counts": {
+          "port.walk": 3
+        }
+      },
+      "metrics": {
+        "queries": 0,
+        "evaluations": 9,
+        "decisions": 91,
+        "rejected": 0,
+        "changes": 1,
+        "cancellations": 1
+      },
+      "bytes": 3328
+    },
+    {
+      "test": "pair",
+      "seed": 6,
+      "modules": [
+        "conflict"
+      ],
+      "hash": "7f979da602859c61ddc1252bcee2eb3792d3d8dc7dcaaf6bfc6d5c8b7bd1fc10",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 5,
+        "events": 109,
+        "failures": 1,
+        "born": 10,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 8
+        },
+        "counts": {
+          "port.walk": 3,
+          "conflict.match": 14
+        }
+      },
+      "metrics": {
+        "queries": 85,
+        "evaluations": 706,
+        "decisions": 99,
+        "rejected": 0,
+        "changes": 37,
+        "cancellations": 1
+      },
+      "bytes": 3695
+    },
+    {
+      "test": "pair",
+      "seed": 6,
+      "modules": [
+        "conflict",
+        "law"
+      ],
+      "hash": "33cff4ab974d646b52101c2f7daf517564c2d30757328eaede1e7ffa392fde6f",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 5,
+        "events": 152,
+        "failures": 23,
+        "born": 17,
+        "removed": 7,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 8,
+          "jurisdiction": 1,
+          "opened": 7,
+          "closed": 7
+        },
+        "counts": {
+          "port.walk": 3,
+          "conflict.match": 14,
+          "law.resolve": 7
+        }
+      },
+      "metrics": {
+        "queries": 215,
+        "evaluations": 960,
+        "decisions": 121,
+        "rejected": 0,
+        "changes": 51,
+        "cancellations": 23
+      },
+      "bytes": 3815
+    },
+    {
+      "test": "pair",
+      "seed": 6,
+      "modules": [
+        "conflict",
+        "law",
+        "service"
+      ],
+      "hash": "8dda0283686c1b9db3ca84e5f3bb7d90bfc5d344e131b46f3b9e9bf75678f854",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 5,
+        "events": 173,
+        "failures": 36,
+        "born": 17,
+        "removed": 7,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 8,
+          "jurisdiction": 1,
+          "opened": 7,
+          "closed": 7,
+          "demand": 0,
+          "handled": 7
+        },
+        "counts": {
+          "port.walk": 3,
+          "conflict.match": 14,
+          "law.resolve": 7,
+          "service.help": 7
+        }
+      },
+      "metrics": {
+        "queries": 243,
+        "evaluations": 1187,
+        "decisions": 135,
+        "rejected": 0,
+        "changes": 72,
+        "cancellations": 20
+      },
+      "bytes": 4006
+    },
+    {
+      "test": "pair",
+      "seed": 6,
+      "modules": [
+        "conflict",
+        "law",
+        "service",
+        "social"
+      ],
+      "hash": "775784faaf430f636cc90d9b4c34e67f908bfaabf2136920d9b46bd5d7e6ae73",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 29,
+        "events": 198,
+        "failures": 35,
+        "born": 17,
+        "removed": 7,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 8,
+          "jurisdiction": 1,
+          "opened": 7,
+          "closed": 7,
+          "demand": 0,
+          "handled": 7,
+          "refusals": 19
+        },
+        "counts": {
+          "port.walk": 3,
+          "conflict.match": 14,
+          "law.resolve": 7,
+          "service.help": 7,
+          "social.ask": 43
+        }
+      },
+      "metrics": {
+        "queries": 372,
+        "evaluations": 2055,
+        "decisions": 160,
+        "rejected": 0,
+        "changes": 139,
+        "cancellations": 19
+      },
+      "bytes": 5426
+    },
+    {
+      "test": "pair",
+      "seed": 7,
+      "modules": [],
+      "hash": "85d047c57be521735f8f432b1d89f06990aa69678394c3b033fda63c261782da",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 5,
+        "events": 90,
+        "failures": 0,
+        "born": 10,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 1
+        },
+        "counts": {
+          "port.walk": 3
+        }
+      },
+      "metrics": {
+        "queries": 0,
+        "evaluations": 9,
+        "decisions": 88,
+        "rejected": 0,
+        "changes": 1,
+        "cancellations": 1
+      },
+      "bytes": 3323
+    },
+    {
+      "test": "pair",
+      "seed": 7,
+      "modules": [
+        "conflict"
+      ],
+      "hash": "42c0326b19e87289c32b2b1411d15ee5c647a58fe0dd5629f12a2f40f402f22d",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 5,
+        "events": 108,
+        "failures": 1,
+        "born": 10,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 7
+        },
+        "counts": {
+          "port.walk": 3,
+          "conflict.match": 14
+        }
+      },
+      "metrics": {
+        "queries": 85,
+        "evaluations": 711,
+        "decisions": 99,
+        "rejected": 0,
+        "changes": 36,
+        "cancellations": 1
+      },
+      "bytes": 3694
+    },
+    {
+      "test": "pair",
+      "seed": 7,
+      "modules": [
+        "conflict",
+        "law"
+      ],
+      "hash": "f2e05d8e768e89cf2ffd574f156dbcc4b450c6a48706c04bfe8a3b4182bd90eb",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 5,
+        "events": 146,
+        "failures": 22,
+        "born": 17,
+        "removed": 7,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 7,
+          "jurisdiction": 1,
+          "opened": 7,
+          "closed": 7
+        },
+        "counts": {
+          "port.walk": 3,
+          "conflict.match": 14,
+          "law.resolve": 7
+        }
+      },
+      "metrics": {
+        "queries": 205,
+        "evaluations": 916,
+        "decisions": 116,
+        "rejected": 0,
+        "changes": 50,
+        "cancellations": 22
+      },
+      "bytes": 3806
+    },
+    {
+      "test": "pair",
+      "seed": 7,
+      "modules": [
+        "conflict",
+        "law",
+        "service"
+      ],
+      "hash": "921842aa5643cde728a8713c39b0c3f53e4e9d88de7daa75a4f5cf6daf9cf7a7",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 5,
+        "events": 168,
+        "failures": 34,
+        "born": 17,
+        "removed": 7,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 7,
+          "jurisdiction": 1,
+          "opened": 7,
+          "closed": 7,
+          "demand": 0,
+          "handled": 7
+        },
+        "counts": {
+          "port.walk": 3,
+          "conflict.match": 14,
+          "law.resolve": 7,
+          "service.help": 7
+        }
+      },
+      "metrics": {
+        "queries": 236,
+        "evaluations": 1161,
+        "decisions": 131,
+        "rejected": 0,
+        "changes": 71,
+        "cancellations": 19
+      },
+      "bytes": 4007
+    },
+    {
+      "test": "pair",
+      "seed": 7,
+      "modules": [
+        "conflict",
+        "law",
+        "service",
+        "social"
+      ],
+      "hash": "e740bdd7e59c583865943be050648e0dd455edf5bb2c36bd41f09d2e8098ab69",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 40,
+        "events": 196,
+        "failures": 37,
+        "born": 17,
+        "removed": 7,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 8,
+          "jurisdiction": 1,
+          "opened": 7,
+          "closed": 7,
+          "demand": 0,
+          "handled": 7,
+          "refusals": 5
+        },
+        "counts": {
+          "port.walk": 3,
+          "conflict.match": 14,
+          "law.resolve": 7,
+          "service.help": 7,
+          "social.ask": 40
+        }
+      },
+      "metrics": {
+        "queries": 378,
+        "evaluations": 2126,
+        "decisions": 158,
+        "rejected": 0,
+        "changes": 147,
+        "cancellations": 24
+      },
+      "bytes": 6021
+    },
+    {
+      "test": "pair",
+      "seed": 8,
+      "modules": [],
+      "hash": "51a9fa7393f91a8adc26921c657cebe398aa8652d308895cc1065c4171513229",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 5,
+        "events": 91,
+        "failures": 0,
+        "born": 10,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 1
+        },
+        "counts": {
+          "port.walk": 3
+        }
+      },
+      "metrics": {
+        "queries": 0,
+        "evaluations": 9,
+        "decisions": 89,
+        "rejected": 0,
+        "changes": 1,
+        "cancellations": 1
+      },
+      "bytes": 3326
+    },
+    {
+      "test": "pair",
+      "seed": 8,
+      "modules": [
+        "conflict"
+      ],
+      "hash": "1bd7de133cf2983fa431712fe64aba853d4d0074f447ee5bc7278ce55ba6c352",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 5,
+        "events": 110,
+        "failures": 1,
+        "born": 10,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 10
+        },
+        "counts": {
+          "port.walk": 3,
+          "conflict.match": 14
+        }
+      },
+      "metrics": {
+        "queries": 85,
+        "evaluations": 699,
+        "decisions": 98,
+        "rejected": 0,
+        "changes": 39,
+        "cancellations": 1
+      },
+      "bytes": 3696
+    },
+    {
+      "test": "pair",
+      "seed": 8,
+      "modules": [
+        "conflict",
+        "law"
+      ],
+      "hash": "c7cefc54f66f53d117d115c8b3760c527a82539a1e05c1318d234fa8c94de403",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 5,
+        "events": 148,
+        "failures": 18,
+        "born": 17,
+        "removed": 7,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 10,
+          "jurisdiction": 1,
+          "opened": 7,
+          "closed": 7
+        },
+        "counts": {
+          "port.walk": 3,
+          "conflict.match": 14,
+          "law.resolve": 7
+        }
+      },
+      "metrics": {
+        "queries": 205,
+        "evaluations": 888,
+        "decisions": 115,
+        "rejected": 0,
+        "changes": 53,
+        "cancellations": 18
+      },
+      "bytes": 3808
+    },
+    {
+      "test": "pair",
+      "seed": 8,
+      "modules": [
+        "conflict",
+        "law",
+        "service"
+      ],
+      "hash": "f80e2b8344dbce637e5a5a100eab3802ea2a471bfd7ac2667965571eb30c897a",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 5,
+        "events": 165,
+        "failures": 25,
+        "born": 17,
+        "removed": 7,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 10,
+          "jurisdiction": 1,
+          "opened": 7,
+          "closed": 7,
+          "demand": 0,
+          "handled": 7
+        },
+        "counts": {
+          "port.walk": 3,
+          "conflict.match": 14,
+          "law.resolve": 7,
+          "service.help": 7
+        }
+      },
+      "metrics": {
+        "queries": 228,
+        "evaluations": 1114,
+        "decisions": 125,
+        "rejected": 0,
+        "changes": 74,
+        "cancellations": 18
+      },
+      "bytes": 3982
+    },
+    {
+      "test": "pair",
+      "seed": 8,
+      "modules": [
+        "conflict",
+        "law",
+        "service",
+        "social"
+      ],
+      "hash": "42b7c8c540745954bd8d63b3273bf4d17a1aa1b70b6808d2b3095f3d2333348c",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 40,
+        "events": 189,
+        "failures": 20,
+        "born": 17,
+        "removed": 7,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 10,
+          "jurisdiction": 1,
+          "opened": 7,
+          "closed": 7,
+          "demand": 0,
+          "handled": 7,
+          "refusals": 7
+        },
+        "counts": {
+          "port.walk": 3,
+          "conflict.match": 14,
+          "law.resolve": 7,
+          "service.help": 7,
+          "social.ask": 42
+        }
+      },
+      "metrics": {
+        "queries": 355,
+        "evaluations": 1929,
+        "decisions": 149,
+        "rejected": 0,
+        "changes": 151,
+        "cancellations": 14
+      },
+      "bytes": 6042
+    },
+    {
+      "test": "pair",
+      "seed": 9,
+      "modules": [],
+      "hash": "8243273917a7aab7f5fe2d7d6dde951c125b5b2b14fd464d44b6cdd036a43e87",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 5,
+        "events": 90,
+        "failures": 0,
+        "born": 10,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 1
+        },
+        "counts": {
+          "port.walk": 3
+        }
+      },
+      "metrics": {
+        "queries": 0,
+        "evaluations": 9,
+        "decisions": 88,
+        "rejected": 0,
+        "changes": 1,
+        "cancellations": 1
+      },
+      "bytes": 3323
+    },
+    {
+      "test": "pair",
+      "seed": 9,
+      "modules": [
+        "conflict"
+      ],
+      "hash": "3a496f7d1bfaf4629ead24244d072ffd7a1c2c59e4cf10813eee219122ae26af",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 5,
+        "events": 105,
+        "failures": 1,
+        "born": 10,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 6
+        },
+        "counts": {
+          "port.walk": 3,
+          "conflict.match": 14
+        }
+      },
+      "metrics": {
+        "queries": 83,
+        "evaluations": 690,
+        "decisions": 97,
+        "rejected": 0,
+        "changes": 35,
+        "cancellations": 1
+      },
+      "bytes": 3693
+    },
+    {
+      "test": "pair",
+      "seed": 9,
+      "modules": [
+        "conflict",
+        "law"
+      ],
+      "hash": "64fde9e2c2c67c6ba60fb700af796d419d814b14c842ac03656a372e605d69e2",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 5,
+        "events": 145,
+        "failures": 18,
+        "born": 17,
+        "removed": 7,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 6,
+          "jurisdiction": 1,
+          "opened": 7,
+          "closed": 7
+        },
+        "counts": {
+          "port.walk": 3,
+          "conflict.match": 14,
+          "law.resolve": 7
+        }
+      },
+      "metrics": {
+        "queries": 206,
+        "evaluations": 900,
+        "decisions": 116,
+        "rejected": 0,
+        "changes": 49,
+        "cancellations": 18
+      },
+      "bytes": 3780
+    },
+    {
+      "test": "pair",
+      "seed": 9,
+      "modules": [
+        "conflict",
+        "law",
+        "service"
+      ],
+      "hash": "71243b59c70d91d38c56875986f2bb4ed9f4a7a8cc0553d39fb5a749bb7a0f7f",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 5,
+        "events": 161,
+        "failures": 32,
+        "born": 17,
+        "removed": 7,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 7,
+          "jurisdiction": 1,
+          "opened": 7,
+          "closed": 7,
+          "demand": 0,
+          "handled": 7
+        },
+        "counts": {
+          "port.walk": 3,
+          "conflict.match": 14,
+          "law.resolve": 7,
+          "service.help": 7
+        }
+      },
+      "metrics": {
+        "queries": 221,
+        "evaluations": 1087,
+        "decisions": 124,
+        "rejected": 0,
+        "changes": 71,
+        "cancellations": 26
+      },
+      "bytes": 3983
+    },
+    {
+      "test": "pair",
+      "seed": 9,
+      "modules": [
+        "conflict",
+        "law",
+        "service",
+        "social"
+      ],
+      "hash": "c97e52a9795f51a5dcdc55dde6bbb9089968b9331915b60ce5525808d152094a",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 15,
+        "events": 197,
+        "failures": 39,
+        "born": 17,
+        "removed": 7,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 8,
+          "jurisdiction": 1,
+          "opened": 7,
+          "closed": 7,
+          "demand": 0,
+          "handled": 7,
+          "refusals": 31
+        },
+        "counts": {
+          "port.walk": 3,
+          "conflict.match": 14,
+          "law.resolve": 7,
+          "service.help": 7,
+          "social.ask": 41
+        }
+      },
+      "metrics": {
+        "queries": 386,
+        "evaluations": 2201,
+        "decisions": 159,
+        "rejected": 0,
+        "changes": 123,
+        "cancellations": 26
+      },
+      "bytes": 4625
+    },
+    {
+      "test": "pair",
+      "seed": 10,
+      "modules": [],
+      "hash": "8be015b60fffaa9c27b9fbeaaed8f7c965365aac4cf0cc9fae9f2da229a69ba2",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 5,
+        "events": 90,
+        "failures": 0,
+        "born": 10,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 1
+        },
+        "counts": {
+          "port.walk": 3
+        }
+      },
+      "metrics": {
+        "queries": 0,
+        "evaluations": 9,
+        "decisions": 88,
+        "rejected": 0,
+        "changes": 1,
+        "cancellations": 1
+      },
+      "bytes": 3325
+    },
+    {
+      "test": "pair",
+      "seed": 10,
+      "modules": [
+        "conflict"
+      ],
+      "hash": "809fa287296776210021e6660bf66bf36c0e1753aa20cd5c6edc266fc828ef8a",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 5,
+        "events": 107,
+        "failures": 1,
+        "born": 10,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 6
+        },
+        "counts": {
+          "port.walk": 3,
+          "conflict.match": 14
+        }
+      },
+      "metrics": {
+        "queries": 86,
+        "evaluations": 712,
+        "decisions": 99,
+        "rejected": 0,
+        "changes": 35,
+        "cancellations": 1
+      },
+      "bytes": 3696
+    },
+    {
+      "test": "pair",
+      "seed": 10,
+      "modules": [
+        "conflict",
+        "law"
+      ],
+      "hash": "ddedfce0844fe34abad01b9a8ab5430a05bbe8aecef216c676571f1c78fe3bbc",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 5,
+        "events": 144,
+        "failures": 22,
+        "born": 17,
+        "removed": 7,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 6,
+          "jurisdiction": 1,
+          "opened": 7,
+          "closed": 7
+        },
+        "counts": {
+          "port.walk": 3,
+          "conflict.match": 14,
+          "law.resolve": 7
+        }
+      },
+      "metrics": {
+        "queries": 205,
+        "evaluations": 917,
+        "decisions": 115,
+        "rejected": 0,
+        "changes": 49,
+        "cancellations": 22
+      },
+      "bytes": 3803
+    },
+    {
+      "test": "pair",
+      "seed": 10,
+      "modules": [
+        "conflict",
+        "law",
+        "service"
+      ],
+      "hash": "5d7d3a7e2b6335a41ed609edc295573fa85082f472aa9fd4feda0b33179030b2",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 5,
+        "events": 161,
+        "failures": 28,
+        "born": 17,
+        "removed": 7,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 6,
+          "jurisdiction": 1,
+          "opened": 7,
+          "closed": 7,
+          "demand": 0,
+          "handled": 7
+        },
+        "counts": {
+          "port.walk": 3,
+          "conflict.match": 14,
+          "law.resolve": 7,
+          "service.help": 7
+        }
+      },
+      "metrics": {
+        "queries": 228,
+        "evaluations": 1118,
+        "decisions": 125,
+        "rejected": 0,
+        "changes": 70,
+        "cancellations": 21
+      },
+      "bytes": 3943
+    },
+    {
+      "test": "pair",
+      "seed": 10,
+      "modules": [
+        "conflict",
+        "law",
+        "service",
+        "social"
+      ],
+      "hash": "fced9cd4b6d50ce89b00059fd43809fbb2c3e52bef849b455fcab81febf31b2d",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 38,
+        "events": 187,
+        "failures": 22,
+        "born": 17,
+        "removed": 7,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 6,
+          "jurisdiction": 1,
+          "opened": 7,
+          "closed": 7,
+          "demand": 0,
+          "handled": 7,
+          "refusals": 11
+        },
+        "counts": {
+          "port.walk": 3,
+          "conflict.match": 14,
+          "law.resolve": 7,
+          "service.help": 7,
+          "social.ask": 44
+        }
+      },
+      "metrics": {
+        "queries": 365,
+        "evaluations": 1993,
+        "decisions": 151,
+        "rejected": 0,
+        "changes": 147,
+        "cancellations": 15
+      },
+      "bytes": 5904
+    },
+    {
+      "test": "pair",
+      "seed": 11,
+      "modules": [],
+      "hash": "ea88409b7076a2f791380d7a7c8ea4be6996085300f7b83813f64e7656dfff3f",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 5,
+        "events": 91,
+        "failures": 0,
+        "born": 10,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 1
+        },
+        "counts": {
+          "port.walk": 3
+        }
+      },
+      "metrics": {
+        "queries": 0,
+        "evaluations": 9,
+        "decisions": 89,
+        "rejected": 0,
+        "changes": 1,
+        "cancellations": 1
+      },
+      "bytes": 3326
+    },
+    {
+      "test": "pair",
+      "seed": 11,
+      "modules": [
+        "conflict"
+      ],
+      "hash": "a9d9fd5d2cb2abe593f43a33dd22e3bbd4142b8e290dd9e691d2b0005257645e",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 5,
+        "events": 107,
+        "failures": 1,
+        "born": 10,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 6
+        },
+        "counts": {
+          "port.walk": 3,
+          "conflict.match": 14
+        }
+      },
+      "metrics": {
+        "queries": 85,
+        "evaluations": 726,
+        "decisions": 99,
+        "rejected": 0,
+        "changes": 35,
+        "cancellations": 1
+      },
+      "bytes": 3700
+    },
+    {
+      "test": "pair",
+      "seed": 11,
+      "modules": [
+        "conflict",
+        "law"
+      ],
+      "hash": "e53cf190fb07bee9cff458cf82afc27d256eecc952cac42727dcb7da4bf79bd8",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 5,
+        "events": 146,
+        "failures": 23,
+        "born": 17,
+        "removed": 7,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 6,
+          "jurisdiction": 1,
+          "opened": 7,
+          "closed": 7
+        },
+        "counts": {
+          "port.walk": 3,
+          "conflict.match": 14,
+          "law.resolve": 7
+        }
+      },
+      "metrics": {
+        "queries": 208,
+        "evaluations": 949,
+        "decisions": 117,
+        "rejected": 0,
+        "changes": 49,
+        "cancellations": 23
+      },
+      "bytes": 3809
+    },
+    {
+      "test": "pair",
+      "seed": 11,
+      "modules": [
+        "conflict",
+        "law",
+        "service"
+      ],
+      "hash": "34dcb293f0be40e888a936665c2bef553e1c4566ddbffbe466472e138ff3dfe0",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 5,
+        "events": 164,
+        "failures": 35,
+        "born": 17,
+        "removed": 7,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 6,
+          "jurisdiction": 1,
+          "opened": 7,
+          "closed": 7,
+          "demand": 0,
+          "handled": 7
+        },
+        "counts": {
+          "port.walk": 3,
+          "conflict.match": 14,
+          "law.resolve": 7,
+          "service.help": 7
+        }
+      },
+      "metrics": {
+        "queries": 229,
+        "evaluations": 1159,
+        "decisions": 128,
+        "rejected": 0,
+        "changes": 70,
+        "cancellations": 23
+      },
+      "bytes": 3970
+    },
+    {
+      "test": "pair",
+      "seed": 11,
+      "modules": [
+        "conflict",
+        "law",
+        "service",
+        "social"
+      ],
+      "hash": "237eaf17601c09a0d4403f872cff3397b6e37f83768b0860d58522903d9913da",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 16,
+        "events": 194,
+        "failures": 30,
+        "born": 17,
+        "removed": 7,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 6,
+          "jurisdiction": 1,
+          "opened": 7,
+          "closed": 7,
+          "demand": 0,
+          "handled": 7,
+          "refusals": 33
+        },
+        "counts": {
+          "port.walk": 3,
+          "conflict.match": 14,
+          "law.resolve": 7,
+          "service.help": 7,
+          "social.ask": 44
+        }
+      },
+      "metrics": {
+        "queries": 371,
+        "evaluations": 2083,
+        "decisions": 158,
+        "rejected": 0,
+        "changes": 125,
+        "cancellations": 17
+      },
+      "bytes": 4691
+    },
+    {
+      "test": "pair",
+      "seed": 12,
+      "modules": [],
+      "hash": "a441959546a0a27a6e0102f3463f789090173a9bdba6f8f855d673fc19eebcfb",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 8,
+        "events": 87,
+        "failures": 0,
+        "born": 10,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 1
+        },
+        "counts": {
+          "port.walk": 0
+        }
+      },
+      "metrics": {
+        "queries": 0,
+        "evaluations": 0,
+        "decisions": 85,
+        "rejected": 0,
+        "changes": 1,
+        "cancellations": 1
+      },
+      "bytes": 3463
+    },
+    {
+      "test": "pair",
+      "seed": 12,
+      "modules": [
+        "conflict"
+      ],
+      "hash": "79b62579486b5fc5a8a7dd46bfe06ef82003696ff7f90e7c5ea6144ca1a4767b",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 8,
+        "events": 103,
+        "failures": 1,
+        "born": 10,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 7
+        },
+        "counts": {
+          "port.walk": 0,
+          "conflict.match": 14
+        }
+      },
+      "metrics": {
+        "queries": 82,
+        "evaluations": 728,
+        "decisions": 94,
+        "rejected": 0,
+        "changes": 36,
+        "cancellations": 1
+      },
+      "bytes": 3868
+    },
+    {
+      "test": "pair",
+      "seed": 12,
+      "modules": [
+        "conflict",
+        "law"
+      ],
+      "hash": "f610136139ca1d477313debeda1f88486ea2e62ab988e6be0396cc12c928ba71",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 8,
+        "events": 147,
+        "failures": 26,
+        "born": 17,
+        "removed": 7,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 7,
+          "jurisdiction": 1,
+          "opened": 7,
+          "closed": 7
+        },
+        "counts": {
+          "port.walk": 0,
+          "conflict.match": 14,
+          "law.resolve": 7
+        }
+      },
+      "metrics": {
+        "queries": 207,
+        "evaluations": 960,
+        "decisions": 117,
+        "rejected": 0,
+        "changes": 50,
+        "cancellations": 24
+      },
+      "bytes": 4024
+    },
+    {
+      "test": "pair",
+      "seed": 12,
+      "modules": [
+        "conflict",
+        "law",
+        "service"
+      ],
+      "hash": "3656eb8c6c192b9928ab1176b95ba8961d19a8bc5087b80bbca22d41f3262a77",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 8,
+        "events": 167,
+        "failures": 45,
+        "born": 17,
+        "removed": 7,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 7,
+          "jurisdiction": 1,
+          "opened": 7,
+          "closed": 7,
+          "demand": 0,
+          "handled": 7
+        },
+        "counts": {
+          "port.walk": 0,
+          "conflict.match": 14,
+          "law.resolve": 7,
+          "service.help": 7
+        }
+      },
+      "metrics": {
+        "queries": 231,
+        "evaluations": 1208,
+        "decisions": 130,
+        "rejected": 0,
+        "changes": 71,
+        "cancellations": 26
+      },
+      "bytes": 4162
+    },
+    {
+      "test": "pair",
+      "seed": 12,
+      "modules": [
+        "conflict",
+        "law",
+        "service",
+        "social"
+      ],
+      "hash": "710b5e6bc5e95e8e52c37735b11156261c0f80fd5afee8c4d26b02a6858421aa",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 31,
+        "events": 187,
+        "failures": 29,
+        "born": 17,
+        "removed": 7,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 7,
+          "jurisdiction": 1,
+          "opened": 7,
+          "closed": 7,
+          "demand": 0,
+          "handled": 7,
+          "refusals": 20
+        },
+        "counts": {
+          "port.walk": 0,
+          "conflict.match": 14,
+          "law.resolve": 7,
+          "service.help": 7,
+          "social.ask": 43
+        }
+      },
+      "metrics": {
+        "queries": 356,
+        "evaluations": 2158,
+        "decisions": 150,
+        "rejected": 0,
+        "changes": 137,
+        "cancellations": 18
+      },
+      "bytes": 5563
+    },
+    {
+      "test": "pair",
+      "seed": 13,
+      "modules": [],
+      "hash": "5f729a81a7d4b51f8d7185d46aa80b2ad83cc8e32c5100cb07b7a2caf0d83337",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 5,
+        "events": 90,
+        "failures": 0,
+        "born": 10,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 1
+        },
+        "counts": {
+          "port.walk": 3
+        }
+      },
+      "metrics": {
+        "queries": 0,
+        "evaluations": 9,
+        "decisions": 88,
+        "rejected": 0,
+        "changes": 1,
+        "cancellations": 1
+      },
+      "bytes": 3324
+    },
+    {
+      "test": "pair",
+      "seed": 13,
+      "modules": [
+        "conflict"
+      ],
+      "hash": "e3f46dcb8585965fbbcadbb58b5f6891966a03ed03dc4bd8693d0db60bac286c",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 5,
+        "events": 106,
+        "failures": 1,
+        "born": 10,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 6
+        },
+        "counts": {
+          "port.walk": 3,
+          "conflict.match": 14
+        }
+      },
+      "metrics": {
+        "queries": 83,
+        "evaluations": 682,
+        "decisions": 98,
+        "rejected": 0,
+        "changes": 35,
+        "cancellations": 1
+      },
+      "bytes": 3695
+    },
+    {
+      "test": "pair",
+      "seed": 13,
+      "modules": [
+        "conflict",
+        "law"
+      ],
+      "hash": "2308004c3e4d0a20abc3f0ef342c4c0ec6bfc7e672ad2a7bdf12b9e405b3f969",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 5,
+        "events": 150,
+        "failures": 28,
+        "born": 17,
+        "removed": 7,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 6,
+          "jurisdiction": 1,
+          "opened": 7,
+          "closed": 7
+        },
+        "counts": {
+          "port.walk": 3,
+          "conflict.match": 14,
+          "law.resolve": 7
+        }
+      },
+      "metrics": {
+        "queries": 213,
+        "evaluations": 953,
+        "decisions": 121,
+        "rejected": 0,
+        "changes": 49,
+        "cancellations": 28
+      },
+      "bytes": 3799
+    },
+    {
+      "test": "pair",
+      "seed": 13,
+      "modules": [
+        "conflict",
+        "law",
+        "service"
+      ],
+      "hash": "65899955de03789507bc7aa6af759531d51f7a41d980431ff3bb08ede1f11412",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 5,
+        "events": 165,
+        "failures": 32,
+        "born": 17,
+        "removed": 7,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 6,
+          "jurisdiction": 1,
+          "opened": 7,
+          "closed": 7,
+          "demand": 0,
+          "handled": 7
+        },
+        "counts": {
+          "port.walk": 3,
+          "conflict.match": 14,
+          "law.resolve": 7,
+          "service.help": 7
+        }
+      },
+      "metrics": {
+        "queries": 232,
+        "evaluations": 1111,
+        "decisions": 129,
+        "rejected": 0,
+        "changes": 70,
+        "cancellations": 21
+      },
+      "bytes": 3927
+    },
+    {
+      "test": "pair",
+      "seed": 13,
+      "modules": [
+        "conflict",
+        "law",
+        "service",
+        "social"
+      ],
+      "hash": "367d521e8ac31c2ed37e029057df021a44f78c74bff6fb4f7f9f50a1d5fe48d1",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 28,
+        "events": 192,
+        "failures": 29,
+        "born": 17,
+        "removed": 7,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 6,
+          "jurisdiction": 1,
+          "opened": 7,
+          "closed": 7,
+          "demand": 0,
+          "handled": 7,
+          "refusals": 20
+        },
+        "counts": {
+          "port.walk": 3,
+          "conflict.match": 14,
+          "law.resolve": 7,
+          "service.help": 7,
+          "social.ask": 43
+        }
+      },
+      "metrics": {
+        "queries": 366,
+        "evaluations": 2000,
+        "decisions": 156,
+        "rejected": 0,
+        "changes": 136,
+        "cancellations": 19
+      },
+      "bytes": 5358
+    },
+    {
+      "test": "pair",
+      "seed": 14,
+      "modules": [],
+      "hash": "e7718a20d0b8127b46acf342873cf6ee5137768483d31b952352d8a0ceee46ed",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 6,
+        "events": 90,
+        "failures": 0,
+        "born": 10,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 1
+        },
+        "counts": {
+          "port.walk": 2
+        }
+      },
+      "metrics": {
+        "queries": 0,
+        "evaluations": 6,
+        "decisions": 88,
+        "rejected": 0,
+        "changes": 1,
+        "cancellations": 1
+      },
+      "bytes": 3371
+    },
+    {
+      "test": "pair",
+      "seed": 14,
+      "modules": [
+        "conflict"
+      ],
+      "hash": "8fd1bb1b175ede5bc9068262d1d1793d414aeb00122b5d6336a7898e7a6e5f6c",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 6,
+        "events": 107,
+        "failures": 0,
+        "born": 10,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 6
+        },
+        "counts": {
+          "port.walk": 2,
+          "conflict.match": 14
+        }
+      },
+      "metrics": {
+        "queries": 87,
+        "evaluations": 741,
+        "decisions": 99,
+        "rejected": 0,
+        "changes": 35,
+        "cancellations": 1
+      },
+      "bytes": 3737
+    },
+    {
+      "test": "pair",
+      "seed": 14,
+      "modules": [
+        "conflict",
+        "law"
+      ],
+      "hash": "adc7023cd4fb048985ea47be622df1b340d798518a3fd609a683066b163b8adf",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 6,
+        "events": 144,
+        "failures": 21,
+        "born": 17,
+        "removed": 7,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 6,
+          "jurisdiction": 1,
+          "opened": 7,
+          "closed": 7
+        },
+        "counts": {
+          "port.walk": 2,
+          "conflict.match": 14,
+          "law.resolve": 7
+        }
+      },
+      "metrics": {
+        "queries": 206,
+        "evaluations": 936,
+        "decisions": 115,
+        "rejected": 0,
+        "changes": 49,
+        "cancellations": 22
+      },
+      "bytes": 3846
+    },
+    {
+      "test": "pair",
+      "seed": 14,
+      "modules": [
+        "conflict",
+        "law",
+        "service"
+      ],
+      "hash": "2027d6206e0a4630c0dde58e9e8b7c0d5065079fe4a34c5c48553ad23808f2a5",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 6,
+        "events": 160,
+        "failures": 27,
+        "born": 17,
+        "removed": 7,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 6,
+          "jurisdiction": 1,
+          "opened": 7,
+          "closed": 7,
+          "demand": 0,
+          "handled": 7
+        },
+        "counts": {
+          "port.walk": 2,
+          "conflict.match": 14,
+          "law.resolve": 7,
+          "service.help": 7
+        }
+      },
+      "metrics": {
+        "queries": 224,
+        "evaluations": 1142,
+        "decisions": 124,
+        "rejected": 0,
+        "changes": 70,
+        "cancellations": 20
+      },
+      "bytes": 4027
+    },
+    {
+      "test": "pair",
+      "seed": 14,
+      "modules": [
+        "conflict",
+        "law",
+        "service",
+        "social"
+      ],
+      "hash": "cd816a91db38b23151e2c3606eba72dfb9f42791a61bc84a0ee85a3f6803ee7d",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 16,
+        "events": 193,
+        "failures": 33,
+        "born": 17,
+        "removed": 7,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 6,
+          "jurisdiction": 1,
+          "opened": 7,
+          "closed": 7,
+          "demand": 0,
+          "handled": 7,
+          "refusals": 29
+        },
+        "counts": {
+          "port.walk": 2,
+          "conflict.match": 14,
+          "law.resolve": 7,
+          "service.help": 7,
+          "social.ask": 39
+        }
+      },
+      "metrics": {
+        "queries": 387,
+        "evaluations": 2323,
+        "decisions": 157,
+        "rejected": 0,
+        "changes": 119,
+        "cancellations": 25
+      },
+      "bytes": 4743
+    },
+    {
+      "test": "pair",
+      "seed": 15,
+      "modules": [],
+      "hash": "e9cf0c844e2166286c79ccde495f4e4a68eb38d0c8bca3364b6eca009cc2792b",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 7,
+        "events": 88,
+        "failures": 0,
+        "born": 10,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 1
+        },
+        "counts": {
+          "port.walk": 1
+        }
+      },
+      "metrics": {
+        "queries": 0,
+        "evaluations": 3,
+        "decisions": 86,
+        "rejected": 0,
+        "changes": 1,
+        "cancellations": 1
+      },
+      "bytes": 3416
+    },
+    {
+      "test": "pair",
+      "seed": 15,
+      "modules": [
+        "conflict"
+      ],
+      "hash": "d5e8d0034fdd20626f0745861b7e8bc1d0cb3267b7d28de88a6cc9ff3ea3e210",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 7,
+        "events": 108,
+        "failures": 0,
+        "born": 10,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 8
+        },
+        "counts": {
+          "port.walk": 1,
+          "conflict.match": 14
+        }
+      },
+      "metrics": {
+        "queries": 87,
+        "evaluations": 752,
+        "decisions": 98,
+        "rejected": 0,
+        "changes": 37,
+        "cancellations": 1
+      },
+      "bytes": 3796
+    },
+    {
+      "test": "pair",
+      "seed": 15,
+      "modules": [
+        "conflict",
+        "law"
+      ],
+      "hash": "97509e6fbebe05453a9d1b47f2b1cc78ce1a8f5b7abd6c59daa0b25a72b74992",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 7,
+        "events": 147,
+        "failures": 20,
+        "born": 17,
+        "removed": 7,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 9,
+          "jurisdiction": 1,
+          "opened": 7,
+          "closed": 7
+        },
+        "counts": {
+          "port.walk": 1,
+          "conflict.match": 14,
+          "law.resolve": 7
+        }
+      },
+      "metrics": {
+        "queries": 205,
+        "evaluations": 940,
+        "decisions": 115,
+        "rejected": 0,
+        "changes": 52,
+        "cancellations": 20
+      },
+      "bytes": 3908
+    },
+    {
+      "test": "pair",
+      "seed": 15,
+      "modules": [
+        "conflict",
+        "law",
+        "service"
+      ],
+      "hash": "895cb9963007a156fe6ee45869c9b85b240888da8a0ce8d87e9c57eb568bd698",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 7,
+        "events": 165,
+        "failures": 29,
+        "born": 17,
+        "removed": 7,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 8,
+          "jurisdiction": 1,
+          "opened": 7,
+          "closed": 7,
+          "demand": 0,
+          "handled": 7
+        },
+        "counts": {
+          "port.walk": 1,
+          "conflict.match": 14,
+          "law.resolve": 7,
+          "service.help": 7
+        }
+      },
+      "metrics": {
+        "queries": 232,
+        "evaluations": 1180,
+        "decisions": 127,
+        "rejected": 0,
+        "changes": 72,
+        "cancellations": 22
+      },
+      "bytes": 4040
+    },
+    {
+      "test": "pair",
+      "seed": 15,
+      "modules": [
+        "conflict",
+        "law",
+        "service",
+        "social"
+      ],
+      "hash": "98c83b037f85788bdb4d150615cb541c6269531430e9a5e4bf0e7bed7d9c9f7c",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 23,
+        "events": 195,
+        "failures": 32,
+        "born": 17,
+        "removed": 7,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 8,
+          "jurisdiction": 1,
+          "opened": 7,
+          "closed": 7,
+          "demand": 0,
+          "handled": 7,
+          "refusals": 27
+        },
+        "counts": {
+          "port.walk": 1,
+          "conflict.match": 14,
+          "law.resolve": 7,
+          "service.help": 7,
+          "social.ask": 43
+        }
+      },
+      "metrics": {
+        "queries": 387,
+        "evaluations": 2304,
+        "decisions": 157,
+        "rejected": 0,
+        "changes": 131,
+        "cancellations": 21
+      },
+      "bytes": 5067
+    },
+    {
+      "test": "pair",
+      "seed": 16,
+      "modules": [],
+      "hash": "7bd25f188c92cde8c66de8563d76afe45fb2753bce3f2986547d4bb2f626c954",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 7,
+        "events": 93,
+        "failures": 0,
+        "born": 10,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 1
+        },
+        "counts": {
+          "port.walk": 1
+        }
+      },
+      "metrics": {
+        "queries": 0,
+        "evaluations": 3,
+        "decisions": 91,
+        "rejected": 0,
+        "changes": 1,
+        "cancellations": 1
+      },
+      "bytes": 3421
+    },
+    {
+      "test": "pair",
+      "seed": 16,
+      "modules": [
+        "conflict"
+      ],
+      "hash": "f64e2f3e067bffb495012380f03f5a5c48ab59decdffae4d8538fe0105e7e158",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 7,
+        "events": 110,
+        "failures": 0,
+        "born": 10,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 8
+        },
+        "counts": {
+          "port.walk": 1,
+          "conflict.match": 14
+        }
+      },
+      "metrics": {
+        "queries": 88,
+        "evaluations": 763,
+        "decisions": 100,
+        "rejected": 0,
+        "changes": 37,
+        "cancellations": 1
+      },
+      "bytes": 3797
+    },
+    {
+      "test": "pair",
+      "seed": 16,
+      "modules": [
+        "conflict",
+        "law"
+      ],
+      "hash": "1a6d9a0a7d9c063d2a60b00afbc1b8d8cd6867fb6aad84c6d34b99ee68144874",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 7,
+        "events": 151,
+        "failures": 23,
+        "born": 17,
+        "removed": 7,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 8,
+          "jurisdiction": 1,
+          "opened": 7,
+          "closed": 7
+        },
+        "counts": {
+          "port.walk": 1,
+          "conflict.match": 14,
+          "law.resolve": 7
+        }
+      },
+      "metrics": {
+        "queries": 216,
+        "evaluations": 1016,
+        "decisions": 120,
+        "rejected": 0,
+        "changes": 51,
+        "cancellations": 24
+      },
+      "bytes": 3904
+    },
+    {
+      "test": "pair",
+      "seed": 16,
+      "modules": [
+        "conflict",
+        "law",
+        "service"
+      ],
+      "hash": "912ece2646722f7ed6f812377b939869de03d461670ac92f2ddd029523c944c1",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 7,
+        "events": 167,
+        "failures": 30,
+        "born": 17,
+        "removed": 7,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 9,
+          "jurisdiction": 1,
+          "opened": 7,
+          "closed": 7,
+          "demand": 0,
+          "handled": 7
+        },
+        "counts": {
+          "port.walk": 1,
+          "conflict.match": 14,
+          "law.resolve": 7,
+          "service.help": 7
+        }
+      },
+      "metrics": {
+        "queries": 231,
+        "evaluations": 1203,
+        "decisions": 128,
+        "rejected": 0,
+        "changes": 73,
+        "cancellations": 22
+      },
+      "bytes": 4085
+    },
+    {
+      "test": "pair",
+      "seed": 16,
+      "modules": [
+        "conflict",
+        "law",
+        "service",
+        "social"
+      ],
+      "hash": "1a47d42da88e6883b0c4bf1d676438a40c4805eaaa61b7d277e26c88ff6c281e",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 26,
+        "events": 198,
+        "failures": 31,
+        "born": 17,
+        "removed": 7,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 8,
+          "jurisdiction": 1,
+          "opened": 7,
+          "closed": 7,
+          "demand": 0,
+          "handled": 7,
+          "refusals": 27
+        },
+        "counts": {
+          "port.walk": 1,
+          "conflict.match": 14,
+          "law.resolve": 7,
+          "service.help": 7,
+          "social.ask": 46
+        }
+      },
+      "metrics": {
+        "queries": 384,
+        "evaluations": 2329,
+        "decisions": 160,
+        "rejected": 0,
+        "changes": 137,
+        "cancellations": 21
+      },
+      "bytes": 5240
+    },
+    {
+      "test": "pair",
+      "seed": 17,
+      "modules": [],
+      "hash": "33d5b16bf574d4d9baf91edc5304d4c798e81a927a395211f1a44a35304ad55a",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 6,
+        "events": 92,
+        "failures": 0,
+        "born": 10,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 1
+        },
+        "counts": {
+          "port.walk": 2
+        }
+      },
+      "metrics": {
+        "queries": 0,
+        "evaluations": 6,
+        "decisions": 90,
+        "rejected": 0,
+        "changes": 1,
+        "cancellations": 1
+      },
+      "bytes": 3373
+    },
+    {
+      "test": "pair",
+      "seed": 17,
+      "modules": [
+        "conflict"
+      ],
+      "hash": "fd25a96da9b9c2ae2d7a683ac1f9f3db2bdf67fb73bd69fb9e763dad2f721a65",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 6,
+        "events": 111,
+        "failures": 2,
+        "born": 10,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 8
+        },
+        "counts": {
+          "port.walk": 2,
+          "conflict.match": 14
+        }
+      },
+      "metrics": {
+        "queries": 87,
+        "evaluations": 730,
+        "decisions": 101,
+        "rejected": 0,
+        "changes": 37,
+        "cancellations": 1
+      },
+      "bytes": 3774
+    },
+    {
+      "test": "pair",
+      "seed": 17,
+      "modules": [
+        "conflict",
+        "law"
+      ],
+      "hash": "8ebd94f3c62069a7d53939ccdc8e0b50ce4b09331df0bab00760958d03664a59",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 6,
+        "events": 145,
+        "failures": 17,
+        "born": 17,
+        "removed": 7,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 8,
+          "jurisdiction": 1,
+          "opened": 7,
+          "closed": 7
+        },
+        "counts": {
+          "port.walk": 2,
+          "conflict.match": 14,
+          "law.resolve": 7
+        }
+      },
+      "metrics": {
+        "queries": 202,
+        "evaluations": 891,
+        "decisions": 114,
+        "rejected": 0,
+        "changes": 51,
+        "cancellations": 16
+      },
+      "bytes": 3878
+    },
+    {
+      "test": "pair",
+      "seed": 17,
+      "modules": [
+        "conflict",
+        "law",
+        "service"
+      ],
+      "hash": "17905ccce3c185e40ae9e3a0b8268a42476e7a05da716ae4b060be5a0c07c9b4",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 6,
+        "events": 164,
+        "failures": 23,
+        "born": 17,
+        "removed": 7,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 8,
+          "jurisdiction": 1,
+          "opened": 7,
+          "closed": 7,
+          "demand": 0,
+          "handled": 7
+        },
+        "counts": {
+          "port.walk": 2,
+          "conflict.match": 14,
+          "law.resolve": 7,
+          "service.help": 7
+        }
+      },
+      "metrics": {
+        "queries": 224,
+        "evaluations": 1118,
+        "decisions": 126,
+        "rejected": 0,
+        "changes": 72,
+        "cancellations": 20
+      },
+      "bytes": 3965
+    },
+    {
+      "test": "pair",
+      "seed": 17,
+      "modules": [
+        "conflict",
+        "law",
+        "service",
+        "social"
+      ],
+      "hash": "9d5532a7c4b8e0da8c8e142c4654a45a0462667e902067e7842ff5611618e52f",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 26,
+        "events": 191,
+        "failures": 24,
+        "born": 17,
+        "removed": 7,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 8,
+          "jurisdiction": 1,
+          "opened": 7,
+          "closed": 7,
+          "demand": 0,
+          "handled": 7,
+          "refusals": 26
+        },
+        "counts": {
+          "port.walk": 2,
+          "conflict.match": 14,
+          "law.resolve": 7,
+          "service.help": 7,
+          "social.ask": 46
+        }
+      },
+      "metrics": {
+        "queries": 365,
+        "evaluations": 2020,
+        "decisions": 153,
+        "rejected": 0,
+        "changes": 138,
+        "cancellations": 15
+      },
+      "bytes": 5235
+    },
+    {
+      "test": "pair",
+      "seed": 18,
+      "modules": [],
+      "hash": "f18ab6dff350c5431fc03cafb43100f62db46cd1dbbdb715b7d5d160c8d25ed5",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 6,
+        "events": 93,
+        "failures": 0,
+        "born": 10,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 1
+        },
+        "counts": {
+          "port.walk": 2
+        }
+      },
+      "metrics": {
+        "queries": 0,
+        "evaluations": 6,
+        "decisions": 91,
+        "rejected": 0,
+        "changes": 1,
+        "cancellations": 1
+      },
+      "bytes": 3375
+    },
+    {
+      "test": "pair",
+      "seed": 18,
+      "modules": [
+        "conflict"
+      ],
+      "hash": "d0076aa2820eaf752fbf3602b95ef048cb63e29bfa4302fd0b2cda89f11f9ead",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 6,
+        "events": 107,
+        "failures": 0,
+        "born": 10,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 6
+        },
+        "counts": {
+          "port.walk": 2,
+          "conflict.match": 14
+        }
+      },
+      "metrics": {
+        "queries": 87,
+        "evaluations": 722,
+        "decisions": 99,
+        "rejected": 0,
+        "changes": 35,
+        "cancellations": 1
+      },
+      "bytes": 3732
+    },
+    {
+      "test": "pair",
+      "seed": 18,
+      "modules": [
+        "conflict",
+        "law"
+      ],
+      "hash": "db84eae79a325f1f5a7cb7763b0bf514859f124dda6ec4b6af6072c9c1222983",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 6,
+        "events": 150,
+        "failures": 26,
+        "born": 17,
+        "removed": 7,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 6,
+          "jurisdiction": 1,
+          "opened": 7,
+          "closed": 7
+        },
+        "counts": {
+          "port.walk": 2,
+          "conflict.match": 14,
+          "law.resolve": 7
+        }
+      },
+      "metrics": {
+        "queries": 218,
+        "evaluations": 1012,
+        "decisions": 121,
+        "rejected": 0,
+        "changes": 49,
+        "cancellations": 27
+      },
+      "bytes": 3825
+    },
+    {
+      "test": "pair",
+      "seed": 18,
+      "modules": [
+        "conflict",
+        "law",
+        "service"
+      ],
+      "hash": "b1bbb8d99b4f40c5426af868b1b015d7f9e43af3d5ddaa97885c119e0fc5c6e8",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 6,
+        "events": 170,
+        "failures": 36,
+        "born": 17,
+        "removed": 7,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 6,
+          "jurisdiction": 1,
+          "opened": 7,
+          "closed": 7,
+          "demand": 0,
+          "handled": 7
+        },
+        "counts": {
+          "port.walk": 2,
+          "conflict.match": 14,
+          "law.resolve": 7,
+          "service.help": 7
+        }
+      },
+      "metrics": {
+        "queries": 244,
+        "evaluations": 1270,
+        "decisions": 134,
+        "rejected": 0,
+        "changes": 70,
+        "cancellations": 30
+      },
+      "bytes": 3998
+    },
+    {
+      "test": "pair",
+      "seed": 18,
+      "modules": [
+        "conflict",
+        "law",
+        "service",
+        "social"
+      ],
+      "hash": "3a8c0f46ed75b6f0796361bd0c9b4b83c0b686d6f783d4159aa193045a64dcef",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 35,
+        "events": 196,
+        "failures": 28,
+        "born": 17,
+        "removed": 7,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 6,
+          "jurisdiction": 1,
+          "opened": 7,
+          "closed": 7,
+          "demand": 0,
+          "handled": 7,
+          "refusals": 16
+        },
+        "counts": {
+          "port.walk": 2,
+          "conflict.match": 14,
+          "law.resolve": 7,
+          "service.help": 7,
+          "social.ask": 45
+        }
+      },
+      "metrics": {
+        "queries": 391,
+        "evaluations": 2201,
+        "decisions": 160,
+        "rejected": 0,
+        "changes": 144,
+        "cancellations": 18
+      },
+      "bytes": 5758
+    },
+    {
+      "test": "pair",
+      "seed": 19,
+      "modules": [],
+      "hash": "9b5bf7e2e90d5bdde1b0576fd6946b27a1deac3c96a696b9002e64fd72449ff0",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 7,
+        "events": 89,
+        "failures": 0,
+        "born": 10,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 1
+        },
+        "counts": {
+          "port.walk": 1
+        }
+      },
+      "metrics": {
+        "queries": 0,
+        "evaluations": 3,
+        "decisions": 87,
+        "rejected": 0,
+        "changes": 1,
+        "cancellations": 1
+      },
+      "bytes": 3416
+    },
+    {
+      "test": "pair",
+      "seed": 19,
+      "modules": [
+        "conflict"
+      ],
+      "hash": "b704ac2effdfddaed5d7b33531efe35a409ef8a89545ddcb49a067b44b4319fb",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 7,
+        "events": 109,
+        "failures": 1,
+        "born": 10,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 9
+        },
+        "counts": {
+          "port.walk": 1,
+          "conflict.match": 14
+        }
+      },
+      "metrics": {
+        "queries": 85,
+        "evaluations": 738,
+        "decisions": 98,
+        "rejected": 0,
+        "changes": 38,
+        "cancellations": 1
+      },
+      "bytes": 3815
+    },
+    {
+      "test": "pair",
+      "seed": 19,
+      "modules": [
+        "conflict",
+        "law"
+      ],
+      "hash": "106eb9f9becdc0888f62deff3c55544d6bd1a78f2c36178f253324c90951fee6",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 7,
+        "events": 146,
+        "failures": 17,
+        "born": 17,
+        "removed": 7,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 9,
+          "jurisdiction": 1,
+          "opened": 7,
+          "closed": 7
+        },
+        "counts": {
+          "port.walk": 1,
+          "conflict.match": 14,
+          "law.resolve": 7
+        }
+      },
+      "metrics": {
+        "queries": 203,
+        "evaluations": 927,
+        "decisions": 114,
+        "rejected": 0,
+        "changes": 52,
+        "cancellations": 17
+      },
+      "bytes": 3919
+    },
+    {
+      "test": "pair",
+      "seed": 19,
+      "modules": [
+        "conflict",
+        "law",
+        "service"
+      ],
+      "hash": "522d897abe98e584e238240f12f1a2d2112ac2ef001d3ddad62e5d05f662112c",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 7,
+        "events": 164,
+        "failures": 30,
+        "born": 17,
+        "removed": 7,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 10,
+          "jurisdiction": 1,
+          "opened": 7,
+          "closed": 7,
+          "demand": 0,
+          "handled": 7
+        },
+        "counts": {
+          "port.walk": 1,
+          "conflict.match": 14,
+          "law.resolve": 7,
+          "service.help": 7
+        }
+      },
+      "metrics": {
+        "queries": 222,
+        "evaluations": 1110,
+        "decisions": 124,
+        "rejected": 0,
+        "changes": 74,
+        "cancellations": 20
+      },
+      "bytes": 4103
+    },
+    {
+      "test": "pair",
+      "seed": 19,
+      "modules": [
+        "conflict",
+        "law",
+        "service",
+        "social"
+      ],
+      "hash": "aa7a606774ec31bdb4885469b4ee6745f02b29f0ae4b058000625783137971fe",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 37,
+        "events": 200,
+        "failures": 36,
+        "born": 17,
+        "removed": 7,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 10,
+          "jurisdiction": 1,
+          "opened": 7,
+          "closed": 7,
+          "demand": 0,
+          "handled": 7,
+          "refusals": 13
+        },
+        "counts": {
+          "port.walk": 1,
+          "conflict.match": 14,
+          "law.resolve": 7,
+          "service.help": 7,
+          "social.ask": 43
+        }
+      },
+      "metrics": {
+        "queries": 383,
+        "evaluations": 2243,
+        "decisions": 160,
+        "rejected": 0,
+        "changes": 147,
+        "cancellations": 22
+      },
+      "bytes": 5907
+    },
+    {
+      "test": "pair",
+      "seed": 20,
+      "modules": [],
+      "hash": "9f38c2b69f6cfacf512ed6d39d63416e47ed420801a296c0dec2b93ebaf8ead7",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 5,
+        "events": 89,
+        "failures": 0,
+        "born": 10,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 1
+        },
+        "counts": {
+          "port.walk": 3
+        }
+      },
+      "metrics": {
+        "queries": 0,
+        "evaluations": 9,
+        "decisions": 87,
+        "rejected": 0,
+        "changes": 1,
+        "cancellations": 1
+      },
+      "bytes": 3325
+    },
+    {
+      "test": "pair",
+      "seed": 20,
+      "modules": [
+        "conflict"
+      ],
+      "hash": "ca814890a3a8ee63b3209fa2bb2e05ebeceead6892ed3bd88875cc452b3a6c8e",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 5,
+        "events": 103,
+        "failures": 1,
+        "born": 10,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 6
+        },
+        "counts": {
+          "port.walk": 3,
+          "conflict.match": 14
+        }
+      },
+      "metrics": {
+        "queries": 82,
+        "evaluations": 675,
+        "decisions": 95,
+        "rejected": 0,
+        "changes": 35,
+        "cancellations": 1
+      },
+      "bytes": 3693
+    },
+    {
+      "test": "pair",
+      "seed": 20,
+      "modules": [
+        "conflict",
+        "law"
+      ],
+      "hash": "4534eacdb26b17200e0bbe1bd2435b72fe49cf0872a763bd20a3ead7add4749d",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 5,
+        "events": 146,
+        "failures": 24,
+        "born": 17,
+        "removed": 7,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 6,
+          "jurisdiction": 1,
+          "opened": 7,
+          "closed": 7
+        },
+        "counts": {
+          "port.walk": 3,
+          "conflict.match": 14,
+          "law.resolve": 7
+        }
+      },
+      "metrics": {
+        "queries": 210,
+        "evaluations": 921,
+        "decisions": 117,
+        "rejected": 0,
+        "changes": 49,
+        "cancellations": 24
+      },
+      "bytes": 3818
+    },
+    {
+      "test": "pair",
+      "seed": 20,
+      "modules": [
+        "conflict",
+        "law",
+        "service"
+      ],
+      "hash": "10af66dd343bb2136874e8711bb0152daf97426e12abd516d32b0f87f4640fd9",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 5,
+        "events": 159,
+        "failures": 28,
+        "born": 17,
+        "removed": 7,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 6,
+          "jurisdiction": 1,
+          "opened": 7,
+          "closed": 7,
+          "demand": 0,
+          "handled": 7
+        },
+        "counts": {
+          "port.walk": 3,
+          "conflict.match": 14,
+          "law.resolve": 7,
+          "service.help": 7
+        }
+      },
+      "metrics": {
+        "queries": 221,
+        "evaluations": 1068,
+        "decisions": 123,
+        "rejected": 0,
+        "changes": 70,
+        "cancellations": 22
+      },
+      "bytes": 3969
+    },
+    {
+      "test": "pair",
+      "seed": 20,
+      "modules": [
+        "conflict",
+        "law",
+        "service",
+        "social"
+      ],
+      "hash": "034505dfbca9607d5238be0eda5519270e5ec59262f6814c2f26d4d7ab04461f",
+      "stats": {
+        "time": 72,
+        "population": 10,
+        "queue": 8,
+        "edges": 35,
+        "events": 187,
+        "failures": 35,
+        "born": 17,
+        "removed": 7,
+        "trace": 0,
+        "world": {
+          "entries": 1,
+          "contests": 6,
+          "jurisdiction": 1,
+          "opened": 7,
+          "closed": 7,
+          "demand": 0,
+          "handled": 7,
+          "refusals": 8
+        },
+        "counts": {
+          "port.walk": 3,
+          "conflict.match": 14,
+          "law.resolve": 7,
+          "service.help": 7,
+          "social.ask": 38
+        }
+      },
+      "metrics": {
+        "queries": 362,
+        "evaluations": 1932,
+        "decisions": 151,
+        "rejected": 0,
+        "changes": 138,
+        "cancellations": 24
+      },
+      "bytes": 5776
+    }
+  ],
+  "trace": [
+    {
+      "id": 9,
+      "parent": 0,
+      "kind": "complete",
+      "name": "port.enter",
+      "actor": 9,
+      "target": 0,
+      "time": 1,
+      "detail": "",
+      "changes": [
+        "world.entries 0→1"
+      ]
+    },
+    {
+      "id": 12,
+      "parent": 4,
+      "kind": "start",
+      "name": "conflict.match",
+      "actor": 5,
+      "target": 3,
+      "time": 1,
+      "detail": "port.walk#0=0 conflict.match#3=12 social.ask#3=7",
+      "changes": []
+    },
+    {
+      "id": 13,
+      "parent": 3,
+      "kind": "start",
+      "name": "conflict.match",
+      "actor": 4,
+      "target": 1,
+      "time": 2,
+      "detail": "conflict.match#1=12 conflict.match#6=12 conflict.match#7=12 conflict.match#8=12 conflict.match#9=12 social.ask#1=6 social.ask#6=6 social.ask#7=6",
+      "changes": []
+    },
+    {
+      "id": 12,
+      "parent": 4,
+      "kind": "complete",
+      "name": "conflict.match",
+      "actor": 5,
+      "target": 3,
+      "time": 3,
+      "detail": "",
+      "changes": [
+        "actor.energy 2→1",
+        "target.condition 6→5"
+      ]
+    },
+    {
+      "id": 16,
+      "parent": 12,
+      "kind": "start",
+      "name": "conflict.match",
+      "actor": 5,
+      "target": 3,
+      "time": 3,
+      "detail": "port.walk#0=0 conflict.match#3=12 social.ask#3=7",
+      "changes": []
+    },
+    {
+      "id": 17,
+      "parent": 2,
+      "kind": "start",
+      "name": "conflict.match",
+      "actor": 3,
+      "target": 5,
+      "time": 3,
+      "detail": "port.walk#0=0 conflict.match#5=12 social.ask#5=4",
+      "changes": []
+    },
+    {
+      "id": 14,
+      "parent": 12,
+      "kind": "complete",
+      "name": "conflict.outcome",
+      "actor": 5,
+      "target": 0,
+      "time": 4,
+      "detail": "",
+      "changes": [
+        "world.contests 0→1"
+      ]
+    },
+    {
+      "id": 15,
+      "parent": 12,
+      "kind": "skip",
+      "name": "law.review",
+      "actor": 5,
+      "target": 0,
+      "time": 4,
+      "detail": "condition",
+      "changes": []
+    },
+    {
+      "id": 13,
+      "parent": 3,
+      "kind": "complete",
+      "name": "conflict.match",
+      "actor": 4,
+      "target": 1,
+      "time": 4,
+      "detail": "",
+      "changes": [
+        "actor.energy 2→1",
+        "target.condition 6→5"
+      ]
+    },
+    {
+      "id": 20,
+      "parent": 13,
+      "kind": "start",
+      "name": "conflict.match",
+      "actor": 4,
+      "target": 1,
+      "time": 4,
+      "detail": "conflict.match#1=12 conflict.match#6=12 conflict.match#7=12 conflict.match#8=12 conflict.match#9=12 social.ask#1=6 social.ask#6=6 social.ask#7=6",
+      "changes": []
+    },
+    {
+      "id": 21,
+      "parent": 5,
+      "kind": "start",
+      "name": "conflict.match",
+      "actor": 6,
+      "target": 1,
+      "time": 4,
+      "detail": "conflict.match#1=12 conflict.match#4=12 conflict.match#7=12 conflict.match#8=12 conflict.match#9=12 social.ask#1=4 social.ask#4=4 social.ask#7=4",
+      "changes": []
+    },
+    {
+      "id": 18,
+      "parent": 13,
+      "kind": "complete",
+      "name": "conflict.outcome",
+      "actor": 4,
+      "target": 0,
+      "time": 5,
+      "detail": "",
+      "changes": [
+        "world.contests 1→2"
+      ]
+    },
+    {
+      "id": 19,
+      "parent": 13,
+      "kind": "skip",
+      "name": "law.review",
+      "actor": 4,
+      "target": 0,
+      "time": 5,
+      "detail": "condition",
+      "changes": []
+    },
+    {
+      "id": 16,
+      "parent": 12,
+      "kind": "complete",
+      "name": "conflict.match",
+      "actor": 5,
+      "target": 3,
+      "time": 5,
+      "detail": "",
+      "changes": [
+        "actor.energy 1→0",
+        "target.condition 5→4"
+      ]
+    },
+    {
+      "id": 24,
+      "parent": 16,
+      "kind": "start",
+      "name": "social.ask",
+      "actor": 5,
+      "target": 3,
+      "time": 5,
+      "detail": "port.walk#0=0 social.ask#3=7",
+      "changes": []
+    },
+    {
+      "id": 17,
+      "parent": 2,
+      "kind": "complete",
+      "name": "conflict.match",
+      "actor": 3,
+      "target": 5,
+      "time": 5,
+      "detail": "",
+      "changes": [
+        "actor.energy 2→1",
+        "actor.condition 4→3"
+      ]
+    },
+    {
+      "id": 26,
+      "parent": 17,
+      "kind": "start",
+      "name": "conflict.match",
+      "actor": 3,
+      "target": 5,
+      "time": 5,
+      "detail": "port.walk#0=0 conflict.match#5=12 social.ask#5=4",
+      "changes": []
+    },
+    {
+      "id": 22,
+      "parent": 16,
+      "kind": "complete",
+      "name": "conflict.outcome",
+      "actor": 5,
+      "target": 0,
+      "time": 6,
+      "detail": "",
+      "changes": [
+        "world.contests 2→3"
+      ]
+    },
+    {
+      "id": 23,
+      "parent": 16,
+      "kind": "complete",
+      "name": "law.review",
+      "actor": 5,
+      "target": 0,
+      "time": 6,
+      "detail": "",
+      "changes": []
+    },
+    {
+      "id": 25,
+      "parent": 17,
+      "kind": "skip",
+      "name": "law.review",
+      "actor": 3,
+      "target": 0,
+      "time": 6,
+      "detail": "condition",
+      "changes": []
+    },
+    {
+      "id": 20,
+      "parent": 13,
+      "kind": "complete",
+      "name": "conflict.match",
+      "actor": 4,
+      "target": 1,
+      "time": 6,
+      "detail": "",
+      "changes": [
+        "actor.energy 1→0",
+        "target.condition 5→4"
+      ]
+    },
+    {
+      "id": 30,
+      "parent": 20,
+      "kind": "start",
+      "name": "social.ask",
+      "actor": 4,
+      "target": 1,
+      "time": 6,
+      "detail": "social.ask#1=6 social.ask#6=6 social.ask#7=6 social.ask#8=6 social.ask#9=6",
+      "changes": []
+    },
+    {
+      "id": 21,
+      "parent": 5,
+      "kind": "complete",
+      "name": "conflict.match",
+      "actor": 6,
+      "target": 1,
+      "time": 6,
+      "detail": "",
+      "changes": [
+        "actor.energy 2→1",
+        "actor.condition 6→5"
+      ]
+    },
+    {
+      "id": 32,
+      "parent": 21,
+      "kind": "start",
+      "name": "conflict.match",
+      "actor": 6,
+      "target": 1,
+      "time": 6,
+      "detail": "conflict.match#1=12 conflict.match#4=12 conflict.match#7=12 conflict.match#8=12 conflict.match#9=12 social.ask#1=4 social.ask#4=4 social.ask#7=4",
+      "changes": []
+    },
+    {
+      "id": 33,
+      "parent": 7,
+      "kind": "start",
+      "name": "conflict.match",
+      "actor": 8,
+      "target": 1,
+      "time": 6,
+      "detail": "conflict.match#1=12 conflict.match#4=12 conflict.match#6=12 conflict.match#7=12 conflict.match#9=12 social.ask#1=7 social.ask#4=7 social.ask#6=7",
+      "changes": []
+    },
+    {
+      "id": 27,
+      "parent": 23,
+      "kind": "complete",
+      "name": "law.violation",
+      "actor": 5,
+      "target": 0,
+      "time": 7,
+      "detail": "",
+      "changes": [
+        "world.opened 0→1",
+        "spawn 10"
+      ]
+    },
+    {
+      "id": 28,
+      "parent": 20,
+      "kind": "complete",
+      "name": "conflict.outcome",
+      "actor": 4,
+      "target": 0,
+      "time": 7,
+      "detail": "",
+      "changes": [
+        "world.contests 3→4"
+      ]
+    },
+    {
+      "id": 29,
+      "parent": 20,
+      "kind": "complete",
+      "name": "law.review",
+      "actor": 4,
+      "target": 0,
+      "time": 7,
+      "detail": "",
+      "changes": []
+    },
+    {
+      "id": 31,
+      "parent": 21,
+      "kind": "skip",
+      "name": "law.review",
+      "actor": 6,
+      "target": 0,
+      "time": 7,
+      "detail": "condition",
+      "changes": []
+    },
+    {
+      "id": 24,
+      "parent": 16,
+      "kind": "complete",
+      "name": "social.ask",
+      "actor": 5,
+      "target": 3,
+      "time": 7,
+      "detail": "",
+      "changes": [
+        "link social.trust",
+        "social.trust.level 0→1"
+      ]
+    },
+    {
+      "id": 37,
+      "parent": 24,
+      "kind": "start",
+      "name": "port.walk",
+      "actor": 5,
+      "target": 0,
+      "time": 7,
+      "detail": "port.walk#0=0",
+      "changes": []
+    },
+    {
+      "id": 26,
+      "parent": 17,
+      "kind": "complete",
+      "name": "conflict.match",
+      "actor": 3,
+      "target": 5,
+      "time": 7,
+      "detail": "",
+      "changes": [
+        "actor.energy 1→0",
+        "actor.condition 3→2"
+      ]
+    },
+    {
+      "id": 39,
+      "parent": 26,
+      "kind": "start",
+      "name": "social.ask",
+      "actor": 3,
+      "target": 5,
+      "time": 7,
+      "detail": "port.walk#0=0 social.ask#5=4",
+      "changes": []
+    },
+    {
+      "id": 40,
+      "parent": 6,
+      "kind": "start",
+      "name": "law.resolve",
+      "actor": 7,
+      "target": 10,
+      "time": 7,
+      "detail": "conflict.match#1=12 conflict.match#4=12 conflict.match#6=12 conflict.match#8=12 conflict.match#9=12 law.resolve#10=30 social.ask#1=6 social.ask#4=6",
+      "changes": []
+    },
+    {
+      "id": 35,
+      "parent": 27,
+      "kind": "complete",
+      "name": "service.register",
+      "actor": 10,
+      "target": 0,
+      "time": 8,
+      "detail": "",
+      "changes": [
+        "world.demand 0→1"
+      ]
+    },
+    {
+      "id": 36,
+      "parent": 29,
+      "kind": "complete",
+      "name": "law.violation",
+      "actor": 4,
+      "target": 0,
+      "time": 8,
+      "detail": "",
+      "changes": [
+        "world.opened 1→2",
+        "spawn 11"
+      ]
+    },
+    {
+      "id": 38,
+      "parent": 26,
+      "kind": "complete",
+      "name": "law.review",
+      "actor": 3,
+      "target": 0,
+      "time": 8,
+      "detail": "",
+      "changes": []
+    },
+    {
+      "id": 30,
+      "parent": 20,
+      "kind": "complete",
+      "name": "social.ask",
+      "actor": 4,
+      "target": 1,
+      "time": 8,
+      "detail": "",
+      "changes": [
+        "link social.trust",
+        "social.trust.level 0→1"
+      ]
+    },
+    {
+      "id": 43,
+      "parent": 30,
+      "kind": "start",
+      "name": "law.resolve",
+      "actor": 4,
+      "target": 10,
+      "time": 8,
+      "detail": "law.resolve#10=30 law.resolve#11=30 service.help#0=16",
+      "changes": []
+    },
+    {
+      "id": 32,
+      "parent": 21,
+      "kind": "complete",
+      "name": "conflict.match",
+      "actor": 6,
+      "target": 1,
+      "time": 8,
+      "detail": "",
+      "changes": [
+        "actor.energy 1→0",
+        "actor.condition 5→4"
+      ]
+    },
+    {
+      "id": 45,
+      "parent": 32,
+      "kind": "start",
+      "name": "law.resolve",
+      "actor": 6,
+      "target": 10,
+      "time": 8,
+      "detail": "law.resolve#10=30 law.resolve#11=30 service.help#0=16 social.ask#1=4 social.ask#4=4 social.ask#7=4 social.ask#8=4 social.ask#9=4",
+      "changes": []
+    },
+    {
+      "id": 33,
+      "parent": 7,
+      "kind": "complete",
+      "name": "conflict.match",
+      "actor": 8,
+      "target": 1,
+      "time": 8,
+      "detail": "",
+      "changes": [
+        "actor.energy 2→1",
+        "target.condition 4→3"
+      ]
+    },
+    {
+      "id": 48,
+      "parent": 33,
+      "kind": "start",
+      "name": "law.resolve",
+      "actor": 8,
+      "target": 10,
+      "time": 8,
+      "detail": "conflict.match#1=12 conflict.match#4=12 conflict.match#6=12 conflict.match#7=12 conflict.match#9=12 law.resolve#10=30 law.resolve#11=30 service.help#0=16",
+      "changes": []
+    },
+    {
+      "id": 41,
+      "parent": 36,
+      "kind": "complete",
+      "name": "service.register",
+      "actor": 11,
+      "target": 0,
+      "time": 9,
+      "detail": "",
+      "changes": [
+        "world.demand 1→2"
+      ]
+    },
+    {
+      "id": 42,
+      "parent": 38,
+      "kind": "complete",
+      "name": "law.violation",
+      "actor": 3,
+      "target": 0,
+      "time": 9,
+      "detail": "",
+      "changes": [
+        "world.opened 2→3",
+        "spawn 12"
+      ]
+    },
+    {
+      "id": 44,
+      "parent": 32,
+      "kind": "complete",
+      "name": "law.review",
+      "actor": 6,
+      "target": 0,
+      "time": 9,
+      "detail": "",
+      "changes": []
+    },
+    {
+      "id": 46,
+      "parent": 33,
+      "kind": "complete",
+      "name": "conflict.outcome",
+      "actor": 8,
+      "target": 0,
+      "time": 9,
+      "detail": "",
+      "changes": [
+        "world.contests 4→5"
+      ]
+    },
+    {
+      "id": 47,
+      "parent": 33,
+      "kind": "skip",
+      "name": "law.review",
+      "actor": 8,
+      "target": 0,
+      "time": 9,
+      "detail": "condition",
+      "changes": []
+    },
+    {
+      "id": 37,
+      "parent": 24,
+      "kind": "complete",
+      "name": "port.walk",
+      "actor": 5,
+      "target": 0,
+      "time": 9,
+      "detail": "",
+      "changes": [
+        "move 5 port.hall"
+      ]
+    },
+    {
+      "id": 51,
+      "parent": 37,
+      "kind": "start",
+      "name": "law.resolve",
+      "actor": 5,
+      "target": 10,
+      "time": 9,
+      "detail": "law.resolve#10=30 law.resolve#11=30 law.resolve#12=30 service.help#0=17",
+      "changes": []
+    },
+    {
+      "id": 39,
+      "parent": 26,
+      "kind": "rollback",
+      "name": "social.ask",
+      "actor": 3,
+      "target": 5,
+      "time": 9,
+      "detail": "INVALID · stale precondition",
+      "changes": []
+    },
+    {
+      "id": 52,
+      "parent": 39,
+      "kind": "start",
+      "name": "service.help",
+      "actor": 3,
+      "target": 0,
+      "time": 9,
+      "detail": "port.walk#0=0 service.help#0=17",
+      "changes": []
+    },
+    {
+      "id": 43,
+      "parent": 30,
+      "kind": "cancel",
+      "name": "law.resolve",
+      "actor": 4,
+      "target": 10,
+      "time": 9,
+      "detail": "target removed by 40",
+      "changes": []
+    },
+    {
+      "id": 45,
+      "parent": 32,
+      "kind": "cancel",
+      "name": "law.resolve",
+      "actor": 6,
+      "target": 10,
+      "time": 9,
+      "detail": "target removed by 40",
+      "changes": []
+    },
+    {
+      "id": 48,
+      "parent": 33,
+      "kind": "cancel",
+      "name": "law.resolve",
+      "actor": 8,
+      "target": 10,
+      "time": 9,
+      "detail": "target removed by 40",
+      "changes": []
+    },
+    {
+      "id": 51,
+      "parent": 37,
+      "kind": "cancel",
+      "name": "law.resolve",
+      "actor": 5,
+      "target": 10,
+      "time": 9,
+      "detail": "target removed by 40",
+      "changes": []
+    },
+    {
+      "id": 40,
+      "parent": 6,
+      "kind": "complete",
+      "name": "law.resolve",
+      "actor": 7,
+      "target": 10,
+      "time": 9,
+      "detail": "",
+      "changes": [
+        "world.closed 0→1",
+        "remove 10"
+      ]
+    },
+    {
+      "id": 57,
+      "parent": 40,
+      "kind": "start",
+      "name": "law.resolve",
+      "actor": 7,
+      "target": 11,
+      "time": 9,
+      "detail": "conflict.match#1=12 conflict.match#4=12 conflict.match#5=12 conflict.match#6=12 conflict.match#8=12 conflict.match#9=12 law.resolve#11=30 law.resolve#12=30",
+      "changes": []
+    }
+  ],
+  "failures": {
+    "INVALID · stale precondition": 16,
+    "target removed by 40": 4,
+    "target removed by 57": 4,
+    "target removed by 68": 4,
+    "target removed by 79": 4,
+    "target removed by 118": 1,
+    "target removed by 122": 1,
+    "target removed by 169": 4
+  }
+}

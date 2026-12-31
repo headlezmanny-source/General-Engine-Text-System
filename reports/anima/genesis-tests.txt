@@ -1,0 +1,59 @@
+
+> gets-genesis@0.1.0-rc.1 test
+> node --test tests/*.test.mjs
+
+✔ scheduler time, priority, seq and cancellation (1.985813ms)
+✔ queue refuses overflow without losing events (4.080769ms)
+✔ LCG fixed vectors and order-neutral keys (0.224858ms)
+✔ manual and utility go through identical bounds and cost checks (20.095476ms)
+✔ last item is reserved once and cannot be double-spent (2.598033ms)
+✔ rolled back trigger cancels previous writes and movement, preserves start charge (2.409809ms)
+✔ idle wakeup after intervention survives restore (9.838759ms)
+✔ stable tie break and bounded explanation (1.739473ms)
+✔ empty world can skip years, cannot go backwards (1.618812ms)
+✔ event storm leaves a resumable prefix (28.70697ms)
+✔ observers have no write authority (11.795228ms)
+✔ legacy exact-mode migration (5.732491ms)
+✔ package rejects duplicate ID (0.600202ms)
+✔ package rejects unknown reference (0.563767ms)
+✔ package rejects missing edge (0.480061ms)
+✔ package rejects host call (1.345882ms)
+✔ package rejects file path (0.902386ms)
+✔ package rejects out of bounds (0.810307ms)
+✔ package rejects fraction (0.726782ms)
+✔ package rejects zero duration (0.824168ms)
+✔ package rejects oversized rule table (0.723066ms)
+✔ package rejects missing template symbol (0.502765ms)
+✔ package rejects negative debit (0.358438ms)
+✔ package rejects reserved ID (0.57924ms)
+✔ package rejects unsafe script field (0.688775ms)
+✔ package rejects population overflow (0.577367ms)
+✔ invalid JSON, hostile keys, oversized and deep input (2.84297ms)
+✔ save rejects version (12.03698ms)
+✔ save rejects engine (10.78484ms)
+✔ save rejects hash (6.166052ms)
+✔ save rejects duplicate entity (5.956507ms)
+✔ save rejects bounds (6.153183ms)
+✔ save rejects lost wake (4.682403ms)
+✔ save rejects duplicate job (6.035446ms)
+✔ save rejects past job (5.127122ms)
+✔ save rejects invalid action (8.404163ms)
+✔ save rejects inadmissible priority (5.125018ms)
+✔ save rejects unknown field (4.228161ms)
+✔ location membership survives repeated swap removals and checkpoint restore (38.869826ms)
+✔ matched seeds replicate, different offsets diverge (11.998052ms)
+✔ causal chain includes a rule input to scored follow-up (4.574722ms)
+✔ generated heaps match sorted model (12.984575ms)
+✔ generated invalid references and bounds (58.038288ms)
+✔ generated packages, intent streams, stock conservation and replay (879.029079ms)
+✔ petri-dish checkpoint across pending work (96.622997ms)
+✔ relay checkpoint across pending work (17.539115ms)
+✔ shared ledger (11.761617ms)
+ℹ tests 47
+ℹ suites 0
+ℹ pass 47
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1240.672589

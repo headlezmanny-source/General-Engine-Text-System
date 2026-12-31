@@ -1,0 +1,152 @@
+{
+  "commit": "f6e1e47bada59a466c2e2791c5dde6000e5e6fde",
+  "core": "87637f038f85c973d271eb899a7670f74617dd50",
+  "seed": 42,
+  "node": "v24.24.0",
+  "os": [
+    "Linux",
+    "6.18.64",
+    "x64"
+  ],
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "parallel": 9,
+  "ram": 10451402752,
+  "rows": [
+    {
+      "test": "century",
+      "year": 1,
+      "events": 122000,
+      "ms": 448.12310199999996,
+      "rate": 272246.62030479294,
+      "hash": "f8276027d7e2f2ef5d3b33a5d33f2190c5fbda074bcbaa5c67c5efedea547aa4",
+      "bytes": 276185,
+      "stats": {
+        "time": 8760,
+        "population": 1000,
+        "queue": 1000,
+        "edges": 0,
+        "events": 122000,
+        "failures": 0,
+        "born": 1000,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 121000
+        },
+        "counts": {
+          "port.work": 121000
+        }
+      },
+      "memory": {
+        "rss": 129286144,
+        "heapTotal": 94298112,
+        "heapUsed": 21040696,
+        "external": 11995877,
+        "arrayBuffers": 212407,
+        "peakKiB": 128472
+      }
+    },
+    {
+      "test": "century",
+      "year": 10,
+      "events": 1095000,
+      "ms": 4960.176626,
+      "rate": 220758.26781253816,
+      "hash": "7ef06c141e6d9a218d100e17b6c98e3aacad723f7ebd51d59a7d1771c525bf2a",
+      "bytes": 280190,
+      "stats": {
+        "time": 87600,
+        "population": 1000,
+        "queue": 1000,
+        "edges": 0,
+        "events": 1217000,
+        "failures": 0,
+        "born": 1000,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 1216000
+        },
+        "counts": {
+          "port.work": 1216000
+        }
+      },
+      "memory": {
+        "rss": 289972224,
+        "heapTotal": 158941184,
+        "heapUsed": 15878448,
+        "external": 12276050,
+        "arrayBuffers": 212407,
+        "peakKiB": 289940
+      }
+    },
+    {
+      "test": "century",
+      "year": 50,
+      "events": 4867000,
+      "ms": 18065.706401000003,
+      "rate": 269405.4631448341,
+      "hash": "3880107757d9ef020e8f9092f17c6cea3559d9701476728f7da6887a8d8f44ae",
+      "bytes": 281191,
+      "stats": {
+        "time": 438000,
+        "population": 1000,
+        "queue": 1000,
+        "edges": 0,
+        "events": 6084000,
+        "failures": 0,
+        "born": 1000,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 6083000
+        },
+        "counts": {
+          "port.work": 6083000
+        }
+      },
+      "memory": {
+        "rss": 292073472,
+        "heapTotal": 154746880,
+        "heapUsed": 15995952,
+        "external": 11996829,
+        "arrayBuffers": 212407,
+        "peakKiB": 289940
+      }
+    },
+    {
+      "test": "century",
+      "year": 100,
+      "events": 6083000,
+      "ms": 20356.194635999997,
+      "rate": 298827.9542799318,
+      "hash": "245f4ac04e55c15a2aab3c7678123fb7a5d248500297c516f6567260144204a6",
+      "bytes": 284195,
+      "stats": {
+        "time": 876000,
+        "population": 1000,
+        "queue": 1000,
+        "edges": 0,
+        "events": 12167000,
+        "failures": 0,
+        "born": 1000,
+        "removed": 0,
+        "trace": 0,
+        "world": {
+          "entries": 12166000
+        },
+        "counts": {
+          "port.work": 12166000
+        }
+      },
+      "memory": {
+        "rss": 292274176,
+        "heapTotal": 155275264,
+        "heapUsed": 15910048,
+        "external": 12284060,
+        "arrayBuffers": 212407,
+        "peakKiB": 290244
+      }
+    }
+  ]
+}
