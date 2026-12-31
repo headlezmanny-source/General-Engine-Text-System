@@ -1,3 +1,4 @@
+import { Bundle3, Module3, Save3, Answers } from "./packages/core/nexus.ts";
 import { Bundle, ModuleSchema } from "./packages/core/modules.ts";
 import { Save2 } from "./packages/core/state.ts";
 import { Compatibility } from "./packages/core/runtime.ts";
@@ -25,6 +26,17 @@ for (const [name, schema] of Object.entries({
 })) {
   writeFileSync(
     "schemas/" + name + "-v2.json",
+    JSON.stringify(authorSchema(name, schema), null, 2) + "\n",
+  );
+}
+for (const [name, schema] of Object.entries({
+  package: Bundle3,
+  module: Module3,
+  save: Save3,
+  answers: Answers,
+})) {
+  writeFileSync(
+    "schemas/" + name + "-v3.json",
     JSON.stringify(authorSchema(name, schema), null, 2) + "\n",
   );
 }
@@ -87,6 +99,11 @@ function authorSchema(name, schema) {
     shape.effects = block;
     shape.when = x;
     if (key === "actions") shape.score = x;
+  }
+  if (module.properties.interactions) {
+    const shape = module.properties.interactions.items.properties;
+    for (const key of ["effects", "costs", "decline"]) shape[key] = block;
+    for (const key of ["score", "when", "response", "visible"]) shape[key] = x;
   }
   return result;
 }

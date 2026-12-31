@@ -260,6 +260,7 @@ export function compile(raw: string) {
     form = e.creator,
     limits = profiles[data.profile];
   check(data.modules.length <= limits.modules, "module budget", "LIMIT");
+  const names = new Set<string>();
   const fields = new Map<string, Map<string, Field>>(),
     templates = new Map<string, Kit>(),
     people = new Map<string, z.infer<typeof person>>(),
@@ -318,6 +319,8 @@ export function compile(raw: string) {
     const q = (x: { id: string }) => m.id + "." + x.id;
     for (const f of m.attributes)
       context(q(f), () => {
+        check(!names.has(q(f)), "duplicate attribute " + q(f));
+        names.add(q(f));
         dep(m, f.kind);
         const k = get(kinds, f.kind),
           fs = get(fields, f.kind);
@@ -388,6 +391,20 @@ export function compile(raw: string) {
         ],
       });
     }
+  }
+  const shared = new Map<string, string>();
+  for (const m of data.modules)
+    for (const k of Object.keys(m.world)) shared.set(k, m.id);
+  for (const [i, m] of plain.entries()) {
+    const visit = (x: unknown) => {
+      if (Array.isArray(x)) x.forEach(visit);
+      else if (typeof x === "string" && x.startsWith("world.")) {
+        const owner = shared.get(x.slice(6));
+        if (owner) dep(data.modules[i], owner + ".world");
+      }
+    };
+    for (const a of [...m.actions, ...m.events])
+      visit([a.when, "score" in a ? a.score : 0, a.effects]);
   }
   const def = readBundle(
     JSON.stringify({
@@ -521,6 +538,13 @@ export function compile(raw: string) {
   if (e.mode === "possess" || e.mode === "party")
     for (const k of e.initial)
       check(e.eligible.includes(get(people, k).kind), "initial permission");
+  if (e.successor)
+    check(
+      e.mode !== "observer" &&
+        (!(e.mode === "party" || e.mode === "possess") ||
+          e.eligible.includes(get(people, e.successor).kind)),
+      "successor permission",
+    );
   const spec = form
     ? {
         ...form,
@@ -609,7 +633,11 @@ export function compile(raw: string) {
         vs: Record<string, Value> = {};
       let cost = 0;
       for (const f of spec.fields) {
-        if (f.showIf && !matches(f.showIf, vs)) continue;
+        if (
+          f.showIf &&
+          (!Object.hasOwn(vs, f.showIf.field) || !matches(f.showIf, vs))
+        )
+          continue;
         const v = inputs[f.key] ?? f.default;
         project(f, v);
         vs[f.key] = v;
@@ -632,7 +660,7 @@ export function compile(raw: string) {
     } else check(!Object.keys(answers).length, "creation disabled");
     return plans;
   }
-  return { data, def, spec, roster, usage, bounds };
+  return { data, def, spec, roster, usage, bounds, fields };
 }
 export type Nexus = ReturnType<typeof compile>;
 export function bound(n: Nexus, kind: string, slot: string, value: number) {

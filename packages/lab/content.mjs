@@ -1,6 +1,7 @@
 import { writeFileSync } from "node:fs";
 import { read } from "./load.mjs";
 import { CONTENT_LIMIT, readBundle, context, tables } from "../core/modules.ts";
+import { compile } from "../core/nexus.ts";
 import { Foundation } from "../core/foundation.ts";
 import { Engine } from "../core/engine.ts";
 import { migrateSave } from "../core/runtime.ts";
@@ -32,6 +33,22 @@ export async function content(cmd, paths, options) {
     writeFileSync(path, data + "\n", { flag: "wx" });
     return { created: path };
   };
+  if (cmd === "module")
+    return write(
+      paths[0],
+      JSON.stringify(
+        {
+          api: 1,
+          id: "addon",
+          version: "1",
+          capabilities: ["state"],
+          budget: 8,
+          world: { counter: 0 },
+        },
+        null,
+        2,
+      ),
+    );
   if (cmd === "scaffold")
     return write(paths[0], JSON.stringify(starter(), null, 2));
   if (cmd === "migrate")
@@ -67,10 +84,13 @@ async function inspectFiles(cmd, paths, options) {
     const w = await Engine.open(raw);
     return { schema: 1, game: legacy.manifest.id, hash: w.hash };
   }
-  const { data, db } = context(paths.join(" + "), () => readBundle(raw));
+  const ext = legacy.schema === 3 ? compile(raw) : undefined;
+  const { data, db } =
+    ext?.def ?? context(paths.join(" + "), () => readBundle(raw));
   const w = await Foundation.open(raw);
   const summary = {
     hash: w.hash,
+    usage: ext?.usage,
     order: data.modules.map((m) => m.id + "@" + m.version),
     definitions: Object.fromEntries(tables.map((t) => [t, db[t].size])),
   };

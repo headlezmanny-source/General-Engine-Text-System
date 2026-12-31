@@ -1,3 +1,4 @@
+import { compile } from "../core/nexus.ts";
 import { pairs } from "./pairs.mjs";
 import { content } from "./content.mjs";
 import { openWorld } from "../core/runtime.ts";
@@ -29,10 +30,22 @@ async function main() {
         "actor",
         "trace",
         "rule",
+        "answers",
+        "party",
+        "limit",
       ].map((k) => [k, { type: "string" }]),
     ),
   });
-  if (["validate", "compose", "scaffold", "migrate", "explain"].includes(cmd))
+  if (
+    [
+      "module",
+      "validate",
+      "compose",
+      "scaffold",
+      "migrate",
+      "explain",
+    ].includes(cmd)
+  )
     return output(await content(cmd, [name, ...files].filter(Boolean), o));
   if (cmd === "pairs") return output(await pairs());
   if (cmd === "experiment") return output(await experiment());
@@ -71,19 +84,70 @@ async function main() {
     return;
   }
   check(
-    ["run", "inspect"].includes(cmd),
+    [
+      "run",
+      "inspect",
+      "form",
+      "create",
+      "preview",
+      "controllers",
+      "interactions",
+      "capabilities",
+    ].includes(cmd),
     "run | verify | inspect | experiment | report",
   );
   const raw = sample(
     name,
     o.population === undefined ? undefined : Number(o.population),
   );
-  const w = await openWorld(
-    raw,
-    Number(o.seed ?? 42),
-    o.load ? read(o.load, 67108864) : undefined,
-    Number(o.trace ?? 96),
-  );
+  if (cmd === "form" || cmd === "capabilities") {
+    const n = compile(raw);
+    return output(
+      cmd === "form"
+        ? n.spec
+        : n.data.modules.map(
+            ({ id, version, api, capabilities, budget, needs }) => ({
+              id,
+              version,
+              api,
+              needs,
+              capabilities,
+              budget,
+              used: n.usage[id],
+            }),
+          ),
+    );
+  }
+  const seed = Number(o.seed ?? 42),
+    load = o.load ? read(o.load, 67108864) : undefined,
+    trace = Number(o.trace ?? 96);
+  if (cmd === "create") check(!load, "create starts a new world");
+  const w =
+    o.answers || cmd === "create"
+      ? await Foundation.open(
+          raw,
+          seed,
+          load,
+          trace,
+          undefined,
+          o.answers ? JSON.parse(read(o.answers, 65536)) : {},
+        )
+      : await openWorld(raw, seed, load, trace);
+  if (o.party !== undefined)
+    w.assign(o.party === "none" ? [] : o.party.split(",").map(Number));
+  if (["create", "preview", "controllers", "interactions"].includes(cmd)) {
+    check(w.controllers, "requires ANIMA");
+    if (o.save) writeFileSync(o.save, w.save(), { flag: "wx" });
+    if (cmd === "controllers") return output(w.controllers);
+    if (cmd === "interactions")
+      return output(w.options(Number(o.actor ?? w.controllers.party[0])));
+    const ids =
+      cmd === "create" ? w.controllers.party : w.list(Number(o.limit ?? 20));
+    return output({
+      controllers: w.controllers,
+      rows: ids.map((id) => w.inspect(id)),
+    });
+  }
   if (cmd === "inspect") {
     const id =
       o.actor && w instanceof Foundation

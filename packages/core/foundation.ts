@@ -386,7 +386,26 @@ export class Foundation {
   inspect(id: number) {
     const e = this.#rows.get(id);
     check(e, "unavailable entity " + id, "REFERENCE");
-    const identity = this.#identities.get(id);
+    const base = this.#identities.get(id);
+    let identity;
+    if (this.#extension) {
+      const properties: Identity["properties"] = {},
+        references: Record<string, number | null> = {};
+      for (const [key, f] of this.#extension.fields.get(e.kind)!) {
+        const n = f.slot ? e.values[f.slot] : 0;
+        const v = f.slot
+          ? f.type === "enum"
+            ? f.options![n]
+            : f.type === "boolean"
+              ? !!n
+              : n
+          : (base?.properties[key] ?? f.default);
+        if (f.visible) properties[key] = v;
+        if (f.visible && f.type === "ref")
+          references[key] = this.resolve(v as string);
+      }
+      identity = { ...base, properties, references };
+    }
     return structuredClone({
       ...e,
       ...(identity ? { identity } : {}),
